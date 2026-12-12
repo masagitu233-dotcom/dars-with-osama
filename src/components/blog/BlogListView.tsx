@@ -189,16 +189,16 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
          ========================================================================= */}
       <div className="block md:hidden space-y-5 pb-16">
         {/* MOBILE TOP BAR / HEADER */}
-        <div className="flex items-center justify-between gap-3 pb-2 border-b-2 border-[#171717] dark:border-[#4CA7A1]">
+        <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717]">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="p-1.5 rounded-md bg-[#123D32] dark:bg-[#4CA7A1] text-white dark:text-[#001722] border border-[#171717] dark:border-[#001722] shrink-0">
+            <div className="p-1.5 rounded-lg bg-[#6C151E]/10 text-[#6C151E] border border-[#6C151E]/25 neo:rounded-md neo:bg-[#123D32] neo:text-white neo:border-[#171717] shrink-0">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>
-              <h1 className="text-base font-bold font-serif text-[#171717] dark:text-[#CEFEF1] leading-tight truncate">
+              <h1 className="text-base font-bold font-serif text-[#182C25] neo:text-[#171717] leading-tight truncate">
                 Artikel & Catatan Ilmu
               </h1>
-              <p className="text-[10px] text-[#525855] dark:text-[#A6D6C9] font-medium">
+              <p className="text-[10px] text-[#5C6358] neo:text-[#525855] font-medium">
                 Dars with Osama
               </p>
             </div>
@@ -209,7 +209,7 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
               type="button"
               data-testid="mobile-share-blog-page-btn"
               onClick={() => setShareModalOpen(true)}
-              className="p-2 rounded-md border-2 border-[#171717] dark:border-[#001722] bg-[#D6AD52] text-[#171923] shadow-[2px_2px_0px_#171717] dark:shadow-[2px_2px_0px_#001722] active:scale-95 transition cursor-pointer"
+              className="p-2 rounded-lg border border-[#E6DEC8] bg-[#FAF7F0] text-[#6C151E] shadow-2xs neo:rounded-md neo:border-2 neo:border-[#171717] neo:bg-[#D6AD52] neo:text-[#171923] neo:shadow-[2px_2px_0px_#171717] active:scale-95 transition cursor-pointer"
               title="Bagikan tautan Artikel"
               aria-label="Bagikan Halaman Artikel"
             >
@@ -219,20 +219,20 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
         </div>
 
         {/* MOBILE SEARCH BAR */}
-        <div className="relative flex items-center bg-white dark:bg-[#001722] border-2 border-[#171717] dark:border-[#4CA7A1] rounded-lg shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722]">
-          <Search className="w-4 h-4 absolute left-3 text-[#123D32] dark:text-[#4CA7A1]" />
+        <div className="relative flex items-center bg-white border border-[#D9CEB4] focus-within:border-[#013E37] rounded-xl shadow-2xs neo:border-2 neo:border-[#171717] neo:rounded-lg neo:shadow-[3px_3px_0px_#171717]">
+          <Search className="w-4 h-4 absolute left-3 text-[#5C6358] neo:text-[#123D32]" />
           <input
             type="text"
             value={mobileSearchQuery}
             onChange={(e) => setMobileSearchQuery(e.target.value)}
             placeholder="Cari artikel atau topik..."
-            className="w-full pl-9 pr-3 py-2 text-xs font-semibold text-[#171717] dark:text-[#CEFEF1] placeholder:text-[#525855] dark:placeholder:text-[#A6D6C9] focus:outline-none bg-transparent"
+            className="w-full pl-9 pr-3 py-2 text-xs font-medium neo:font-semibold text-[#182C25] neo:text-[#171717] placeholder:text-[#5C6358] neo:placeholder:text-[#525855] focus:outline-none bg-transparent"
           />
           {mobileSearchQuery && (
             <button
               type="button"
               onClick={() => setMobileSearchQuery('')}
-              className="pr-3 text-[11px] font-bold text-[#525855] dark:text-[#A6D6C9] hover:text-[#171717]"
+              className="pr-3 text-[11px] font-semibold neo:font-bold text-[#5C6358] neo:text-[#525855] hover:text-[#6C151E] neo:hover:text-[#171717]"
             >
               Batal
             </button>
@@ -255,7 +255,7 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
         {/* LOADING STATE */}
         {loading ? (
           <div className="space-y-4">
-            <div className="rounded-xl border-2 border-[#171717]/20 p-3 bg-white/50 space-y-2 animate-pulse">
+            <div className="rounded-xl border-2 border-[#171717]/20 p-3 bg-[#FFFDF7]/60 space-y-2 animate-pulse">
               <div className="h-3 bg-[#171717]/10 rounded w-1/3" />
               <div className="grid grid-cols-3 gap-2">
                 {[1, 2, 3].map((i) => (
@@ -266,7 +266,7 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                 ))}
               </div>
             </div>
-            <div className="rounded-xl border-2 border-[#171717]/20 p-3 bg-white/50 space-y-2 animate-pulse">
+            <div className="rounded-xl border-2 border-[#171717]/20 p-3 bg-[#FFFDF7]/60 space-y-2 animate-pulse">
               <div className="h-3 bg-[#171717]/10 rounded w-1/4" />
               <div className="grid grid-cols-3 gap-2">
                 {[1, 2, 3].map((i) => (
@@ -283,23 +283,23 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
              MOBILE SEARCH RESULTS VIEW (3 Kolom)
              ========================================================================= */
           <div className="space-y-3">
-            <div className="flex items-center justify-between text-xs font-bold text-[#171717] dark:text-[#CEFEF1]">
+            <div className="flex items-center justify-between text-xs font-bold text-[#182C25] neo:text-[#171717]">
               <span>Hasil Pencarian: "{mobileSearchQuery}"</span>
-              <span className="text-[11px] text-[#525855] dark:text-[#A6D6C9]">
+              <span className="text-[11px] text-[#5C6358] neo:text-[#525855]">
                 {mobileSearchResults.length} artikel
               </span>
             </div>
 
             {mobileSearchResults.length === 0 ? (
-              <div className="p-8 text-center rounded-xl border-2 border-dashed border-[#171717]/30 dark:border-[#4CA7A1]/30 bg-white/50 dark:bg-[#001722]/50 space-y-2">
-                <BookOpen className="w-8 h-8 text-[#123D32] dark:text-[#4CA7A1] mx-auto opacity-70" />
-                <p className="text-xs font-bold text-[#171717] dark:text-[#CEFEF1]">
+              <div className="p-8 text-center rounded-xl border border-dashed border-[#D9CEB4] bg-[#FFFDF7]/90 neo:border-2 neo:border-[#171717]/30 neo:bg-white/50 space-y-2">
+                <BookOpen className="w-8 h-8 text-[#6C151E] neo:text-[#123D32] mx-auto opacity-70" />
+                <p className="text-xs font-bold text-[#182C25] neo:text-[#171717]">
                   Tidak ada artikel yang cocok.
                 </p>
                 <button
                   type="button"
                   onClick={() => setMobileSearchQuery('')}
-                  className="px-3 py-1 rounded bg-[#123D32] text-white text-[11px] font-bold"
+                  className="px-3 py-1 rounded-lg neo:rounded bg-[#013E37] neo:bg-[#123D32] text-white text-[11px] font-bold cursor-pointer"
                 >
                   Lihat Semua Genre
                 </button>
@@ -312,7 +312,7 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                     onClick={() => onSelectArticle(article)}
                     className="group cursor-pointer flex flex-col active:scale-[0.97] transition-transform"
                   >
-                    <div className="aspect-[4/3] w-full rounded-md overflow-hidden bg-[#123D32]/10 dark:bg-[#0D2B36] border border-[#171717]/20 dark:border-[#4CA7A1]/30 relative shadow-xs">
+                    <div className="aspect-[4/3] w-full rounded-lg neo:rounded-md overflow-hidden bg-[#FAF7F0] neo:bg-[#123D32]/10 border border-[#E6DEC8] neo:border-[#171717]/20 relative shadow-xs">
                       <ResilientGoogleDriveImage
                         src={article.coverImageUrl || DEFAULT_COVER_IMAGE}
                         fallbackSrc={DEFAULT_COVER_IMAGE}
@@ -322,7 +322,7 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                       />
                     </div>
                     <h4
-                      className="text-[11px] font-bold font-serif line-clamp-2 leading-tight mt-1.5 text-[#171717] dark:text-[#CEFEF1] group-hover:text-[#123D32] dark:group-hover:text-[#4CA7A1] transition"
+                      className="text-[11px] font-bold font-serif line-clamp-2 leading-tight mt-1.5 text-[#182C25] neo:text-[#171717] group-hover:text-[#6C151E] neo:group-hover:text-[#123D32] transition"
                       dangerouslySetInnerHTML={{ __html: autoWrapArabicText(article.title) }}
                     />
                   </div>
@@ -340,39 +340,39 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
              ========================================================================= */
           <div className="space-y-4">
             {/* Header Detail Genre dengan Tombol Kembali */}
-            <div className="flex items-center gap-3 pb-3 border-b-2 border-[#171717] dark:border-[#4CA7A1]">
+            <div className="flex items-center gap-3 pb-3 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717]">
               <button
                 type="button"
                 onClick={handleBackToCatalog}
-                className="p-2 rounded-md border-2 border-[#171717] dark:border-[#4CA7A1] bg-white dark:bg-[#001722] text-[#171717] dark:text-[#CEFEF1] shadow-[2px_2px_0px_#171717] dark:shadow-[2px_2px_0px_#001722] hover:bg-[#FAF7F0] active:scale-95 transition cursor-pointer flex items-center justify-center shrink-0"
+                className="p-2 rounded-lg neo:rounded-md border border-[#E6DEC8] neo:border-2 neo:border-[#171717] bg-[#FFFDF7] text-[#013E37] neo:text-[#171717] shadow-xs neo:shadow-[2px_2px_0px_#171717] hover:bg-[#FAF7F0] neo:hover:bg-[#FAF7F0] active:scale-95 transition cursor-pointer flex items-center justify-center shrink-0"
                 aria-label="Kembali ke Katalog Genre"
                 title="Kembali ke Katalog Genre"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
               <div className="min-w-0 flex-1">
-                <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#525855] dark:text-[#A6D6C9]">
+                <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#5C6358] neo:text-[#525855]">
                   Genre Artikel
                 </div>
-                <h2 className="text-base font-bold font-serif text-[#171717] dark:text-[#CEFEF1] truncate">
+                <h2 className="text-base font-bold font-serif text-[#182C25] neo:text-[#171717] truncate">
                   {activeGenre}
                 </h2>
               </div>
-              <span className="px-2 py-0.5 rounded text-[10px] font-extrabold bg-[#D6AD52] text-[#171923] border border-[#171717] shrink-0">
+              <span className="px-2 py-0.5 rounded-md neo:rounded text-[10px] font-extrabold bg-[#6C151E]/10 text-[#6C151E] border-[#6C151E]/25 neo:bg-[#D6AD52] neo:text-[#171923] border neo:border-[#171717] shrink-0">
                 {currentGenreArticles.length} Artikel
               </span>
             </div>
 
             {/* Grid 3 Kolom untuk Seluruh Artikel dalam Genre Ini */}
             {currentGenreArticles.length === 0 ? (
-              <div className="p-8 text-center rounded-xl border-2 border-dashed border-[#171717]/30 dark:border-[#4CA7A1]/30 bg-white/50 dark:bg-[#001722]/50 space-y-2">
-                <p className="text-xs text-[#525855] dark:text-[#A6D6C9]">
+              <div className="p-8 text-center rounded-xl border border-dashed border-[#D9CEB4] bg-[#FFFDF7]/90 neo:border-2 neo:border-[#171717]/30 neo:bg-white/50 space-y-2">
+                <p className="text-xs text-[#5C6358] neo:text-[#525855]">
                   Belum ada artikel pada genre ini.
                 </p>
                 <button
                   type="button"
                   onClick={handleBackToCatalog}
-                  className="px-3 py-1 rounded bg-[#123D32] text-white text-xs font-bold"
+                  className="px-3 py-1 rounded-lg neo:rounded bg-[#013E37] neo:bg-[#123D32] text-white text-xs font-bold cursor-pointer"
                 >
                   Kembali ke Katalog
                 </button>
@@ -385,7 +385,7 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                     onClick={() => onSelectArticle(article)}
                     className="group cursor-pointer flex flex-col active:scale-[0.97] transition-transform"
                   >
-                    <div className="aspect-[4/3] w-full rounded-md overflow-hidden bg-[#123D32]/10 dark:bg-[#0D2B36] border border-[#171717]/20 dark:border-[#4CA7A1]/30 relative shadow-xs">
+                    <div className="aspect-[4/3] w-full rounded-lg neo:rounded-md overflow-hidden bg-[#FAF7F0] neo:bg-[#123D32]/10 border border-[#E6DEC8] neo:border-[#171717]/20 relative shadow-xs">
                       <ResilientGoogleDriveImage
                         src={article.coverImageUrl || DEFAULT_COVER_IMAGE}
                         fallbackSrc={DEFAULT_COVER_IMAGE}
@@ -395,7 +395,7 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                       />
                     </div>
                     <h4
-                      className="text-[11px] font-bold font-serif line-clamp-2 leading-tight mt-1.5 text-[#171717] dark:text-[#CEFEF1] group-hover:text-[#123D32] dark:group-hover:text-[#4CA7A1] transition"
+                      className="text-[11px] font-bold font-serif line-clamp-2 leading-tight mt-1.5 text-[#182C25] neo:text-[#171717] group-hover:text-[#6C151E] neo:group-hover:text-[#123D32] transition"
                       dangerouslySetInnerHTML={{ __html: autoWrapArabicText(article.title) }}
                     />
                   </div>
@@ -414,15 +414,15 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
             {lastReadArticle && (
               <div
                 data-aos="fade-up"
-                className="rounded-xl border-2 border-[#171717] dark:border-[#4CA7A1] bg-[#123D32] dark:bg-[#1F5F63] text-[#FAF7F0] p-3 shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722] space-y-2"
+                className="rounded-xl border border-[#013E37] bg-[#013E37] text-[#FFFDF7] p-3.5 shadow-sm neo:border-2 neo:border-[#171717] neo:bg-[#123D32] neo:text-[#FAF7F0] neo:p-3 neo:shadow-[3px_3px_0px_#171717] space-y-2"
               >
-                <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#D6AD52] dark:text-[#CEFEF1]">
-                  <Clock className="w-3 h-3 text-[#D6AD52] dark:text-[#CEFEF1]" />
+                <div className="flex items-center gap-1.5 text-[10px] font-semibold neo:font-extrabold uppercase tracking-wider text-[#FFEFB3] neo:text-[#D6AD52]">
+                  <Clock className="w-3 h-3 text-[#FFEFB3] neo:text-[#D6AD52]" />
                   <span>Artikel Terakhir Dibaca</span>
                 </div>
                 <div
                   onClick={() => onSelectArticle(lastReadArticle)}
-                  className="flex items-center gap-3 cursor-pointer group active:scale-[0.98] transition-transform bg-white/10 dark:bg-black/25 p-2 rounded-lg border border-white/15"
+                  className="flex items-center gap-3 cursor-pointer group active:scale-[0.98] transition-transform bg-white/10 p-2 rounded-lg border border-white/15"
                 >
                   <div className="w-20 h-14 shrink-0 rounded overflow-hidden bg-black/20 border border-white/20 relative">
                     <ResilientGoogleDriveImage
@@ -435,7 +435,7 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                   </div>
                   <div className="flex-1 min-w-0 pr-1">
                     <h3
-                      className="text-xs font-bold font-serif line-clamp-2 leading-snug text-white group-hover:text-[#D6AD52] dark:group-hover:text-[#CEFEF1] transition"
+                      className="text-xs font-bold font-serif line-clamp-2 leading-snug text-white group-hover:text-[#FFEFB3] neo:group-hover:text-[#D6AD52] transition"
                       dangerouslySetInnerHTML={{ __html: autoWrapArabicText(lastReadArticle.title) }}
                     />
                   </div>
@@ -444,11 +444,11 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
               </div>
             )}
 
-            {/* BAGIAN 2: KATALOG GENRE ARTIKEL (FRAME TERPISAH DENGAN BATAS VISUAL JELAS) */}
+            {/* BAGIAN 2: KATALOG GENRE ARTIKEL */}
             {genreGroups.length === 0 ? (
-              <div className="p-8 text-center rounded-xl border-2 border-dashed border-[#171717]/30 dark:border-[#4CA7A1]/30 bg-white/50 dark:bg-[#001722]/50 space-y-2">
-                <BookOpen className="w-8 h-8 text-[#123D32] dark:text-[#4CA7A1] mx-auto opacity-70" />
-                <p className="text-xs font-bold text-[#171717] dark:text-[#CEFEF1]">
+              <div className="p-8 text-center rounded-xl border border-dashed border-[#D9CEB4] bg-[#FFFDF7]/90 neo:border-2 neo:border-[#171717]/30 neo:bg-white/50 space-y-2">
+                <BookOpen className="w-8 h-8 text-[#6C151E] neo:text-[#123D32] mx-auto opacity-70" />
+                <p className="text-xs font-bold text-[#182C25] neo:text-[#171717]">
                   Belum ada artikel yang tersedia.
                 </p>
               </div>
@@ -459,29 +459,29 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                     key={genre.name}
                     data-aos="fade-up"
                     data-aos-delay={getAosDelay(gIdx, 2)}
-                    className="rounded-xl border-2 border-[#171717] dark:border-[#4CA7A1] bg-white dark:bg-[#001722] p-3 shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722] space-y-2.5"
+                    className="rounded-xl border border-[#E6DEC8] bg-[#FFFDF7] p-3.5 shadow-xs neo:border-2 neo:border-[#171717] neo:bg-white neo:p-3 neo:shadow-[3px_3px_0px_#171717] space-y-2.5"
                   >
-                    {/* Header Frame Genre (Dapat diklik untuk membuka Halaman Detail Genre) */}
+                    {/* Header Frame Genre */}
                     <div
                       onClick={() => handleSelectGenre(genre.name)}
-                      className="flex items-center justify-between cursor-pointer group pb-2 border-b border-[#171717]/10 dark:border-[#4CA7A1]/20 active:opacity-75"
+                      className="flex items-center justify-between cursor-pointer group pb-2 border-b border-[#E6DEC8] neo:border-[#171717]/10 active:opacity-75"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className="w-2 h-2 rounded-full bg-[#D6AD52] shrink-0" />
-                        <h3 className="font-serif font-bold text-xs sm:text-sm text-[#171717] dark:text-[#CEFEF1] group-hover:text-[#123D32] dark:group-hover:text-white transition truncate">
+                        <div className="w-2 h-2 rounded-full bg-[#6C151E] neo:bg-[#D6AD52] shrink-0" />
+                        <h3 className="font-serif font-bold text-xs sm:text-sm text-[#182C25] neo:text-[#171717] group-hover:text-[#6C151E] neo:group-hover:text-[#123D32] transition truncate">
                           {genre.name}
                         </h3>
-                        <span className="text-[10px] font-bold text-[#525855] dark:text-[#A6D6C9] shrink-0">
+                        <span className="text-[10px] font-semibold neo:font-bold text-[#5C6358] neo:text-[#525855] shrink-0">
                           ({genre.articles.length})
                         </span>
                       </div>
-                      <div className="flex items-center gap-1 text-[10px] font-extrabold text-[#123D32] dark:text-[#4CA7A1] group-hover:underline shrink-0">
+                      <div className="flex items-center gap-1 text-[10px] font-semibold neo:font-extrabold text-[#6C151E] neo:text-[#123D32] group-hover:underline shrink-0">
                         <span>Lihat Semua</span>
                         <ChevronRight className="w-3.5 h-3.5" />
                       </div>
                     </div>
 
-                    {/* Susunan Tiga Kolom dalam Satu Baris (Maksimal 3 Card) */}
+                    {/* Susunan Tiga Kolom dalam Satu Baris */}
                     <div className="grid grid-cols-3 gap-2">
                       {genre.articles.slice(0, 3).map((article) => (
                         <div
@@ -489,8 +489,7 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                           onClick={() => onSelectArticle(article)}
                           className="group cursor-pointer flex flex-col active:scale-[0.97] transition-transform"
                         >
-                          {/* Thumbnail */}
-                          <div className="aspect-[4/3] w-full rounded-md overflow-hidden bg-[#123D32]/10 dark:bg-[#0D2B36] border border-[#171717]/20 dark:border-[#4CA7A1]/30 relative shadow-xs">
+                          <div className="aspect-[4/3] w-full rounded-md overflow-hidden bg-[#FAF7F0] border border-[#E6DEC8] neo:bg-[#123D32]/10 neo:border-[#171717]/20 relative shadow-2xs">
                             <ResilientGoogleDriveImage
                               src={article.coverImageUrl || DEFAULT_COVER_IMAGE}
                               fallbackSrc={DEFAULT_COVER_IMAGE}
@@ -499,9 +498,8 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                               imageClassName="w-full h-full object-cover group-hover:scale-105 transition duration-200"
                             />
                           </div>
-                          {/* Judul Artikel (Tanpa metadata/deskripsi/tanggal) */}
                           <h4
-                            className="text-[11px] font-bold font-serif line-clamp-2 leading-tight mt-1.5 text-[#171717] dark:text-[#CEFEF1] group-hover:text-[#123D32] dark:group-hover:text-[#4CA7A1] transition"
+                            className="text-[11px] font-bold font-serif line-clamp-2 leading-tight mt-1.5 text-[#182C25] group-hover:text-[#6C151E] neo:text-[#171717] neo:group-hover:text-[#123D32] transition"
                             dangerouslySetInnerHTML={{ __html: autoWrapArabicText(article.title) }}
                           />
                         </div>
@@ -526,30 +524,30 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
         {/* HERO BANNER SECTION */}
         <div
           data-aos="fade-up"
-          className="relative overflow-hidden rounded-lg bg-[#123D32] dark:bg-[#1F5F63] text-[#FAF7F0] dark:text-[#CEFEF1] p-5 sm:p-6 border-2 border-[#171717] dark:border-[#4CA7A1] shadow-[5px_5px_0px_#171717] dark:shadow-[5px_5px_0px_#001722]"
+          className="relative overflow-hidden rounded-2xl bg-[#FFFDF7] text-[#182C25] p-6 sm:p-7 border border-[#E6DEC8] border-l-4 border-l-[#6C151E] shadow-[0_2px_12px_-2px_rgba(1,62,55,0.06)] neo:rounded-lg neo:bg-[#123D32] neo:text-[#FAF7F0] neo:p-5 neo:sm:p-6 neo:border-2 neo:border-[#171717] neo:shadow-[5px_5px_0px_#171717]"
         >
           <div className="relative z-10 max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#4CA7A1] border-2 border-[#171717] dark:border-[#001722] text-[#001722] text-[11px] font-extrabold uppercase tracking-wider">
-              <Sparkles className="w-3 h-3 text-[#001722]" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#6C151E]/8 border border-[#6C151E]/25 text-[#6C151E] text-[11px] font-semibold uppercase tracking-wider neo:rounded neo:bg-[#4CA7A1] neo:border-2 neo:border-[#171717] neo:text-[#001722] neo:font-extrabold">
+              <Sparkles className="w-3 h-3 text-[#6C151E] neo:text-[#001722]" />
               <span>Blog & Catatan Ilmu</span>
             </div>
-            <h1 className="dars-page-title font-bold font-serif tracking-tight text-white">
+            <h1 className="dars-page-title font-bold font-serif tracking-tight text-[#013E37] neo:text-white">
               Naskah, Faedah Kajian, & Artikel Dars with Osama
             </h1>
-            <p className="text-[#FAF7F0]/90 dark:text-[#A6D6C9] text-xs sm:text-[13px] leading-relaxed">
+            <p className="text-[#5C6358] neo:text-[#FAF7F0]/90 text-xs sm:text-[13px] leading-relaxed">
               Temukan artikel ilmiah, rangkuman tazkiyatun nufs, panduan tadabbur Al-Qur'an, serta catatan keilmuan Islam untuk membina pembaca setia.
             </p>
 
             {/* SEARCH BAR & SHARE BUTTON */}
             <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-              <div className="relative flex items-center flex-1 max-w-lg bg-white dark:bg-[#001722] border-2 border-[#171717] dark:border-[#4CA7A1] rounded-md shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722]">
-                <Search className="w-4 h-4 absolute left-3 text-[#123D32] dark:text-[#4CA7A1]" />
+              <div className="relative flex items-center flex-1 max-w-lg bg-[#FAF7F0] border border-[#D9CEB4] focus-within:border-[#013E37] focus-within:bg-white rounded-xl shadow-2xs neo:bg-white neo:border-2 neo:border-[#171717] neo:rounded-md neo:shadow-[3px_3px_0px_#171717]">
+                <Search className="w-4 h-4 absolute left-3 text-[#5C6358] neo:text-[#123D32]" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Cari artikel, topik, atau kata kunci..."
-                  className="w-full pl-9 pr-3.5 py-2 bg-transparent text-xs sm:text-[13px] font-semibold text-[#171717] dark:text-[#CEFEF1] placeholder:text-[#525855] dark:placeholder:text-[#A6D6C9] focus:outline-none"
+                  className="w-full pl-9 pr-3.5 py-2 bg-transparent text-xs sm:text-[13px] font-medium neo:font-semibold text-[#182C25] neo:text-[#171717] placeholder:text-[#5C6358] neo:placeholder:text-[#525855] focus:outline-none"
                 />
               </div>
 
@@ -557,10 +555,10 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                 type="button"
                 data-testid="share-blog-page-btn"
                 onClick={() => setShareModalOpen(true)}
-                className="px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider rounded-md border-2 border-[#171717] dark:border-[#001722] bg-[#D6AD52] hover:bg-[#E5BE65] text-[#171923] shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                className="px-4 py-2 text-xs font-semibold rounded-xl border border-[#013E37] bg-[#013E37] hover:bg-[#123D32] text-[#FFFDF7] shadow-xs neo:px-3.5 neo:font-extrabold neo:uppercase neo:tracking-wider neo:rounded-md neo:border-2 neo:border-[#171717] neo:bg-[#D6AD52] neo:hover:bg-[#E5BE65] neo:text-[#171923] neo:shadow-[3px_3px_0px_#171717] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
                 title="Bagikan tautan halaman utama Artikel Ilmiah"
               >
-                <Share2 className="w-3.5 h-3.5 text-[#171923]" />
+                <Share2 className="w-3.5 h-3.5 text-[#FFEFB3] neo:text-[#171923]" />
                 <span>Bagikan Artikel Ilmiah</span>
               </button>
             </div>
@@ -568,13 +566,13 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
         </div>
 
         {/* CATEGORY FILTER BUTTONS */}
-        <div className="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
           <button
             onClick={() => setSelectedCategory('all')}
-            className={`px-4 py-2 rounded-md text-xs font-extrabold whitespace-nowrap border-2 transition cursor-pointer ${
+            className={`px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap border transition cursor-pointer neo:rounded-md neo:font-extrabold neo:border-2 ${
               selectedCategory === 'all'
-                ? 'bg-[#123D32] text-[#FAF7F0] border-[#171717] shadow-[3px_3px_0px_#171717] dark:bg-[#4CA7A1] dark:text-[#001722] dark:border-[#001722] dark:shadow-[3px_3px_0px_#001722]'
-                : 'bg-white dark:bg-[#1F5F63] text-[#171717] dark:text-[#CEFEF1] border-[#171717] dark:border-[#4CA7A1] hover:bg-[#FAF7F0] dark:hover:bg-[#277277]'
+                ? 'bg-[#6C151E] text-[#FFFDF7] border-[#6C151E] shadow-xs neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717]'
+                : 'bg-[#FFFDF7] text-[#182C25] border-[#E6DEC8] hover:bg-[#FAF7F0] hover:border-[#6C151E]/40 neo:bg-white neo:text-[#171717] neo:border-[#171717] neo:hover:bg-[#FAF7F0]'
             }`}
           >
             Semua Artikel ({posts.length})
@@ -584,10 +582,10 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-md text-xs font-extrabold whitespace-nowrap border-2 transition cursor-pointer ${
+              className={`px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap border transition cursor-pointer neo:rounded-md neo:font-extrabold neo:border-2 ${
                 selectedCategory === cat
-                  ? 'bg-[#123D32] text-[#FAF7F0] border-[#171717] shadow-[3px_3px_0px_#171717] dark:bg-[#4CA7A1] dark:text-[#001722] dark:border-[#001722] dark:shadow-[3px_3px_0px_#001722]'
-                  : 'bg-white dark:bg-[#1F5F63] text-[#171717] dark:text-[#CEFEF1] border-[#171717] dark:border-[#4CA7A1] hover:bg-[#FAF7F0] dark:hover:bg-[#277277]'
+                  ? 'bg-[#6C151E] text-[#FFFDF7] border-[#6C151E] shadow-xs neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717]'
+                  : 'bg-[#FFFDF7] text-[#182C25] border-[#E6DEC8] hover:bg-[#FAF7F0] hover:border-[#6C151E]/40 neo:bg-white neo:text-[#171717] neo:border-[#171717] neo:hover:bg-[#FAF7F0]'
               }`}
             >
               {cat}
@@ -598,16 +596,16 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
         {/* FEATURED ARTICLE (IF AVAILABLE) */}
         {featuredPost && selectedCategory === 'all' && !searchQuery && (
           <div data-aos="fade-up" className="space-y-2.5">
-            <h2 className="text-xs font-extrabold text-[#123D32] dark:text-[#CEFEF1] uppercase tracking-widest flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#123D32] dark:text-[#4CA7A1]" />
+            <h2 className="text-xs font-bold neo:font-extrabold text-[#6C151E] neo:text-[#123D32] uppercase tracking-widest flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#6C151E] neo:text-[#123D32]" />
               <span>Artikel Unggulan Utama</span>
             </h2>
 
             <div
               onClick={() => onSelectArticle(featuredPost)}
-              className="nb-card-interactive overflow-hidden group cursor-pointer grid grid-cols-1 lg:grid-cols-12"
+              className="article-card nb-card-interactive overflow-hidden group cursor-pointer grid grid-cols-1 lg:grid-cols-12"
             >
-              <div className="lg:col-span-6 aspect-video lg:aspect-auto lg:max-h-[300px] relative overflow-hidden bg-[#123D32] dark:bg-[#0D2B36] border-b-2 lg:border-b-0 lg:border-r-2 border-[#171717] dark:border-[#4CA7A1]">
+              <div className="lg:col-span-6 aspect-video lg:aspect-auto lg:max-h-[300px] relative overflow-hidden bg-[#4A0E14] border-b border-[#F5DABF]/20 lg:border-b-0 lg:border-r neo:border-b-2 neo:lg:border-b-0 neo:lg:border-r-2 neo:border-[#171717]">
                 <ResilientGoogleDriveImage
                   src={featuredPost.coverImageUrl || DEFAULT_COVER_IMAGE}
                   fallbackSrc={DEFAULT_COVER_IMAGE}
@@ -615,32 +613,32 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                   aspectRatioClass="w-full h-full aspect-video lg:aspect-auto"
                   imageClassName="w-full h-full object-cover group-hover:scale-103 transition duration-300"
                 />
-                <span className="absolute top-3 left-3 px-2.5 py-0.5 bg-[#4CA7A1] text-[#001722] font-extrabold text-[11px] uppercase tracking-wider rounded border-2 border-[#171717] dark:border-[#001722] shadow-[2px_2px_0px_#171717] dark:shadow-[2px_2px_0px_#001722] flex items-center gap-1.5 z-10">
+                <span className="absolute top-3 left-3 px-2.5 py-0.5 bg-[#F5DABF] text-[#6C151E] font-bold text-[11px] uppercase tracking-wider rounded-md border border-[#E0B98E] shadow-sm neo:bg-[#4CA7A1] neo:text-[#001722] neo:font-extrabold neo:rounded neo:border-2 neo:border-[#171717] neo:shadow-[2px_2px_0px_#171717] flex items-center gap-1.5 z-10">
                   <Sparkles className="w-3 h-3" /> Artikel Unggulan
                 </span>
               </div>
 
-              <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-between space-y-3.5">
+              <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-between space-y-3.5 bg-[#6C151E] text-[#FFF5E9]">
                 <div className="space-y-3">
-                  <div className="flex items-center gap-3 text-xs text-[#525855] dark:text-[#A6D6C9] font-bold">
-                    <span className="px-2.5 py-0.5 rounded bg-[#4CA7A1] text-[#001722] border border-[#171717] dark:border-[#001722] font-extrabold text-[10px] uppercase">
+                  <div className="flex items-center gap-3 text-xs text-[#F5DABF] font-medium neo:font-bold">
+                    <span className="px-2.5 py-0.5 rounded bg-[#F5DABF] text-[#6C151E] border border-[#E0B98E] neo:border-[#171717] font-semibold neo:font-extrabold text-[10px] uppercase">
                       {featuredPost.category}
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-[#123D32] dark:text-[#A6D6C9]" />
+                      <Clock className="w-3.5 h-3.5 text-[#F5DABF]" />
                       {featuredPost.readingTimeMinutes} min baca
                     </span>
                   </div>
 
                   <h3
-                    className="text-lg sm:text-xl font-bold font-serif text-[#171717] dark:text-[#CEFEF1] leading-snug group-hover:text-[#123D32] dark:group-hover:text-white transition"
+                    className="text-lg sm:text-xl font-bold font-serif text-white group-hover:text-[#F5DABF] leading-snug transition"
                     dangerouslySetInnerHTML={{ __html: autoWrapArabicText(featuredPost.title) }}
                   />
 
                   {featuredPost.titleAr && (
                     <p
-                      className="font-amiri text-base sm:text-lg text-[#123D32] dark:text-[#CEFEF1] font-bold leading-[1.9]"
+                      className="font-amiri text-base sm:text-lg text-[#F5DABF] font-bold leading-[1.9]"
                       dir="rtl"
                     >
                       {featuredPost.titleAr}
@@ -649,14 +647,14 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
 
                   <p
                     style={fontControl.style}
-                    className="reading-scalable-text text-[#525855] dark:text-[#A6D6C9] line-clamp-3 leading-relaxed"
+                    className="reading-scalable-text text-[#FFF5E9]/90 line-clamp-3 leading-relaxed"
                     dangerouslySetInnerHTML={{ __html: autoWrapArabicText(featuredPost.excerpt) }}
                   />
                 </div>
 
-                <div className="pt-4 border-t-2 border-[#171717] dark:border-[#4CA7A1] flex items-center justify-between">
+                <div className="pt-4 border-t border-[#F5DABF]/20 neo:border-t-2 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-md bg-[#001722] text-[#CEFEF1] font-bold text-xs flex items-center justify-center border-2 border-[#171717] dark:border-[#4CA7A1] overflow-hidden shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-[#FAF7F0] text-[#6C151E] font-bold text-xs flex items-center justify-center border border-[#E0B98E] neo:rounded-md neo:border-2 neo:border-[#171717] overflow-hidden shrink-0">
                       {(featuredPost.authorPhoto || instructorPhoto) && !featuredPhotoError ? (
                         <img
                           src={resolveDisplayImageUrl(featuredPost.authorPhoto || instructorPhoto)}
@@ -669,10 +667,10 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                       )}
                     </div>
                     <div className="text-xs">
-                      <p className="font-bold text-[#171717] dark:text-[#A6D6C9]">
+                      <p className="font-semibold neo:font-bold text-white">
                         {featuredPost.authorName}
                       </p>
-                      <p className="text-[11px] text-[#525855] dark:text-[#A6D6C9]/80">
+                      <p className="text-[11px] text-[#F5DABF]">
                         {new Date(
                           featuredPost.publishedAt || featuredPost.createdAt
                         ).toLocaleDateString('id-ID', {
@@ -684,7 +682,7 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                     </div>
                   </div>
 
-                  <span className="px-2.5 py-1 rounded border border-[#171717] dark:border-[#4CA7A1] text-xs font-extrabold text-[#123D32] dark:text-[#4CA7A1] flex items-center gap-1 group-hover:bg-[#123D32] group-hover:text-white dark:group-hover:bg-[#4CA7A1] dark:group-hover:text-[#001722] transition">
+                  <span className="px-3 py-1.5 rounded-lg border border-[#F5DABF]/70 bg-transparent text-xs font-semibold text-[#F5DABF] flex items-center gap-1 group-hover:bg-[#F5DABF] group-hover:text-[#6C151E] neo:px-2.5 neo:py-1 neo:rounded neo:border-2 neo:border-[#F5DABF] neo:font-extrabold transition">
                     Baca Artikel <ChevronRight className="w-4 h-4" />
                   </span>
                 </div>
@@ -708,8 +706,8 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
 
         {/* REGULAR ARTICLES GRID */}
         <div className="space-y-4">
-          <div data-aos="fade-up" className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#171717] dark:border-[#4CA7A1] pb-2.5">
-            <h2 className="dars-section-title font-bold font-serif text-[#171717] dark:text-[#CEFEF1]">
+          <div data-aos="fade-up" className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] pb-2.5">
+            <h2 className="dars-section-title font-bold font-serif text-[#013E37] neo:text-[#171717]">
               Daftar Artikel Terbaru ({filteredPosts.length})
             </h2>
 
@@ -732,9 +730,9 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                   key={i}
                   className="w-[84vw] max-w-[340px] shrink-0 sm:w-auto sm:shrink nb-card p-4 animate-pulse space-y-3"
                 >
-                  <div className="aspect-video bg-[#171717]/10 dark:bg-[#0D2B36] rounded-md" />
-                  <div className="h-4 bg-[#171717]/10 dark:bg-[#0D2B36] rounded w-3/4" />
-                  <div className="h-3 bg-[#171717]/10 dark:bg-[#0D2B36] rounded w-1/2" />
+                  <div className="aspect-video bg-[#FAF7F0] neo:bg-[#171717]/10 rounded-md" />
+                  <div className="h-4 bg-[#FAF7F0] neo:bg-[#171717]/10 rounded w-3/4" />
+                  <div className="h-3 bg-[#FAF7F0] neo:bg-[#171717]/10 rounded w-1/2" />
                 </div>
               ))}
             </div>
@@ -751,11 +749,11 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
               />
             ) : (
               <div className="p-12 text-center nb-card space-y-3">
-                <BookOpen className="w-12 h-12 text-[#123D32] dark:text-[#4CA7A1] mx-auto" />
-                <p className="text-sm font-bold text-[#171717] dark:text-[#CEFEF1]">
+                <BookOpen className="w-12 h-12 text-[#6C151E] neo:text-[#123D32] mx-auto" />
+                <p className="text-sm font-bold text-[#182C25] neo:text-[#171717]">
                   Tidak ada artikel yang ditemukan.
                 </p>
-                <p className="text-xs text-[#525855] dark:text-[#A6D6C9]">
+                <p className="text-xs text-[#5C6358] neo:text-[#525855]">
                   Coba gunakan kata kunci pencarian lain atau pilih kategori artikel yang tersedia.
                 </p>
               </div>
@@ -773,12 +771,11 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                     data-card-type="article"
                     data-aos="fade-up"
                     data-aos-delay={getAosDelay(idx, 4)}
-                    className="article-card card-artikel nb-card-interactive overflow-hidden flex flex-col justify-between group cursor-pointer h-full border-2 border-[#171717] shadow-[3px_3px_0px_#171717]"
-                    style={{ backgroundColor: '#6C151E', color: '#FFF5E9' }}
+                    className="article-card card-artikel nb-card-interactive overflow-hidden flex flex-col justify-between group cursor-pointer h-full"
                   >
                     <div>
                       {/* Image cover */}
-                      <div className="aspect-video w-full bg-[#4A0E14] overflow-hidden relative border-b-2 border-[#171717]">
+                      <div className="aspect-video w-full bg-[#4A0E14] border-b border-[#F5DABF]/20 neo:border-b-2 neo:border-[#171717] overflow-hidden relative">
                         <ResilientGoogleDriveImage
                           src={post.coverImageUrl || DEFAULT_COVER_IMAGE}
                           fallbackSrc={DEFAULT_COVER_IMAGE}
@@ -789,8 +786,8 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                       </div>
 
                       {/* Title & Metadata */}
-                      <div className="p-3.5 sm:p-4 space-y-2 bg-[#6C151E] text-[#FFF5E9]">
-                        <div className="flex items-center gap-2 text-[11px] text-[#F5DABF] font-bold">
+                      <div className="p-4 space-y-2 bg-[#6C151E] text-[#FFF5E9]">
+                        <div className="flex items-center gap-2 text-[11px] text-[#F5DABF] font-medium neo:font-bold">
                           <span className="flex items-center gap-1">
                             <Calendar className="w-3 h-3 text-[#F5DABF]" />
                             <span className="truncate">
@@ -831,7 +828,7 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                               .map((catName, catIdx) => (
                                 <span
                                   key={catIdx}
-                                  className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-[#F5DABF] text-[#6C151E] border border-[#171717] shadow-[1.5px_1.5px_0px_#171717] inline-block"
+                                  className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-[#F5DABF] text-[#6C151E] border border-[#E0B98E] neo:font-extrabold neo:border-[#171717] neo:shadow-[1.5px_1.5px_0px_#171717] inline-block"
                                 >
                                   {catName}
                                 </span>
@@ -848,17 +845,17 @@ export const BlogListView: React.FC<BlogListViewProps> = ({
                     </div>
 
                     {/* Footer info */}
-                    <div className="px-3.5 sm:px-4 py-2.5 border-t-2 border-[#F5DABF]/20 bg-[#6C151E] text-[#FFF5E9] flex items-center justify-between text-xs">
+                    <div className="px-4 py-2.5 border-t border-[#F5DABF]/20 neo:border-t-2 bg-[#6C151E] text-[#FFF5E9] flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className="w-6 h-6 rounded bg-[#FAF7F0] text-[#6C151E] border border-[#171717] font-bold text-[10px] flex items-center justify-center shrink-0">
+                        <div className="w-6 h-6 rounded-md bg-[#FAF7F0] text-[#6C151E] border border-[#E0B98E] neo:rounded neo:border-[#171717] font-bold text-[10px] flex items-center justify-center shrink-0">
                           {post.authorName.charAt(0)}
                         </div>
-                        <span className="font-bold text-[#F5DABF] text-[11px] truncate max-w-[100px] sm:max-w-[120px]">
+                        <span className="font-medium neo:font-bold text-[#F5DABF] text-[11px] truncate max-w-[100px] sm:max-w-[120px]">
                           {post.authorName}
                         </span>
                       </div>
 
-                      <span className="px-2 py-0.5 rounded border-2 border-[#F5DABF] text-[#F5DABF] font-extrabold text-[10px] flex items-center gap-0.5 group-hover:bg-[#F5DABF] group-hover:text-[#6C151E] transition shrink-0">
+                      <span className="px-2.5 py-0.5 rounded-md border border-[#F5DABF]/70 text-[#F5DABF] font-semibold text-[10.5px] neo:px-2 neo:rounded neo:border-2 neo:border-[#F5DABF] neo:font-extrabold neo:text-[10px] flex items-center gap-0.5 group-hover:bg-[#F5DABF] group-hover:text-[#6C151E] transition shrink-0">
                         Baca <ChevronRight className="w-3 h-3" />
                       </span>
                     </div>

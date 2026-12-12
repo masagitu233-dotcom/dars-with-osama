@@ -1,12 +1,13 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant neo (&:where([data-site-theme="neo-brutalist"], [data-site-theme="neo-brutalist"] *));
 
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Newsreader", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-arabic: "Scheherazade New", "Amiri", "Traditional Arabic", serif;
+  --font-arabic: "Amiri", "Scheherazade New", "Traditional Arabic", serif;
 
   /* Light Mode Core Palette */
   --color-cream: #FAF7F0;
@@ -15,7 +16,7 @@
   --color-charcoal-light: #525856;
   --color-slate-gray: #525856;
 
-  /* Dark Mode Core Palette (Midnight Navy #171923, Secondary #252936, Accent Soft Gold #C6A75E, Warm White #F0EEE8) */
+  /* Dark Mode Core Palette (legacy fallback variables) */
   --color-navy-deep: #171923;
   --color-navy-bg: #171923;
   --color-navy-surface: #252936;
@@ -34,7 +35,63 @@
   --color-sky: #C6A75E;
 }
 
-:root {
+/* ==========================================================================
+   DUAL THEME SYSTEM: ELEGANT MINIMALIST (DEFAULT) & NEO-BRUTALIST (ALT)
+   ========================================================================== */
+
+:root,
+html[data-site-theme="elegant-minimalist"] {
+  --dars-bg: #FFF3D5;
+  --dars-bg-secondary: #FAF7F0;
+  --dars-surface: #FFFDF7;
+  --dars-surface-alt: #FAF7F0;
+  --dars-surface-soft: #FFEFB3;
+  --dars-primary: #013E37;
+  --dars-primary-hover: #123D32;
+  --dars-accent: #FFEFB3;
+  --dars-gold: #D6AD52;
+  --dars-text: #182C25;
+  --dars-text-secondary: #5C6358;
+  --dars-border: #E6DEC8;
+  --dars-border-strong: #D9CEB4;
+  --dars-divider: #E6DEC8;
+  --dars-shadow-sm: 0 1px 2px rgba(1, 62, 55, 0.04);
+  --dars-shadow: 0 2px 10px -2px rgba(1, 62, 55, 0.06), 0 1px 3px rgba(1, 62, 55, 0.03);
+  --dars-shadow-hover: 0 12px 28px -6px rgba(1, 62, 55, 0.11), 0 4px 10px -2px rgba(1, 62, 55, 0.05);
+
+  --nb-bg-deep: #FAF7F0;
+  --nb-bg: #FFF3D5;
+  --nb-bg-subtle: #FAF7F0;
+  --nb-surface: #FFFDF7;
+  --nb-surface-alt: #FAF7F0;
+  --nb-surface-elevated: #F5EFE2;
+  --nb-text: #182C25;
+  --nb-text-secondary: #5C6358;
+  --nb-text-muted: #5C6358;
+  --nb-border: #E6DEC8;
+  --nb-border-strong: #D9CEB4;
+  --nb-divider: #E6DEC8;
+  --nb-shadow: rgba(1, 62, 55, 0.08);
+  --nb-accent: #013E37;
+  --nb-accent-gold: #D6AD52;
+  --nb-focus: #013E37;
+}
+
+html[data-site-theme="neo-brutalist"] {
+  --dars-bg: #FFF3D5;
+  --dars-bg-secondary: #FAF7F0;
+  --dars-surface: #FFFFFF;
+  --dars-surface-alt: #FAF7F0;
+  --dars-surface-soft: #EFE5D2;
+  --dars-primary: #123D32;
+  --dars-primary-hover: #0E3128;
+  --dars-accent: #D6AD52;
+  --dars-text: #171717;
+  --dars-text-secondary: #525856;
+  --dars-border: #171717;
+  --dars-border-strong: #171717;
+  --dars-divider: rgba(23, 23, 23, 0.25);
+
   --nb-bg-deep: #EFE5D2;
   --nb-bg: #FFF3D5;
   --nb-bg-subtle: #F4EFE4;
@@ -53,58 +110,39 @@
   --nb-focus: #123D32;
 }
 
-.dark {
-  --nb-bg-deep: #171923;
-  --nb-bg: #171923;
-  --nb-bg-subtle: #171923;
-  --nb-surface: #303544;
-  --nb-surface-alt: #303544;
-  --nb-surface-elevated: #3A3F52;
-  --nb-text: #F0EEE8;
-  --nb-text-secondary: #B7BBC7;
-  --nb-text-muted: #8E94A5;
-  --nb-border: #454B5E;
-  --nb-border-strong: #C6A75E;
-  --nb-divider: #454B5E;
-  --nb-shadow: #11121A;
-  --nb-accent: #C6A75E;
-  --nb-accent-gold: #C6A75E;
-  --nb-focus: #C6A75E;
-  color-scheme: dark;
-}
-
-/* Neo-Brutalist Graph Paper Grid Background */
+/* Warm Cream Canvas without grid for Elegant Minimalist; Graph Paper Grid strictly for Neo-Brutalist */
 .bg-neo-grid {
   background-color: #FFF3D5;
-  background-image: 
+  background-image: none;
+}
+
+html[data-site-theme="neo-brutalist"] .bg-neo-grid {
+  background-color: #FFF3D5;
+  background-image:
     linear-gradient(#DCCFA8 2px, transparent 2px),
     linear-gradient(90deg, #DCCFA8 2px, transparent 2px);
   background-size: 34px 34px;
   background-position: -2px -2px;
 }
 
-.dark .bg-neo-grid {
-  background-color: #0D2B36 !important;
-  background-image: 
-    linear-gradient(rgba(206, 254, 241, 0.18) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(206, 254, 241, 0.18) 2px, transparent 2px);
-  background-size: 34px 34px;
-  background-position: -2px -2px;
-}
-
 @layer base {
   body {
-    background-color: var(--nb-bg);
-    background-image: 
-      linear-gradient(#DCCFA8 2px, transparent 2px),
-      linear-gradient(90deg, #DCCFA8 2px, transparent 2px);
-    background-size: 34px 34px;
-    background-position: -2px -2px;
+    background-color: var(--dars-bg);
+    background-image: none;
     color: var(--nb-text);
     font-family: var(--font-sans);
     transition: background-color 0.2s ease, color 0.2s ease;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+  }
+
+  html[data-site-theme="neo-brutalist"] body {
+    background-color: var(--nb-bg);
+    background-image:
+      linear-gradient(#DCCFA8 2px, transparent 2px),
+      linear-gradient(90deg, #DCCFA8 2px, transparent 2px);
+    background-size: 34px 34px;
+    background-position: -2px -2px;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -115,13 +153,8 @@
   }
 
   select option {
-    background-color: #FFFFFF;
-    color: #171717;
-  }
-
-  .dark select option {
-    background-color: #303544;
-    color: #F0EEE8;
+    background-color: #FFFDF7;
+    color: #182C25;
   }
 }
 
@@ -134,217 +167,245 @@
 }
 
 /* ==========================================================================
-   NEO-BRUTALIST COMPONENT SYSTEM (CRISP 2PX BORDERS & OFFSET SHADOWS)
-   - Light Mode: 2px solid #171717 + crisp #171717 offset shadow
-   - Dark Mode:  Surface #32343C, 2px solid Slate/Charcoal #4A4D5A + #12121D offset shadow
+   DUAL THEME COMPONENT SYSTEM
+   - Default (elegant-minimalist): Warm cream canvas (#FFF3D5), 1px soft beige #E6DEC8 borders, soft emerald shadows, #FFFDF7 surfaces
+   - Alternative (neo-brutalist): 2px solid #171717 borders & offset block shadows
    ========================================================================== */
 
+@layer components {
 .nb-card {
+  background-color: var(--dars-surface);
+  color: var(--dars-text);
+  border: 1px solid var(--dars-border);
+  box-shadow: var(--dars-shadow);
+  border-radius: 0.75rem;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+html[data-site-theme="neo-brutalist"] .nb-card {
   background-color: var(--nb-surface);
   color: var(--nb-text);
   border: 2px solid var(--nb-border);
   box-shadow: 4px 4px 0px var(--nb-shadow);
   border-radius: 0.625rem;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
-}
-
-.dark .nb-card {
-  background-color: #303544 !important;
-  color: #F0EEE8 !important;
-  border: 2px solid #454B5E !important;
-  box-shadow: 4px 4px 0px #11121A;
 }
 
 .nb-card-interactive {
-  background-color: var(--nb-surface);
-  color: var(--nb-text);
-  border: 2px solid var(--nb-border);
-  box-shadow: 4px 4px 0px var(--nb-shadow);
-  border-radius: 0.625rem;
-  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.18s ease, background-color 0.18s ease;
-}
-
-.dark .nb-card-interactive {
-  background-color: #303544 !important;
-  color: #F0EEE8 !important;
-  border: 2px solid #454B5E !important;
-  box-shadow: 4px 4px 0px #11121A;
+  background-color: var(--dars-surface);
+  color: var(--dars-text);
+  border: 1px solid var(--dars-border);
+  box-shadow: var(--dars-shadow);
+  border-radius: 0.75rem;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .nb-card-interactive:hover {
-  transform: translate(-2px, -2px);
-  border-color: var(--nb-border);
-  box-shadow: 6px 6px 0px var(--nb-shadow);
-}
-
-.dark .nb-card-interactive:hover {
-  background-color: #3A3F52 !important;
-  border-color: #C6A75E !important;
-  box-shadow: 6px 6px 0px #11121A;
+  transform: translateY(-2px);
+  border-color: var(--dars-accent);
+  box-shadow: var(--dars-shadow-hover);
 }
 
 .nb-card-interactive:focus-visible {
   outline: 2px solid var(--nb-focus);
   outline-offset: 2px;
-  border-color: var(--nb-border);
 }
 
 .nb-card-interactive:active {
+  transform: translateY(0px);
+}
+
+html[data-site-theme="neo-brutalist"] .nb-card-interactive {
+  background-color: var(--nb-surface);
+  color: var(--nb-text);
+  border: 2px solid var(--nb-border);
+  box-shadow: 4px 4px 0px var(--nb-shadow);
+  border-radius: 0.625rem;
+}
+
+html[data-site-theme="neo-brutalist"] .nb-card-interactive:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--nb-border);
+  box-shadow: 6px 6px 0px var(--nb-shadow);
+}
+
+html[data-site-theme="neo-brutalist"] .nb-card-interactive:active {
   transform: translate(0px, 0px);
   box-shadow: 2px 2px 0px var(--nb-shadow);
 }
 
 /* Reading Surface (Long-form Content, Articles, Q&A Detail, Modals) */
 .nb-reading-surface {
+  background-color: var(--dars-surface);
+  color: var(--dars-text);
+  border: 1px solid var(--dars-border);
+  box-shadow: var(--dars-shadow);
+  border-radius: 0.75rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+html[data-site-theme="neo-brutalist"] .nb-reading-surface {
   background-color: var(--nb-surface);
   color: var(--nb-text);
   border: 2px solid var(--nb-border);
   box-shadow: 4px 4px 0px var(--nb-shadow);
   border-radius: 0.625rem;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.dark .nb-reading-surface {
-  background-color: #303544 !important;
-  color: #F0EEE8 !important;
-  border: 2px solid #454B5E !important;
-  box-shadow: 4px 4px 0px #11121A;
 }
 
 /* ==========================================================================
-   THREE MAIN SECTION CARD COLOR IDENTITIES (MANDATORY OVERRIDES)
-   A. Artikel Ilmiah: Background Bordo #6C151E
-   B. Pembelajaran: Background Green #0F3D3A
-   C. Tanya Jawab: Background Cream #F5DABF
+   SECTION CARD IDENTITIES (ELEGANT MINIMALIST VS NEO-BRUTALIST)
+   - Both themes share the exact rubric color composition:
+     Artikel #6C151E, Pembelajaran #0F3D3A, Tanya Jawab #F5DABF, Library #F0BE49
+   - Elegant Minimalist: soft borders, rounded-xl (0.75rem), subtle shadow
+   - Neo-Brutalist: 2px #171717 border, rounded-lg (0.625rem), hard 4px shadow
    ========================================================================== */
 
-/* A. Card Artikel Ilmiah - Bordo #6C151E */
 .article-card,
 .card-artikel,
 .nb-card-interactive.article-card,
 .nb-card-interactive.card-artikel,
 div[data-card-type="article"] {
-  background-color: #6C151E !important;
-  color: #FFF5E9 !important;
-  border-color: #171717;
-  box-shadow: 4px 4px 0px #171717;
+  background-color: #6C151E;
+  color: #FFF5E9;
+  border: 1px solid rgba(74, 14, 20, 0.75);
+  box-shadow: var(--dars-shadow);
+  border-radius: 0.75rem;
 }
 
-.dark .article-card,
-.dark .card-artikel,
-.dark .nb-card-interactive.article-card,
-.dark .nb-card-interactive.card-artikel,
-.dark div[data-card-type="article"] {
-  background-color: #6C151E !important;
-  color: #FFF5E9 !important;
-  border-color: #171717 !important;
-  box-shadow: 4px 4px 0px #171717 !important;
+.article-card:hover,
+div[data-card-type="article"]:hover {
+  border-color: rgba(245, 218, 191, 0.55);
+  box-shadow: var(--dars-shadow-hover);
 }
 
-/* B. Card Pembelajaran - Green #0F3D3A */
 .course-card,
 .card-pembelajaran,
 .nb-card-interactive.course-card,
 .nb-card-interactive.card-pembelajaran,
 div[data-card-type="course"] {
-  background-color: #0F3D3A !important;
-  color: #FFF5E9 !important;
-  border-color: #171717;
-  box-shadow: 4px 4px 0px #171717;
+  background-color: #0F3D3A;
+  color: #FFF5E9;
+  border: 1px solid rgba(9, 38, 36, 0.75);
+  box-shadow: var(--dars-shadow);
+  border-radius: 0.75rem;
 }
 
-.dark .course-card,
-.dark .card-pembelajaran,
-.dark .nb-card-interactive.course-card,
-.dark .nb-card-interactive.card-pembelajaran,
-.dark div[data-card-type="course"] {
-  background-color: #0F3D3A !important;
-  color: #FFF5E9 !important;
-  border-color: #171717 !important;
-  box-shadow: 4px 4px 0px #171717 !important;
+.course-card:hover,
+div[data-card-type="course"]:hover {
+  border-color: rgba(245, 218, 191, 0.5);
+  box-shadow: var(--dars-shadow-hover);
 }
 
-/* C. Card Tanya Jawab - Cream #F5DABF */
 .qa-card,
 .card-tanya-jawab,
 .nb-card-interactive.qa-card,
 .nb-card-interactive.card-tanya-jawab,
 div[data-card-type="qa"] {
-  background-color: #F5DABF !important;
-  color: #0F3D3A !important;
-  border-color: #171717;
-  box-shadow: 4px 4px 0px #171717;
+  background-color: #F5DABF;
+  color: #0F3D3A;
+  border: 1px solid rgba(198, 141, 83, 0.5);
+  box-shadow: var(--dars-shadow);
+  border-radius: 0.75rem;
 }
 
-.dark .qa-card,
-.dark .card-tanya-jawab,
-.dark .nb-card-interactive.qa-card,
-.dark .nb-card-interactive.card-tanya-jawab,
-.dark div[data-card-type="qa"] {
-  background-color: #F5DABF !important;
-  color: #0F3D3A !important;
-  border-color: #171717 !important;
-  box-shadow: 4px 4px 0px #171717 !important;
+.qa-card:hover,
+div[data-card-type="qa"]:hover {
+  border-color: rgba(108, 21, 30, 0.35);
+  box-shadow: var(--dars-shadow-hover);
 }
 
-/* D. Card Library Digital - Wheat Field Sunrise #F0BE49 */
 .library-card,
 .card-library,
 .nb-card-interactive.library-card,
 .nb-card-interactive.card-library,
 div[data-card-type="library"] {
-  background-color: #F0BE49 !important;
-  color: #0F3D3A !important;
-  border-color: #171717;
-  box-shadow: 4px 4px 0px #171717;
+  background-color: #F0BE49;
+  color: #0F3D3A;
+  border: 1px solid rgba(196, 149, 44, 0.55);
+  box-shadow: var(--dars-shadow);
+  border-radius: 0.75rem;
 }
 
 .library-card:hover,
-.card-library:hover,
-.nb-card-interactive.library-card:hover,
-.nb-card-interactive.card-library:hover,
 div[data-card-type="library"]:hover {
-  background-color: #F0BE49 !important;
-  border-color: #171717 !important;
-  box-shadow: 6px 6px 0px #171717 !important;
+  border-color: rgba(15, 61, 58, 0.38);
+  box-shadow: var(--dars-shadow-hover);
 }
 
-.dark .library-card,
-.dark .card-library,
-.dark .nb-card-interactive.library-card,
-.dark .nb-card-interactive.card-library,
-.dark div[data-card-type="library"] {
-  background-color: #F0BE49 !important;
-  color: #0F3D3A !important;
-  border-color: #171717 !important;
-  box-shadow: 4px 4px 0px #171717 !important;
+/* A. Neo-Brutalist: Card Artikel Ilmiah - Bordo #6C151E */
+html[data-site-theme="neo-brutalist"] .article-card,
+html[data-site-theme="neo-brutalist"] .card-artikel,
+html[data-site-theme="neo-brutalist"] .nb-card-interactive.article-card,
+html[data-site-theme="neo-brutalist"] .nb-card-interactive.card-artikel,
+html[data-site-theme="neo-brutalist"] div[data-card-type="article"] {
+  background-color: #6C151E;
+  color: #FFF5E9;
+  border: 2px solid #171717;
+  box-shadow: 4px 4px 0px #171717;
+  border-radius: 0.625rem;
 }
 
-.dark .library-card:hover,
-.dark .card-library:hover,
-.dark .nb-card-interactive.library-card:hover,
-.dark .nb-card-interactive.card-library:hover,
-.dark div[data-card-type="library"]:hover {
-  background-color: #F0BE49 !important;
-  border-color: #171717 !important;
-  box-shadow: 6px 6px 0px #171717 !important;
+html[data-site-theme="neo-brutalist"] .article-card:hover,
+html[data-site-theme="neo-brutalist"] div[data-card-type="article"]:hover {
+  border-color: #171717;
+  box-shadow: 6px 6px 0px #171717;
 }
 
-/* Content Cards Dark Mode Styling for other non-identity cards */
-.dark .stat-card,
-.dark .session-card,
-.dark .q-card {
-  background-color: #303544 !important;
-  color: #F0EEE8 !important;
-  border: 2px solid #454B5E !important;
-  box-shadow: 4px 4px 0px #11121A !important;
+/* B. Neo-Brutalist: Card Pembelajaran - Green #0F3D3A */
+html[data-site-theme="neo-brutalist"] .course-card,
+html[data-site-theme="neo-brutalist"] .card-pembelajaran,
+html[data-site-theme="neo-brutalist"] .nb-card-interactive.course-card,
+html[data-site-theme="neo-brutalist"] .nb-card-interactive.card-pembelajaran,
+html[data-site-theme="neo-brutalist"] div[data-card-type="course"] {
+  background-color: #0F3D3A;
+  color: #FFF5E9;
+  border: 2px solid #171717;
+  box-shadow: 4px 4px 0px #171717;
+  border-radius: 0.625rem;
 }
 
-.dark .stat-card:hover,
-.dark .session-card:hover {
-  background-color: #3A3F52 !important;
-  border-color: #C6A75E !important;
-  box-shadow: 6px 6px 0px #11121A !important;
+html[data-site-theme="neo-brutalist"] .course-card:hover,
+html[data-site-theme="neo-brutalist"] div[data-card-type="course"]:hover {
+  border-color: #171717;
+  box-shadow: 6px 6px 0px #171717;
+}
+
+/* C. Neo-Brutalist: Card Tanya Jawab - Cream #F5DABF */
+html[data-site-theme="neo-brutalist"] .qa-card,
+html[data-site-theme="neo-brutalist"] .card-tanya-jawab,
+html[data-site-theme="neo-brutalist"] .nb-card-interactive.qa-card,
+html[data-site-theme="neo-brutalist"] .nb-card-interactive.card-tanya-jawab,
+html[data-site-theme="neo-brutalist"] div[data-card-type="qa"] {
+  background-color: #F5DABF;
+  color: #0F3D3A;
+  border: 2px solid #171717;
+  box-shadow: 4px 4px 0px #171717;
+  border-radius: 0.625rem;
+}
+
+html[data-site-theme="neo-brutalist"] .qa-card:hover,
+html[data-site-theme="neo-brutalist"] div[data-card-type="qa"]:hover {
+  border-color: #171717;
+  box-shadow: 6px 6px 0px #171717;
+}
+
+/* D. Neo-Brutalist: Card Library Digital - Wheat Field Sunrise #F0BE49 */
+html[data-site-theme="neo-brutalist"] .library-card,
+html[data-site-theme="neo-brutalist"] .card-library,
+html[data-site-theme="neo-brutalist"] .nb-card-interactive.library-card,
+html[data-site-theme="neo-brutalist"] .nb-card-interactive.card-library,
+html[data-site-theme="neo-brutalist"] div[data-card-type="library"] {
+  background-color: #F0BE49;
+  color: #0F3D3A;
+  border: 2px solid #171717;
+  box-shadow: 4px 4px 0px #171717;
+  border-radius: 0.625rem;
+}
+
+html[data-site-theme="neo-brutalist"] .library-card:hover,
+html[data-site-theme="neo-brutalist"] div[data-card-type="library"]:hover {
+  background-color: #F0BE49;
+  border-color: #171717;
+  box-shadow: 6px 6px 0px #171717;
 }
 
 /* Buttons & Variants */
@@ -354,22 +415,21 @@ div[data-card-type="library"]:hover {
   justify-content: center;
   gap: 0.45rem;
   font-family: var(--font-sans);
-  font-weight: 700;
-  border: 2px solid var(--nb-border);
-  box-shadow: 2px 2px 0px var(--nb-shadow);
-  border-radius: 0.375rem;
-  transition: all 0.15s ease;
+  font-weight: 600;
+  border: 1px solid var(--dars-border);
+  box-shadow: var(--dars-shadow-sm);
+  border-radius: 0.5rem;
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
 }
 
 .nb-btn:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0px var(--nb-shadow);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(1, 62, 55, 0.12);
 }
 
 .nb-btn:active:not(:disabled) {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px var(--nb-shadow);
+  transform: translateY(0px);
 }
 
 .nb-btn:focus-visible {
@@ -384,129 +444,151 @@ div[data-card-type="library"]:hover {
   box-shadow: none;
 }
 
+html[data-site-theme="neo-brutalist"] .nb-btn {
+  font-weight: 700;
+  border: 2px solid var(--nb-border);
+  box-shadow: 2px 2px 0px var(--nb-shadow);
+  border-radius: 0.375rem;
+}
+
+html[data-site-theme="neo-brutalist"] .nb-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--nb-shadow);
+}
+
+html[data-site-theme="neo-brutalist"] .nb-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--nb-shadow);
+}
+
 .nb-btn-primary {
+  background-color: #013E37;
+  color: #FFFFFF;
+  border-color: #013E37;
+}
+
+.nb-btn-primary:hover:not(:disabled) {
+  background-color: #123D32;
+  border-color: #123D32;
+}
+
+html[data-site-theme="neo-brutalist"] .nb-btn-primary {
   background-color: #123D32;
   color: #FAF7F0;
   border-color: #171717;
 }
 
-.nb-btn-primary:hover:not(:disabled) {
+html[data-site-theme="neo-brutalist"] .nb-btn-primary:hover:not(:disabled) {
   background-color: #0E3128;
-}
-
-.dark .nb-btn-primary {
-  background-color: #C6A75E !important;
-  color: #171923 !important;
-  border-color: #C6A75E !important;
-}
-
-.dark .nb-btn-primary:hover:not(:disabled) {
-  background-color: #D4B76E !important;
-  color: #171923 !important;
-  border-color: #D4B76E !important;
+  border-color: #171717;
 }
 
 .nb-btn-secondary {
+  background-color: #FFFDF7;
+  color: #182C25;
+  border-color: #E6DEC8;
+}
+
+.nb-btn-secondary:hover:not(:disabled) {
+  background-color: #FAF7F0;
+  border-color: #D6AD52;
+  color: #013E37;
+}
+
+html[data-site-theme="neo-brutalist"] .nb-btn-secondary {
   background-color: #FAF7F0;
   color: #171717;
   border-color: #171717;
 }
 
-.nb-btn-secondary:hover:not(:disabled) {
+html[data-site-theme="neo-brutalist"] .nb-btn-secondary:hover:not(:disabled) {
   background-color: #EFE5D2;
-}
-
-.dark .nb-btn-secondary {
-  background-color: #303544 !important;
-  color: #F0EEE8 !important;
-  border-color: #454B5E !important;
-}
-
-.dark .nb-btn-secondary:hover:not(:disabled) {
-  background-color: #3A3F52 !important;
-  color: #C6A75E !important;
-  border-color: #C6A75E !important;
+  border-color: #171717;
+  color: #171717;
 }
 
 .nb-btn-gold {
+  background-color: #FFEFB3;
+  color: #013E37;
+  border-color: #D6AD52;
+}
+
+.nb-btn-gold:hover:not(:disabled) {
+  background-color: #F6E199;
+  border-color: #C49B3E;
+}
+
+html[data-site-theme="neo-brutalist"] .nb-btn-gold {
   background-color: #D6AD52;
   color: #171717;
   border-color: #171717;
 }
 
-.nb-btn-gold:hover:not(:disabled) {
+html[data-site-theme="neo-brutalist"] .nb-btn-gold:hover:not(:disabled) {
   background-color: #C99D40;
-}
-
-.dark .nb-btn-gold {
-  background-color: #C6A75E !important;
-  color: #171923 !important;
-  border-color: #C6A75E !important;
-}
-
-.dark .nb-btn-gold:hover:not(:disabled) {
-  background-color: #D4B76E !important;
-  color: #171923 !important;
-  border-color: #D4B76E !important;
+  border-color: #171717;
 }
 
 .nb-btn-danger {
+  background-color: #DC2626;
+  color: #FFFFFF;
+  border-color: #DC2626;
+}
+
+.nb-btn-danger:hover:not(:disabled) {
+  background-color: #B91C1C;
+  border-color: #B91C1C;
+}
+
+html[data-site-theme="neo-brutalist"] .nb-btn-danger {
   background-color: #D9534F;
   color: #FFFFFF;
   border-color: #171717;
 }
 
-.nb-btn-danger:hover:not(:disabled) {
+html[data-site-theme="neo-brutalist"] .nb-btn-danger:hover:not(:disabled) {
   background-color: #C9433F;
-}
-
-.dark .nb-btn-danger {
-  background-color: #C94A4A;
-  color: #FFFFFF;
-  border-color: #454B5E;
-}
-
-.dark .nb-btn-danger:hover:not(:disabled) {
-  background-color: #B83D3D;
 }
 
 /* Inputs, Selects & Textareas */
 .nb-input {
   width: 100%;
   background-color: #FFFFFF;
-  color: #171717;
-  border: 2px solid #171717;
-  border-radius: 0.375rem;
+  color: #182C25;
+  border: 1px solid #D9CEB4;
+  border-radius: 0.5rem;
   padding: 0.625rem 0.875rem;
   font-family: var(--font-sans);
   transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
 .nb-input::placeholder {
-  color: #626A66;
-  opacity: 1;
-}
-
-.dark .nb-input {
-  background-color: #171923 !important;
-  color: #F0EEE8 !important;
-  border: 2px solid #454B5E !important;
-}
-
-.dark .nb-input::placeholder {
-  color: #B7BBC7 !important;
-  opacity: 0.8;
+  color: #5C6358;
+  opacity: 0.9;
 }
 
 .nb-input:focus {
   outline: none;
-  border-color: #123D32;
-  box-shadow: 3px 3px 0px #171717;
+  border-color: #013E37;
+  box-shadow: 0 0 0 3px rgba(1, 62, 55, 0.12);
 }
 
-.dark .nb-input:focus {
-  border-color: #C6A75E !important;
-  box-shadow: 3px 3px 0px #11121A !important;
+html[data-site-theme="neo-brutalist"] .nb-input {
+  background-color: #FFFFFF;
+  color: #171717;
+  border: 2px solid #171717;
+  border-radius: 0.375rem;
+}
+
+html[data-site-theme="neo-brutalist"] .nb-input::placeholder {
+  color: #626A66;
+  opacity: 1;
+}
+
+html[data-site-theme="neo-brutalist"] .nb-input:focus {
+  outline: none;
+  border-color: #123D32;
+  box-shadow: 3px 3px 0px #171717;
 }
 
 .nb-input:disabled {
@@ -522,9 +604,17 @@ div[data-card-type="library"]:hover {
   padding: 0.2rem 0.65rem;
   font-family: var(--font-sans);
   font-size: 0.7rem;
+  font-weight: 600;
+  border: 1px solid rgba(214, 173, 82, 0.55);
+  border-radius: 0.375rem;
+  background-color: #FFEFB3;
+  color: #013E37;
+}
+
+html[data-site-theme="neo-brutalist"] .nb-badge {
   font-weight: 700;
   border: 1.5px solid var(--nb-border);
-  border-radius: 0.375rem;
+}
 }
 
 /* ==========================================================================
@@ -943,7 +1033,7 @@ div[data-card-type="library"]:hover {
 
 .blog-content a,
 .rich-editor-content a {
-  color: #123D32;
+  color: var(--dars-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 700;
@@ -989,14 +1079,23 @@ div[data-card-type="library"]:hover {
 
 .blog-content blockquote,
 .rich-editor-content blockquote {
+  border: 1px solid var(--dars-border);
+  border-left: 3px solid var(--dars-primary);
+  padding: 0.85rem 1.1rem;
+  margin: 0.9rem 0;
+  background-color: var(--dars-surface-alt);
+  color: var(--dars-text);
+  border-radius: 0.625rem;
+  font-style: italic;
+}
+
+html[data-site-theme="neo-brutalist"] .blog-content blockquote,
+html[data-site-theme="neo-brutalist"] .rich-editor-content blockquote {
   border: 2px solid var(--nb-border);
   border-left: 4px solid #123D32;
   padding: 0.75rem 1rem;
   margin: 0.75rem 0;
-  background-color: var(--nb-surface-alt);
-  color: var(--nb-text);
   border-radius: 0.5rem;
-  font-style: italic;
 }
 
 .blog-content blockquote > p:last-child,
@@ -1034,17 +1133,32 @@ div[data-card-type="library"]:hover {
   text-align: right;
   font-style: normal;
   font-size: calc(1.375rem * var(--reading-font-scale, 1)) !important;
-  line-height: 1.8 !important;
-  margin: 0.75rem 0 !important;
-  padding: 0.75rem 1rem !important;
-  background-color: var(--nb-surface-alt);
-  color: var(--nb-text);
-  border-radius: 0.5rem;
-  border: 2px solid var(--nb-border);
-  border-right: 4px solid #123D32;
+  line-height: 1.85 !important;
+  margin: 0.85rem 0 !important;
+  padding: 0.85rem 1.1rem !important;
+  background-color: var(--dars-surface-alt);
+  color: var(--dars-text);
+  border-radius: 0.625rem;
+  border: 1px solid var(--dars-border);
+  border-right: 3px solid var(--dars-primary);
   word-spacing: 0.05em;
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "mkmk" 1, "mark" 1;
   text-rendering: optimizeLegibility;
+}
+
+html[data-site-theme="neo-brutalist"] .blog-content .arabic-quote-block,
+html[data-site-theme="neo-brutalist"] .blog-content div[dir="rtl"],
+html[data-site-theme="neo-brutalist"] .blog-content blockquote[dir="rtl"],
+html[data-site-theme="neo-brutalist"] .blog-content p[dir="rtl"],
+html[data-site-theme="neo-brutalist"] .blog-content .arabic-text:not(span):not(.inline-arabic),
+html[data-site-theme="neo-brutalist"] .rich-editor-content .arabic-quote-block,
+html[data-site-theme="neo-brutalist"] .rich-editor-content div[dir="rtl"],
+html[data-site-theme="neo-brutalist"] .rich-editor-content blockquote[dir="rtl"],
+html[data-site-theme="neo-brutalist"] .rich-editor-content p[dir="rtl"],
+html[data-site-theme="neo-brutalist"] .rich-editor-content .arabic-text:not(span):not(.inline-arabic) {
+  border-radius: 0.5rem;
+  border: 2px solid var(--nb-border);
+  border-right: 4px solid #123D32;
 }
 
 @media (max-width: 640px) {
@@ -1201,10 +1315,10 @@ table.responsive-table {
   font-family: var(--font-sans);
   font-size: 0.9rem;
   line-height: 1.6;
-  border: 2px solid var(--nb-border) !important;
-  border-radius: 0.5rem;
-  background-color: var(--nb-surface);
-  color: var(--nb-text);
+  border: 1px solid var(--dars-border) !important;
+  border-radius: 0.625rem;
+  background-color: var(--dars-surface);
+  color: var(--dars-text);
   table-layout: auto !important;
 }
 
@@ -1212,12 +1326,12 @@ table.responsive-table {
 .rich-editor-content th,
 .table-responsive-wrapper th,
 table th {
-  background-color: var(--nb-surface-alt) !important;
-  color: var(--nb-text) !important;
+  background-color: var(--dars-surface-alt) !important;
+  color: var(--dars-text) !important;
   font-weight: 700;
   text-align: left;
   padding: 0.75rem 1rem !important;
-  border: 1.5px solid var(--nb-border) !important;
+  border: 1px solid var(--dars-border) !important;
   white-space: normal !important;
   word-break: normal !important;
   overflow-wrap: normal !important;
@@ -1231,8 +1345,8 @@ table th {
 .table-responsive-wrapper td,
 table td {
   padding: 0.75rem 1rem !important;
-  border: 1.5px solid var(--nb-border) !important;
-  color: var(--nb-text) !important;
+  border: 1px solid var(--dars-border) !important;
+  color: var(--dars-text) !important;
   background-color: transparent !important;
   white-space: normal !important;
   word-break: normal !important;
@@ -1245,21 +1359,33 @@ table td {
 .blog-content tr:nth-child(even) td,
 .rich-editor-content tr:nth-child(even) td,
 .table-responsive-wrapper tr:nth-child(even) td {
-  background-color: rgba(18, 61, 50, 0.04) !important;
+  background-color: rgba(1, 62, 55, 0.025) !important;
 }
 
-.dark .blog-content tr:nth-child(even) td,
-.dark .rich-editor-content tr:nth-child(even) td,
-.dark .table-responsive-wrapper tr:nth-child(even) td {
-  background-color: rgba(255, 255, 255, 0.04) !important;
+html[data-site-theme="neo-brutalist"] .blog-content table,
+html[data-site-theme="neo-brutalist"] .rich-editor-content table,
+html[data-site-theme="neo-brutalist"] .table-responsive-wrapper table,
+html[data-site-theme="neo-brutalist"] table.responsive-table {
+  border: 2px solid var(--nb-border) !important;
+}
+
+html[data-site-theme="neo-brutalist"] .blog-content th,
+html[data-site-theme="neo-brutalist"] .rich-editor-content th,
+html[data-site-theme="neo-brutalist"] .table-responsive-wrapper th,
+html[data-site-theme="neo-brutalist"] table th,
+html[data-site-theme="neo-brutalist"] .blog-content td,
+html[data-site-theme="neo-brutalist"] .rich-editor-content td,
+html[data-site-theme="neo-brutalist"] .table-responsive-wrapper td,
+html[data-site-theme="neo-brutalist"] table td {
+  border: 1.5px solid var(--nb-border) !important;
 }
 
 /* Code & Pre blocks inside Blog Content */
 .blog-content pre,
 .rich-editor-content pre {
-  background-color: var(--nb-surface-alt);
-  color: var(--nb-text);
-  border: 2px solid var(--nb-border);
+  background-color: var(--dars-surface-alt);
+  color: var(--dars-text);
+  border: 1px solid var(--dars-border);
   border-radius: 0.5rem;
   padding: 0.9rem 1.15rem;
   overflow-x: auto;
@@ -1268,12 +1394,17 @@ table td {
   margin: 1.35rem 0;
 }
 
+html[data-site-theme="neo-brutalist"] .blog-content pre,
+html[data-site-theme="neo-brutalist"] .rich-editor-content pre {
+  border: 2px solid var(--nb-border);
+}
+
 .blog-content code,
 .rich-editor-content code {
   font-family: var(--font-mono);
   font-size: 0.875em;
-  background-color: var(--nb-surface-alt);
-  color: var(--nb-text);
+  background-color: var(--dars-surface-alt);
+  color: var(--dars-text);
   padding: 0.15rem 0.4rem;
   border-radius: 0.375rem;
 }
@@ -1290,8 +1421,13 @@ table td {
 .blog-content hr,
 .rich-editor-content hr {
   border: 0;
-  border-top: 2px solid var(--nb-divider);
+  border-top: 1px solid var(--dars-divider);
   margin: 1.75rem 0;
+}
+
+html[data-site-theme="neo-brutalist"] .blog-content hr,
+html[data-site-theme="neo-brutalist"] .rich-editor-content hr {
+  border-top: 2px solid var(--nb-divider);
 }
 
 /* CRITICAL: Safely neutralize dark inline text colors from copy-pasted HTML in Dark Mode
@@ -1357,16 +1493,16 @@ table td {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--nb-bg);
+  background: var(--dars-bg-secondary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--nb-border);
+  background: var(--dars-border-strong);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--nb-text-secondary);
+  background: var(--dars-text-secondary);
 }
 
 .no-scrollbar::-webkit-scrollbar,

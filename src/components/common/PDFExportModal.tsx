@@ -132,21 +132,21 @@ export const PDFExportModal: React.FC<PDFExportModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
-      <div className="relative w-full max-w-xl bg-white dark:bg-[#071B16] rounded-3xl border border-[#073B2E]/20 dark:border-[#C9A34E]/30 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0B2E28]/60 neo:bg-black/75 backdrop-blur-xs animate-fade-in">
+      <div className="relative w-full max-w-xl bg-[#FFFDF7] neo:bg-[#FAF7F0] rounded-2xl neo:rounded-lg border border-[#E6DEC8] neo:border-3 neo:border-[#171717] shadow-xl neo:shadow-[6px_6px_0px_#171717] overflow-hidden flex flex-col max-h-[90vh]">
         
         {/* MODAL HEADER */}
-        <div className="p-5 sm:p-6 bg-gradient-to-r from-[#073B2E] via-[#0c2b23] to-[#123B6D] text-white flex items-center justify-between">
+        <div className="p-5 sm:p-6 bg-[#013E37] neo:bg-[#123D32] text-white border-b border-[#123D32] neo:border-b-2 neo:border-[#171717] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#C9A34E]/20 border border-[#C9A34E]/30 flex items-center justify-center text-[#F4B942] shadow-xs">
+            <div className="w-10 h-10 rounded-xl neo:rounded-md bg-[#FFEFB3]/15 neo:bg-[#D6AD52] border border-[#D6AD52]/50 neo:border-2 neo:border-[#171717] flex items-center justify-center text-[#FFEFB3] neo:text-[#123D32] shadow-xs">
               <FileText className="w-5 h-5" />
             </div>
             <div>
-              <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#F4B942]">
+              <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#FFEFB3] neo:text-[#D6AD52]">
                 <Sparkles className="w-3 h-3" />
                 <span>Naskah Dokumen Ilmiah A4</span>
               </div>
-              <h3 className="text-base sm:text-lg font-bold font-serif-brand text-[#F7F6EF]">
+              <h3 className="text-base sm:text-lg font-bold font-serif-brand text-white">
                 Unduh Dokumen PDF
               </h3>
             </div>
@@ -154,7 +154,7 @@ export const PDFExportModal: React.FC<PDFExportModalProps> = ({
 
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition cursor-pointer"
+            className="w-8 h-8 rounded-lg neo:rounded-md bg-white/10 hover:bg-white/20 neo:hover:bg-[#D6AD52] neo:hover:text-[#171717] border border-white/20 neo:border-[#D6AD52] flex items-center justify-center text-white/80 hover:text-white transition cursor-pointer"
             title="Tutup"
           >
             <X className="w-4 h-4" />
@@ -162,31 +162,31 @@ export const PDFExportModal: React.FC<PDFExportModalProps> = ({
         </div>
 
         {/* MODAL BODY */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs text-[#073B2E] dark:text-[#F7F6EF]">
+        <div className="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs text-[#182C25] neo:text-[#171717]">
           
           {/* Document Summary Card */}
-          <div className="p-4 rounded-2xl bg-[#F7F6EF]/80 dark:bg-[#0c2b23] border border-[#073B2E]/10 dark:border-[#143e33] space-y-3">
+          <div className="p-4 rounded-xl neo:rounded-md bg-[#FAF7F0] neo:bg-white border border-[#E6DEC8] neo:border-2 neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717] space-y-3">
             <div className="flex items-center justify-between text-[11px]">
-              <span className="px-2.5 py-0.5 rounded-md bg-[#0EA5A4]/15 text-[#0EA5A4] dark:text-[#F4B942] font-bold">
+              <span className="px-2.5 py-0.5 rounded-md bg-[#FFEFB3] neo:bg-[#D6AD52] text-[#013E37] neo:text-[#171717] border border-[#D6AD52]/50 neo:border neo:border-[#171717] font-bold">
                 {category}
               </span>
-              <span className="text-stone-500 dark:text-stone-400">
-                Format: <strong className="text-[#073B2E] dark:text-[#F7F6EF]">A4 (Vektor & Teks Asli)</strong>
+              <span className="text-[#5C6358] neo:text-[#525855]">
+                Format: <strong className="text-[#182C25] neo:text-[#171717]">A4 (Vektor & Teks Asli)</strong>
               </span>
             </div>
 
-            <h4 className="text-sm font-bold font-serif-brand text-[#073B2E] dark:text-white leading-snug line-clamp-2">
+            <h4 className="text-sm font-bold font-serif-brand text-[#182C25] neo:text-[#171717] leading-snug line-clamp-2">
               {title}
             </h4>
 
-            <div className="text-[11px] text-stone-500 dark:text-stone-400 space-y-1 pt-2 border-t border-[#073B2E]/10 dark:border-[#143e33]">
+            <div className="text-[11px] text-[#5C6358] neo:text-[#525855] space-y-1 pt-2 border-t border-[#E6DEC8] neo:border-[#171717]/15">
               <div className="flex items-center justify-between">
                 <span>Nama File Rekomendasi:</span>
-                <code className="text-[#073B2E] dark:text-[#F4B942] font-mono text-[10px] bg-white dark:bg-stone-900 px-1.5 py-0.5 rounded">
+                <code className="text-[#013E37] neo:text-[#123D32] font-mono text-[10px] bg-[#FFFDF7] neo:bg-[#FAF7F0] px-1.5 py-0.5 rounded border border-[#E6DEC8] neo:border-[#171717]/40">
                   {filename}
                 </code>
               </div>
-              <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold pt-1">
+              <div className="flex items-center gap-1.5 text-[#013E37] neo:text-[#123D32] font-semibold pt-1">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Teks Arab Amiri berharakat utuh & dapat disalin (bukan gambar raster).</span>
               </div>
@@ -195,8 +195,8 @@ export const PDFExportModal: React.FC<PDFExportModalProps> = ({
 
           {/* Success Banner */}
           {downloadSuccess && (
-            <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-100 text-xs flex items-center gap-2.5 animate-fade-in">
-              <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="p-3.5 rounded-xl neo:rounded-md bg-[#FFEFB3]/70 neo:bg-emerald-50 border border-[#D6AD52]/70 neo:border-2 neo:border-[#171717] text-[#013E37] neo:text-emerald-900 text-xs flex items-center gap-2.5 animate-fade-in">
+              <Check className="w-4 h-4 text-[#013E37] neo:text-emerald-600 shrink-0" />
               <div>
                 <strong>Berhasil Mengunduh!</strong> Dokumen PDF telah tersimpan di folder Unduhan (Downloads) perangkat Anda.
               </div>
@@ -205,34 +205,34 @@ export const PDFExportModal: React.FC<PDFExportModalProps> = ({
 
           {/* Error Banner if any */}
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900 text-rose-800 dark:text-rose-200 text-xs flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-xl neo:rounded-md bg-red-50 border border-red-200 neo:border-2 neo:border-[#F04438] text-red-900 text-xs flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 text-[#F04438] shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {/* User Guide Box */}
-          <div className="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed space-y-1">
-            <strong className="block font-bold text-amber-950 dark:text-amber-100">
+          <div className="p-3.5 rounded-xl neo:rounded-md bg-[#FAF7F0] neo:bg-amber-50 border border-[#E6DEC8] neo:border-2 neo:border-[#171717] text-[11px] text-[#182C25] neo:text-amber-950 leading-relaxed space-y-1">
+            <strong className="block font-bold text-[#013E37] neo:text-amber-950">
               💡 Petunjuk Pengunduhan & Pencetakan:
             </strong>
-            <p>
-              Klik <span className="font-bold text-[#073B2E] dark:text-[#F4B942]">"Unduh File PDF"</span> untuk langsung mengunduh file dokumen asli (.pdf) ke perangkat Anda. Jika Anda ingin mencetak langsung menggunakan mesin printer fisik, gunakan tombol <span className="font-bold">"Cetak"</span>.
+            <p className="text-[#5C6358] neo:text-amber-900">
+              Klik <span className="font-bold text-[#013E37] neo:text-[#123D32]">&quot;Unduh File PDF&quot;</span> untuk langsung mengunduh file dokumen asli (.pdf) ke perangkat Anda. Jika Anda ingin mencetak langsung menggunakan mesin printer fisik, gunakan tombol <span className="font-bold">&quot;Cetak&quot;</span>.
             </p>
           </div>
 
         </div>
 
         {/* MODAL FOOTER ACTIONS */}
-        <div className="p-4 sm:p-5 bg-stone-50 dark:bg-[#071B16] border-t border-[#073B2E]/10 dark:border-[#C9A34E]/20 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="p-4 sm:p-5 bg-[#FAF7F0] neo:bg-white border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717] flex flex-col sm:flex-row items-center justify-between gap-3">
           
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               type="button"
               onClick={handleCopyText}
-              className="flex-1 sm:flex-initial px-3 py-2.5 rounded-xl border border-[#073B2E]/20 dark:border-[#C9A34E]/30 text-[#073B2E] dark:text-[#F7F6EF] text-xs font-semibold hover:bg-white dark:hover:bg-stone-800 transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+              className="flex-1 sm:flex-initial nb-btn nb-btn-secondary px-3 py-2 text-xs"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-[#C9A34E]" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-[#013E37] neo:text-[#D6AD52]" />}
               <span>{copied ? 'Tersalin!' : 'Salin Teks'}</span>
             </button>
 
@@ -240,17 +240,17 @@ export const PDFExportModal: React.FC<PDFExportModalProps> = ({
               type="button"
               onClick={handlePrint}
               disabled={printing || exporting}
-              className="px-3 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-stone-800 transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="nb-btn nb-btn-secondary px-3 py-2 text-xs disabled:opacity-50"
               title="Buka dialog pencetakan printer perangkat"
             >
-              <Printer className="w-3.5 h-3.5 text-stone-500" />
+              <Printer className="w-3.5 h-3.5" />
               <span>{printing ? 'Membuka...' : 'Cetak'}</span>
             </button>
 
             <button
               type="button"
               onClick={handleOpenRawPreview}
-              className="px-3 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-stone-800 transition flex items-center justify-center gap-1 cursor-pointer"
+              className="nb-btn nb-btn-secondary px-3 py-2 text-xs"
               title="Pratinjau naskah dokumen pada tab baru"
             >
               <ExternalLink className="w-3.5 h-3.5" />
@@ -262,7 +262,7 @@ export const PDFExportModal: React.FC<PDFExportModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-stone-800 transition cursor-pointer"
+              className="flex-1 sm:flex-initial nb-btn nb-btn-secondary px-4 py-2 text-xs"
             >
               Tutup
             </button>
@@ -271,16 +271,16 @@ export const PDFExportModal: React.FC<PDFExportModalProps> = ({
               type="button"
               onClick={handleExportPdf}
               disabled={exporting}
-              className="flex-1 sm:flex-initial px-5 py-2.5 bg-[#073B2E] hover:bg-[#0a4d3c] text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-md cursor-pointer active:scale-95 disabled:opacity-50"
+              className="flex-1 sm:flex-initial nb-btn nb-btn-primary px-5 py-2 text-xs disabled:opacity-50"
             >
               {exporting ? (
                 <>
-                  <div className="w-3.5 h-3.5 border-2 border-[#F4B942] border-t-transparent rounded-full animate-spin" />
+                  <div className="w-3.5 h-3.5 border-2 border-white neo:border-[#D6AD52] border-t-transparent rounded-full animate-spin" />
                   <span>Mengunduh PDF...</span>
                 </>
               ) : (
                 <>
-                  <Download className="w-3.5 h-3.5 text-[#F4B942]" />
+                  <Download className="w-3.5 h-3.5 text-white neo:text-[#D6AD52]" />
                   <span>Unduh File PDF (.pdf)</span>
                 </>
               )}

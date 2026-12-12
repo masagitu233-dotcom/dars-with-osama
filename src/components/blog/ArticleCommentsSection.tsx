@@ -248,16 +248,16 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
       className="nb-card p-5 sm:p-8 space-y-8"
     >
       {/* HEADER WITH TITLE & ADMIN TOGGLE */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b-2 border-slate-200 dark:border-slate-700/60">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#E6DEC8] neo:border-b-2 neo:border-slate-200">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-md bg-[#123D32] dark:bg-[#16263D] border-2 border-[#123D32] dark:border-[#D6AD52] text-[#D6AD52] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg neo:rounded-md bg-[#013E37] text-[#FFEFB3] border border-[#013E37] neo:bg-[#123D32] neo:border-2 neo:border-[#123D32] neo:text-[#D6AD52] flex items-center justify-center shrink-0">
             <MessageSquare className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-lg sm:text-xl font-bold font-serif text-charcoal dark:text-offwhite">
+            <h3 className="text-lg sm:text-xl font-bold font-serif text-[#013E37] neo:text-charcoal">
               Komentar & Diskusi Pembaca ({comments.length})
             </h3>
-            <p className="text-xs text-slate-gray dark:text-blue-gray font-sans">
+            <p className="text-xs text-[#5C6358] neo:text-slate-gray font-sans">
               Ruang faedah ilmiah, tanggapan, dan catatan pembahasan artikel ini.
             </p>
           </div>
@@ -268,10 +268,10 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
             <button
               type="button"
               onClick={() => setShowAdminAll(!showAdminAll)}
-              className={`px-3 py-1.5 rounded-md text-xs font-extrabold border-2 transition cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg neo:rounded-md text-xs font-extrabold border neo:border-2 transition cursor-pointer ${
                 showAdminAll
-                  ? 'bg-[#D6AD52] text-charcoal border-charcoal'
-                  : 'bg-[#FAF7F0] dark:bg-[#16263D] text-charcoal dark:text-offwhite border-charcoal dark:border-[#D6AD52]'
+                  ? 'bg-[#013E37] text-white border-[#013E37] neo:bg-[#D6AD52] neo:text-charcoal neo:border-charcoal'
+                  : 'bg-[#FAF7F0] text-[#182C25] border-[#E6DEC8] neo:bg-[#FAF7F0] neo:text-charcoal neo:border-charcoal'
               }`}
             >
               {showAdminAll ? 'Mode Admin: Semua Komentar' : 'Mode Publik: Hanya Disetujui'}
@@ -282,20 +282,20 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
 
       {/* RECENTLY SUBMITTED PREVIEW BANNER (IF ANY) */}
       {recentlySubmitted && (
-        <div className="p-4 bg-[#D6AD52]/20 border-2 border-charcoal dark:border-[#D6AD52] rounded-md space-y-2 text-xs">
+        <div className="p-4 bg-[#FFEFB3]/60 border border-[#D6AD52] rounded-xl neo:bg-[#D6AD52]/20 neo:border-2 neo:border-charcoal neo:rounded-md space-y-2 text-xs">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-charcoal dark:text-[#D6AD52]">
-              <Clock className="w-4 h-4 text-[#123D32] dark:text-[#D6AD52]" />
+            <div className="flex items-center gap-2 font-bold text-[#013E37] neo:text-charcoal">
+              <Clock className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
               <span>Komentar Anda Sedang Menunggu Peninjauan Moderator</span>
             </div>
-            <span className="px-2 py-0.5 rounded bg-[#D6AD52] text-charcoal border border-charcoal text-[10px] font-extrabold uppercase tracking-wider">
+            <span className="px-2 py-0.5 rounded bg-[#013E37] text-white border-[#013E37] neo:bg-[#D6AD52] neo:text-charcoal border neo:border-charcoal text-[10px] font-extrabold uppercase tracking-wider">
               Pending
             </span>
           </div>
-          <p className="text-charcoal dark:text-offwhite italic pl-4 border-l-2 border-charcoal dark:border-[#D6AD52]">
+          <p className="text-[#182C25] neo:text-charcoal italic pl-4 border-l-2 border-[#013E37] neo:border-charcoal">
             "{recentlySubmitted.content}"
           </p>
-          <p className="text-[11px] text-slate-gray dark:text-blue-gray pl-4">
+          <p className="text-[11px] text-[#5C6358] neo:text-slate-gray pl-4">
             Oleh: <strong>{recentlySubmitted.authorName}</strong> • Komentar akan ditampilkan untuk umum setelah disetujui.
           </p>
         </div>
@@ -305,16 +305,16 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
       <div className="space-y-4">
         {loading ? (
           <div className="py-10 text-center space-y-3">
-            <div className="w-8 h-8 border-3 border-[#123D32] dark:border-[#D6AD52] border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-xs text-slate-gray dark:text-blue-gray font-bold">Memuat komentar pembaca...</p>
+            <div className="w-8 h-8 border-3 border-[#013E37] neo:border-[#123D32] border-t-transparent rounded-full animate-spin mx-auto" />
+            <p className="text-xs text-[#5C6358] neo:text-slate-gray font-bold">Memuat komentar pembaca...</p>
           </div>
         ) : topLevelComments.length === 0 ? (
-          <div className="py-10 px-4 text-center border-2 border-dashed border-slate-300 dark:border-[#34465D] rounded-md space-y-2 bg-[#EFE5D2]/60 dark:bg-[#16263D]/60">
-            <MessageSquare className="w-8 h-8 text-[#123D32] dark:text-[#D6AD52] mx-auto" />
-            <h4 className="text-sm font-bold font-serif text-charcoal dark:text-offwhite">
+          <div className="py-10 px-4 text-center border border-dashed border-[#D9CEB4] rounded-xl neo:border-2 neo:border-slate-300 neo:rounded-md space-y-2 bg-[#FAF7F0] neo:bg-[#EFE5D2]/60">
+            <MessageSquare className="w-8 h-8 text-[#013E37] neo:text-[#123D32] mx-auto" />
+            <h4 className="text-sm font-bold font-serif text-[#013E37] neo:text-charcoal">
               Belum Ada Komentar Publik
             </h4>
-            <p className="text-xs text-slate-gray dark:text-blue-gray max-w-sm mx-auto">
+            <p className="text-xs text-[#5C6358] neo:text-slate-gray max-w-sm mx-auto">
               Jadilah pembaca pertama yang memberikan tanggapan atau faedah ilmiah berharga melalui formulir di bawah ini.
             </p>
           </div>
@@ -334,25 +334,25 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
                 <div key={comment.id} className="space-y-3">
                   {/* Parent Comment */}
                   <div
-                    className={`bg-[#FAF7F0] dark:bg-[#214743] border-2 ${
-                      isAdminAuthor ? 'border-[#D6AD52]' : 'border-[#171717] dark:border-[#B8E8D8]'
-                    } rounded-md p-4 sm:p-5 space-y-3 shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#071918]`}
+                    className={`bg-[#FAF7F0] neo:bg-[#FAF7F0] border neo:border-2 ${
+                      isAdminAuthor ? 'border-[#D6AD52] neo:border-[#D6AD52]' : 'border-[#E6DEC8] neo:border-[#171717]'
+                    } rounded-xl neo:rounded-md p-4 sm:p-5 space-y-3 shadow-xs neo:shadow-[3px_3px_0px_#171717]`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
                         <div
-                          className={`w-8 h-8 rounded ${
-                            isAdminAuthor ? 'bg-[#D6AD52] text-charcoal' : 'bg-[#123D32] text-[#F2D98A]'
-                          } border-2 border-[#171717] dark:border-[#B8E8D8] font-bold text-xs flex items-center justify-center uppercase shrink-0`}
+                          className={`w-8 h-8 rounded-lg neo:rounded ${
+                            isAdminAuthor ? 'bg-[#013E37] text-[#FFEFB3] neo:bg-[#D6AD52] neo:text-charcoal' : 'bg-[#FFEFB3] text-[#013E37] neo:bg-[#123D32] neo:text-[#F2D98A]'
+                          } border border-[#D9CEB4] neo:border-2 neo:border-[#171717] font-bold text-xs flex items-center justify-center uppercase shrink-0`}
                         >
                           {comment.authorName.charAt(0)}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <h5 className="font-bold text-xs sm:text-sm text-[#171717] dark:text-[#F0F7F5] font-sans flex items-center gap-1.5">
+                            <h5 className="font-bold text-xs sm:text-sm text-[#182C25] neo:text-[#171717] font-sans flex items-center gap-1.5">
                               <span>{comment.authorName}</span>
                               {isAdminAuthor && (
-                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#123D32] text-[#D6AD52] border border-[#D6AD52] text-[10px] font-extrabold uppercase">
+                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#013E37] text-[#FFEFB3] border-[#013E37] neo:bg-[#123D32] neo:text-[#D6AD52] border neo:border-[#D6AD52] text-[10px] font-extrabold uppercase">
                                   <ShieldCheck className="w-3 h-3" />
                                   Ustaz / Admin
                                 </span>
@@ -362,17 +362,17 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
                               <span
                                 className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider border ${
                                   comment.status === 'approved'
-                                    ? 'bg-[#123D32] text-[#F2D98A] border-[#171717] dark:border-[#B8E8D8]'
+                                    ? 'bg-[#013E37] text-white border-[#013E37] neo:bg-[#123D32] neo:text-[#F2D98A] neo:border-[#171717]'
                                     : comment.status === 'rejected'
-                                    ? 'bg-[#F04438] text-white border-[#171717] dark:border-[#B8E8D8]'
-                                    : 'bg-[#F2D98A] text-[#102C2B] border-[#171717] dark:border-[#B8E8D8]'
+                                    ? 'bg-[#F04438] text-white border-[#F04438] neo:border-[#171717]'
+                                    : 'bg-[#FFEFB3] text-[#013E37] border-[#D6AD52] neo:bg-[#F2D98A] neo:text-[#102C2B] neo:border-[#171717]'
                                 }`}
                               >
                                 {comment.status}
                               </span>
                             )}
                           </div>
-                          <span className="text-[11px] font-medium text-[#525856] dark:text-[#B9C9C5]">
+                          <span className="text-[11px] font-medium text-[#5C6358] neo:text-[#525856]">
                             {dateStr}
                           </span>
                         </div>
@@ -383,7 +383,7 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
                         <button
                           type="button"
                           onClick={() => setReplyingTo(replyingTo?.id === comment.id ? null : comment)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#123D32] text-[#D6AD52] border border-[#171717] dark:border-[#B8E8D8] rounded text-xs font-bold cursor-pointer hover:bg-[#1a5244] transition"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#FFFDF7] text-[#013E37] border-[#E6DEC8] hover:bg-[#FFEFB3]/70 neo:bg-[#123D32] neo:text-[#D6AD52] border neo:border-[#171717] rounded-lg neo:rounded text-xs font-bold cursor-pointer neo:hover:bg-[#1a5244] transition"
                         >
                           <CornerDownRight className="w-3.5 h-3.5" />
                           <span>Balas</span>
@@ -393,7 +393,7 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
                           <button
                             type="button"
                             onClick={() => handleModerate(comment.id, 'approved')}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#123D32] text-[#F2D98A] border border-[#171717] dark:border-[#B8E8D8] rounded text-xs font-bold cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#013E37] text-white border-[#123D32] neo:bg-[#123D32] neo:text-[#F2D98A] border neo:border-[#171717] rounded-lg neo:rounded text-xs font-bold cursor-pointer"
                             title="Setujui komentar"
                           >
                             <Check className="w-3.5 h-3.5" />
@@ -404,7 +404,7 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
                           <button
                             type="button"
                             onClick={() => handleModerate(comment.id, 'rejected')}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#F2D98A] text-[#102C2B] border border-[#171717] dark:border-[#B8E8D8] rounded text-xs font-bold cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#FFEFB3] text-[#013E37] border-[#D6AD52] neo:bg-[#F2D98A] neo:text-[#102C2B] border neo:border-[#171717] rounded-lg neo:rounded text-xs font-bold cursor-pointer"
                             title="Tolak komentar"
                           >
                             <X className="w-3.5 h-3.5" />
@@ -416,7 +416,7 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
                           <button
                             type="button"
                             onClick={() => setCommentToDelete(comment)}
-                            className="p-1.5 bg-[#F04438] text-white border border-[#171717] dark:border-[#B8E8D8] rounded transition cursor-pointer hover:bg-red-700"
+                            className="p-1.5 bg-[#F04438] text-white border border-[#D92D20] neo:border-[#171717] rounded-lg neo:rounded transition cursor-pointer hover:bg-red-700"
                             title="Hapus komentar permanen"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -425,7 +425,7 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
                       </div>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-[#171717] dark:text-[#F0F7F5] leading-relaxed pl-0 sm:pl-10 pt-1 sm:pt-0 whitespace-pre-line font-sans">
+                    <p className="text-xs sm:text-sm text-[#182C25] neo:text-[#171717] leading-relaxed pl-0 sm:pl-10 pt-1 sm:pt-0 whitespace-pre-line font-sans">
                       {comment.content}
                     </p>
 
@@ -433,17 +433,17 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
                     {replyingTo?.id === comment.id && (
                       <form
                         onSubmit={handleReplySubmit}
-                        className="mt-3 p-3.5 bg-white dark:bg-[#16263D] border-2 border-[#123D32] dark:border-[#D6AD52] rounded-md space-y-3 animate-fade-in"
+                        className="mt-3 p-3.5 bg-[#FFFDF7] border border-[#D6AD52] neo:border-2 neo:border-[#123D32] rounded-xl neo:rounded-md space-y-3 animate-fade-in"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#123D32] dark:text-[#D6AD52] flex items-center gap-1.5">
+                          <span className="text-xs font-bold text-[#013E37] neo:text-[#123D32] flex items-center gap-1.5">
                             <CornerDownRight className="w-3.5 h-3.5" />
                             Membalas {comment.authorName}
                           </span>
                           <button
                             type="button"
                             onClick={() => setReplyingTo(null)}
-                            className="text-xs font-bold text-slate-gray hover:text-charcoal cursor-pointer"
+                            className="text-xs font-bold text-[#5C6358] hover:text-[#013E37] neo:text-slate-gray neo:hover:text-charcoal cursor-pointer"
                           >
                             <X className="w-4 h-4" />
                           </button>
@@ -495,7 +495,7 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
 
                   {/* Child Threaded Replies */}
                   {childReplies.length > 0 && (
-                    <div className="pl-4 sm:pl-8 border-l-3 border-[#123D32] dark:border-[#D6AD52] space-y-2.5 pt-1">
+                    <div className="pl-4 sm:pl-8 border-l-2 border-[#D6AD52] neo:border-l-3 neo:border-[#123D32] space-y-2.5 pt-1">
                       {childReplies.map((reply) => {
                         const replyDate = new Date(reply.createdAt).toLocaleDateString('id-ID', {
                           day: 'numeric',
@@ -508,29 +508,29 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
                         return (
                           <div
                             key={reply.id}
-                            className={`bg-white dark:bg-[#1a3330] border-2 ${
-                              isReplyAdmin ? 'border-[#D6AD52]' : 'border-slate-300 dark:border-slate-700'
-                            } rounded-md p-3.5 space-y-2`}
+                            className={`bg-[#FFFDF7] border neo:border-2 ${
+                              isReplyAdmin ? 'border-[#D6AD52] neo:border-[#D6AD52]' : 'border-[#E6DEC8] neo:border-slate-300'
+                            } rounded-xl neo:rounded-md p-3.5 space-y-2`}
                           >
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
                                 <div
-                                  className={`w-6 h-6 rounded ${
-                                    isReplyAdmin ? 'bg-[#D6AD52] text-charcoal' : 'bg-[#123D32] text-[#F2D98A]'
+                                  className={`w-6 h-6 rounded-md neo:rounded ${
+                                    isReplyAdmin ? 'bg-[#013E37] text-[#FFEFB3] neo:bg-[#D6AD52] neo:text-charcoal' : 'bg-[#FFEFB3] text-[#013E37] neo:bg-[#123D32] neo:text-[#F2D98A]'
                                   } font-bold text-[10px] flex items-center justify-center uppercase shrink-0`}
                                 >
                                   {reply.authorName.charAt(0)}
                                 </div>
                                 <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="font-bold text-xs text-[#171717] dark:text-[#F0F7F5]">
+                                  <span className="font-bold text-xs text-[#182C25] neo:text-[#171717]">
                                     {reply.authorName}
                                   </span>
                                   {isReplyAdmin && (
-                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-[#123D32] text-[#D6AD52] border border-[#D6AD52] text-[9px] font-extrabold uppercase">
+                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-[#013E37] text-[#FFEFB3] border-[#013E37] neo:bg-[#123D32] neo:text-[#D6AD52] border neo:border-[#D6AD52] text-[9px] font-extrabold uppercase">
                                       Ustaz / Admin
                                     </span>
                                   )}
-                                  <span className="text-[10px] text-slate-gray dark:text-blue-gray">
+                                  <span className="text-[10px] text-[#5C6358] neo:text-slate-gray">
                                     {replyDate}
                                   </span>
                                 </div>
@@ -548,7 +548,7 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
                               )}
                             </div>
 
-                            <p className="text-xs text-[#171717] dark:text-[#F0F7F5] leading-relaxed whitespace-pre-line font-sans pl-8">
+                            <p className="text-xs text-[#182C25] neo:text-[#171717] leading-relaxed whitespace-pre-line font-sans pl-8">
                               {reply.content}
                             </p>
                           </div>
@@ -564,38 +564,38 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
       </div>
 
       {/* ADD MAIN COMMENT FORM */}
-      <div className="pt-6 border-t-2 border-[#171717] dark:border-[#B8E8D8] space-y-4">
+      <div className="pt-6 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717] space-y-4">
         <div className="space-y-1">
-          <h4 className="text-base sm:text-lg font-bold font-serif text-[#171717] dark:text-[#F0F7F5] flex items-center gap-2">
+          <h4 className="text-base sm:text-lg font-bold font-serif text-[#013E37] neo:text-[#171717] flex items-center gap-2">
             <span>Tinggalkan Komentar Pembaca</span>
-            <Sparkles className="w-4 h-4 text-[#D6AD52] dark:text-[#F2D98A]" />
+            <Sparkles className="w-4 h-4 text-[#D6AD52] neo:text-[#D6AD52]" />
           </h4>
-          <p className="text-xs text-[#525856] dark:text-[#B9C9C5] font-sans">
+          <p className="text-xs text-[#5C6358] neo:text-[#525856] font-sans">
             Sampaikan tanggapan, faedah ilmiah, atau pertanyaan terkait artikel dengan bahasa yang santun dan adab islami.
           </p>
         </div>
 
         {errorMsg && (
-          <div className="p-3 bg-[#F04438]/15 border-2 border-[#F04438] rounded-md text-[#171717] dark:text-[#F0F7F5] text-xs font-bold flex items-start gap-2">
+          <div className="p-3 bg-[#F04438]/15 border neo:border-2 border-[#F04438] rounded-xl neo:rounded-md text-[#182C25] neo:text-[#171717] text-xs font-bold flex items-start gap-2">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#F04438]" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="p-3 bg-[#123D32] dark:bg-[#214743] border-2 border-[#171717] dark:border-[#B8E8D8] rounded-md text-[#F0F7F5] text-xs font-bold flex items-start gap-2">
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#F2D98A]" />
+          <div className="p-3 bg-[#013E37] neo:bg-[#123D32] border border-[#013E37] neo:border-2 neo:border-[#171717] rounded-xl neo:rounded-md text-white neo:text-[#F0F7F5] text-xs font-bold flex items-start gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#FFEFB3] neo:text-[#F2D98A]" />
             <span>{successMsg}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#171717] dark:text-[#F0F7F5] mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#182C25] neo:text-[#171717] mb-1.5">
               Nama Lengkap / Kunyah <span className="text-[#F04438]">*</span>
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#525856] dark:text-[#B8E8D8]">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#5C6358] neo:text-[#525856]">
                 <User className="w-4 h-4" />
               </div>
               <input
@@ -608,17 +608,17 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
                 className="nb-input pl-10 pr-4 py-2.5 min-h-[44px]"
               />
             </div>
-            <p className="text-[11px] text-[#525856] dark:text-[#B9C9C5] mt-1">
+            <p className="text-[11px] text-[#5C6358] neo:text-[#525856] mt-1">
               Nama yang akan ditampilkan pada komentar artikel ini (2 - 100 karakter).
             </p>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#171717] dark:text-[#F0F7F5]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#182C25] neo:text-[#171717]">
                 Isi Komentar / Tanggapan <span className="text-[#F04438]">*</span>
               </label>
-              <span className={`text-[11px] font-bold ${content.length > 950 ? 'text-[#F04438]' : 'text-[#525856] dark:text-[#B9C9C5]'}`}>
+              <span className={`text-[11px] font-bold ${content.length > 950 ? 'text-[#F04438]' : 'text-[#5C6358] neo:text-[#525856]'}`}>
                 {content.length} / 1000 karakter
               </span>
             </div>
@@ -634,8 +634,8 @@ export const ArticleCommentsSection: React.FC<ArticleCommentsSectionProps> = ({
           </div>
 
           {/* Moderation Policy Notice */}
-          <div className="p-3 bg-[#FAF7F0] dark:bg-[#214743] rounded-md text-[11px] text-[#171717] dark:text-[#F0F7F5] flex items-start gap-2 border-2 border-[#171717] dark:border-[#B8E8D8]">
-            <Info className="w-4 h-4 text-[#123D32] dark:text-[#F2D98A] shrink-0 mt-0.5" />
+          <div className="p-3 bg-[#FAF7F0] neo:bg-[#FAF7F0] rounded-xl neo:rounded-md text-[11px] text-[#182C25] neo:text-[#171717] flex items-start gap-2 border border-[#E6DEC8] neo:border-2 neo:border-[#171717]">
+            <Info className="w-4 h-4 text-[#013E37] neo:text-[#123D32] shrink-0 mt-0.5" />
             <span>
               Komentar akan ditinjau oleh tim moderator sebelum dipublikasikan demi menjaga adab, kesopanan, dan fokus pada pembahasan ilmiah.
             </span>

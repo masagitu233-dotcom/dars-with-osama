@@ -104,20 +104,28 @@ export function buildMarkedSectionHtml(type: 'ringkas' | 'mendetail', innerConte
   const startBannerText = `📌 [AWAL JAWABAN ${label}]`;
   const endBannerText = `🏁 [AKHIR JAWABAN ${label}]`;
 
-  const borderClass = isRingkas ? 'border-[#123D32]' : 'border-[#D6AD52]';
-  const bgClass = isRingkas ? 'bg-[#FAF7F0] dark:bg-[#102C2B]' : 'bg-[#FDFBF7] dark:bg-[#16263D]';
-  const shadowClass = isRingkas ? 'shadow-[3px_3px_0px_#123D32]' : 'shadow-[3px_3px_0px_#D6AD52]';
-  const badgeHeaderBg = isRingkas ? 'bg-[#123D32] text-[#D6AD52]' : 'bg-[#D6AD52] text-[#171717]';
+  const borderClass = isRingkas
+    ? 'border-[#013E37] neo:border-[#123D32]'
+    : 'border-[#D6AD52] neo:border-[#D6AD52]';
+  const bgClass = isRingkas
+    ? 'bg-[#FAF7F0] neo:bg-[#FAF7F0]'
+    : 'bg-[#FFFDF7] neo:bg-[#FDFBF7]';
+  const shadowClass = isRingkas
+    ? 'shadow-xs neo:shadow-[3px_3px_0px_#123D32]'
+    : 'shadow-xs neo:shadow-[3px_3px_0px_#D6AD52]';
+  const badgeHeaderBg = isRingkas
+    ? 'bg-[#013E37] text-[#FFFDF7] neo:bg-[#123D32] neo:text-[#D6AD52]'
+    : 'bg-[#FFEFB3] text-[#013E37] neo:bg-[#D6AD52] neo:text-[#171717]';
 
-  return `<section data-qa-section="${type}" class="dars-qa-marked-section ${type} my-4 p-3.5 sm:p-4 rounded-md border-2 ${borderClass} ${bgClass} text-[#171717] dark:text-[#CEFEF1] ${shadowClass} transition-all">
-<div data-qa-boundary="start" contenteditable="false" class="dars-qa-boundary-start select-none py-1.5 px-3 mb-2.5 rounded text-[11px] font-extrabold uppercase tracking-wider flex items-center justify-between border ${badgeHeaderBg} border-[#171717]">
+  return `<section data-qa-section="${type}" class="dars-qa-marked-section ${type} my-4 p-3.5 sm:p-4 rounded-xl neo:rounded-md border neo:border-2 ${borderClass} ${bgClass} text-[#182C25] neo:text-[#171717] ${shadowClass} transition-all">
+<div data-qa-boundary="start" contenteditable="false" class="dars-qa-boundary-start select-none py-1.5 px-3 mb-2.5 rounded-lg neo:rounded text-[11px] font-extrabold uppercase tracking-wider flex items-center justify-between border ${badgeHeaderBg} border-[#D9CEB4] neo:border-[#171717]">
 <span>${startBannerText}</span>
 <span class="text-[9px] font-mono opacity-80">Panduan Visual Editor</span>
 </div>
 <div data-section-content="${type}" class="dars-qa-section-content space-y-2">
 ${innerContentHtml || '<p></p>'}
 </div>
-<div data-qa-boundary="end" contenteditable="false" class="dars-qa-boundary-end select-none py-1.5 px-3 mt-2.5 rounded text-[11px] font-extrabold uppercase tracking-wider flex items-center justify-between border ${badgeHeaderBg} border-[#171717]">
+<div data-qa-boundary="end" contenteditable="false" class="dars-qa-boundary-end select-none py-1.5 px-3 mt-2.5 rounded-lg neo:rounded text-[11px] font-extrabold uppercase tracking-wider flex items-center justify-between border ${badgeHeaderBg} border-[#D9CEB4] neo:border-[#171717]">
 <span>${endBannerText}</span>
 <span class="text-[9px] font-mono opacity-80">Batas Akhir</span>
 </div>
@@ -601,14 +609,14 @@ export function splitQAContentIntoSlides(
     let fullCleanHtml = '';
     if (qaAnswer.hasRingkas) {
       fullCleanHtml += `<div class="qa-section-ringkas mb-6 space-y-2">
-        ${qaAnswer.hasMendetail ? '<div class="flex items-center gap-2 text-xs font-bold font-serif text-[#123D32] dark:text-[#4CA7A1] pb-1 border-b border-[#171717]/10 dark:border-[#4CA7A1]/20"><span class="w-2 h-2 rounded-full bg-[#123D32] dark:bg-[#4CA7A1]"></span><span>Jawaban Ringkas</span></div>' : ''}
-        <div class="prose dark:prose-invert max-w-none text-[#171717] dark:text-[#CEFEF1] leading-relaxed space-y-3 font-sans blog-content">${qaAnswer.ringkasHtml}</div>
+        ${qaAnswer.hasMendetail ? '<div class="flex items-center gap-2 text-xs font-bold font-serif text-[#013E37] neo:text-[#123D32] pb-1 border-b border-[#E6DEC8] neo:border-[#171717]/10"><span class="w-2 h-2 rounded-full bg-[#013E37] neo:bg-[#123D32]"></span><span>Jawaban Ringkas</span></div>' : ''}
+        <div class="prose max-w-none text-[#182C25] neo:text-[#171717] leading-relaxed space-y-3 font-sans blog-content">${qaAnswer.ringkasHtml}</div>
       </div>`;
     }
     if (qaAnswer.hasMendetail) {
-      fullCleanHtml += `<div class="qa-section-mendetail space-y-2 ${qaAnswer.hasRingkas ? 'pt-4 border-t-2 border-[#171717]/15 dark:border-[#4CA7A1]/30' : ''}">
-        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold font-serif text-[#123D32] dark:text-[#CEFEF1] pb-1 border-b border-[#171717]/10 dark:border-[#4CA7A1]/20"><span class="w-2 h-2 rounded-full bg-[#D6AD52]"></span><span>Jawaban Mendetail & Pembahasan Lengkap</span></div>
-        <div class="prose dark:prose-invert max-w-none text-[#171717] dark:text-[#CEFEF1] leading-relaxed space-y-3 font-sans blog-content">${qaAnswer.mendetailHtml}</div>
+      fullCleanHtml += `<div class="qa-section-mendetail space-y-2 ${qaAnswer.hasRingkas ? 'pt-4 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717]/15' : ''}">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold font-serif text-[#013E37] neo:text-[#123D32] pb-1 border-b border-[#E6DEC8] neo:border-[#171717]/10"><span class="w-2 h-2 rounded-full bg-[#D6AD52] neo:bg-[#D6AD52]"></span><span>Jawaban Mendetail & Pembahasan Lengkap</span></div>
+        <div class="prose max-w-none text-[#182C25] neo:text-[#171717] leading-relaxed space-y-3 font-sans blog-content">${qaAnswer.mendetailHtml}</div>
       </div>`;
     }
 
@@ -783,28 +791,28 @@ export function getConsultationAdminStatus(item: Consultation): ConsultationAdmi
   const isAnswered = item.status === 'answered' || item.status === 'closed' || hasReply;
 
   let privacyLabel: 'Konsultasi Privat' | 'Publik' | 'Materi & Pelajaran' = 'Materi & Pelajaran';
-  let privacyBadgeClass = 'bg-[#0D2B36] text-[#CEFEF1] border-[#171717] dark:border-[#4CA7A1]';
+  let privacyBadgeClass = 'bg-[#FFEFB3] text-[#013E37] border-[#D6AD52] neo:bg-[#0D2B36] neo:text-[#CEFEF1] neo:border-[#171717]';
 
   if (isPublished) {
     privacyLabel = 'Publik';
-    privacyBadgeClass = 'bg-[#123D32] text-[#CEFEF1] border-[#171717] dark:border-[#4CA7A1]';
+    privacyBadgeClass = 'bg-[#013E37] text-[#FFFDF7] border-[#123D32] neo:bg-[#123D32] neo:text-[#CEFEF1] neo:border-[#171717]';
   } else if (isPrivate) {
     privacyLabel = 'Konsultasi Privat';
-    privacyBadgeClass = 'bg-[#6C151E] text-[#FFF5E9] border-[#171717]';
+    privacyBadgeClass = 'bg-[#FEF3F2] text-[#B42318] border-[#FECACA] neo:bg-[#6C151E] neo:text-[#FFF5E9] neo:border-[#171717]';
   }
 
   let resolutionLabel: 'Menunggu Jawaban' | 'Selesai' | 'Selesai & Publik' = 'Menunggu Jawaban';
-  let resolutionBadgeClass = 'bg-[#3478F6] text-white border-[#171717]';
+  let resolutionBadgeClass = 'bg-[#3478F6] text-white border-[#2563EB] neo:border-[#171717]';
 
   if (isPublished && isAnswered) {
     resolutionLabel = 'Selesai & Publik';
-    resolutionBadgeClass = 'bg-[#123D32] text-[#CEFEF1] border-[#171717]';
+    resolutionBadgeClass = 'bg-[#ECFDF5] text-[#065F46] border-[#A7F3D0] neo:bg-[#123D32] neo:text-[#CEFEF1] neo:border-[#171717]';
   } else if (isAnswered) {
     resolutionLabel = 'Selesai';
-    resolutionBadgeClass = 'bg-[#D6AD52] text-[#171717] border-[#171717]';
+    resolutionBadgeClass = 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A] neo:bg-[#D6AD52] neo:text-[#171717] neo:border-[#171717]';
   } else {
     resolutionLabel = 'Menunggu Jawaban';
-    resolutionBadgeClass = 'bg-[#C94A4A] text-white border-[#171717]';
+    resolutionBadgeClass = 'bg-[#DC2626] text-white border-[#B91C1C] neo:bg-[#C94A4A] neo:border-[#171717]';
   }
 
   return {

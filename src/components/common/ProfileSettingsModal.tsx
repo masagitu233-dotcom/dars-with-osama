@@ -202,19 +202,19 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 bg-black/75 animate-fade-in overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-[#FAF7F0] dark:bg-[#16263D] border-2 border-[#292D2B] dark:border-[#D6AD52] rounded-lg shadow-[6px_6px_0px_#292D2B] dark:shadow-[6px_6px_0px_#000000] my-auto text-[#292D2B] dark:text-[#F1F4F8] overflow-hidden animate-modal-in flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 bg-[#0B2E28]/60 neo:bg-black/75 backdrop-blur-[2px] neo:backdrop-blur-none animate-fade-in overflow-y-auto">
+      <div className="relative w-full max-w-2xl bg-[#FFFDF7] neo:bg-[#FAF7F0] border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] rounded-2xl neo:rounded-lg shadow-xl neo:shadow-[6px_6px_0px_#292D2B] my-auto text-[#182C25] neo:text-[#292D2B] overflow-hidden animate-modal-in flex flex-col max-h-[92vh]">
         {/* Header Banner */}
-        <div className="relative p-5 sm:p-6 bg-[#123D32] dark:bg-[#16263D] text-white border-b-2 border-[#292D2B] dark:border-[#D6AD52]/60">
+        <div className="relative p-5 sm:p-6 bg-[#013E37] neo:bg-[#123D32] text-white border-b border-[#123D32] neo:border-b-2 neo:border-[#292D2B]">
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 p-2 bg-[#243A56] text-[#FAF7F0] hover:bg-[#D6AD52] hover:text-[#292D2B] border-2 border-[#D6AD52]/60 rounded-md transition cursor-pointer"
+            className="absolute top-5 right-5 p-2 bg-white/10 neo:bg-[#243A56] text-white neo:text-[#FAF7F0] hover:bg-white/20 neo:hover:bg-[#D6AD52] neo:hover:text-[#292D2B] border border-white/20 neo:border-2 neo:border-[#D6AD52]/60 rounded-lg neo:rounded-md transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
 
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-md bg-[#243A56] border-2 border-[#D6AD52] flex items-center justify-center font-bold text-2xl text-[#D6AD52] uppercase overflow-hidden shadow-[3px_3px_0px_#000000]">
+            <div className="w-16 h-16 rounded-xl neo:rounded-md bg-white/15 neo:bg-[#243A56] border border-[#D6AD52] neo:border-2 neo:border-[#D6AD52] flex items-center justify-center font-bold text-2xl text-[#FFEFB3] neo:text-[#D6AD52] uppercase overflow-hidden shadow-sm neo:shadow-[3px_3px_0px_#000000]">
               {photoURL ? (
                 <img src={photoURL} alt={displayName} className="w-full h-full object-cover" />
               ) : (
@@ -225,28 +225,28 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-lg sm:text-xl font-bold font-serif text-white">{displayName || 'Penuntut Ilmu'}</h2>
-                <span className={`px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border ${
+                <span className={`px-2.5 py-0.5 rounded-full neo:rounded text-[10px] font-bold uppercase tracking-wider border ${
                   isAdmin
-                    ? 'bg-[#D6AD52] text-[#292D2B] border-[#292D2B]'
-                    : 'bg-[#243A56] text-[#D6AD52] border-[#D6AD52]'
+                    ? 'bg-[#FFEFB3] text-[#013E37] border-[#D6AD52] neo:bg-[#D6AD52] neo:text-[#292D2B] neo:border-[#292D2B]'
+                    : 'bg-[#FFEFB3]/15 text-[#FFEFB3] border-[#D6AD52]/50 neo:bg-[#243A56] neo:text-[#D6AD52] neo:border-[#D6AD52]'
                 }`}>
                   {isAdmin ? 'Administrator' : 'Peserta Tholabul Ilmi'}
                 </span>
               </div>
-              <p className="text-xs text-[#FAF7F0]/80 mt-0.5">{user.email}</p>
-              {kunyah && <p className="text-xs text-[#D6AD52] font-amiri mt-0.5">{kunyah}</p>}
+              <p className="text-xs text-[#FFF3D5] neo:text-[#FAF7F0]/80 mt-0.5">{user.email}</p>
+              {kunyah && <p className="text-xs text-[#FFEFB3] neo:text-[#D6AD52] font-amiri mt-0.5">{kunyah}</p>}
             </div>
           </div>
         </div>
 
         {/* Tab Selection */}
-        <div className="flex border-b-2 border-[#292D2B] dark:border-[#D6AD52]/50 bg-white dark:bg-[#101B2D] px-4 sm:px-6 pt-2 gap-2 overflow-x-auto">
+        <div className="flex border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#292D2B] bg-[#FAF7F0] neo:bg-white px-4 sm:px-6 pt-2 gap-2 overflow-x-auto">
           <button
             onClick={() => setActiveTab('profile')}
-            className={`px-4 py-2.5 text-xs sm:text-sm font-bold transition-all border-b-4 -mb-[2px] flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`px-4 py-2.5 text-xs sm:text-sm font-bold transition-all border-b-3 neo:border-b-4 -mb-[1px] neo:-mb-[2px] flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === 'profile'
-                ? 'border-[#123D32] dark:border-[#D6AD52] text-[#123D32] dark:text-[#D6AD52]'
-                : 'border-transparent text-[#292D2B]/60 dark:text-[#F1F4F8]/60 hover:text-[#292D2B] dark:hover:text-white'
+                ? 'border-[#013E37] neo:border-[#123D32] text-[#013E37] neo:text-[#123D32]'
+                : 'border-transparent text-[#5C6358] neo:text-[#292D2B]/60 hover:text-[#182C25] neo:hover:text-[#292D2B]'
             }`}
           >
             <User className="w-4 h-4" />
@@ -255,10 +255,10 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
 
           <button
             onClick={() => setActiveTab('avatar')}
-            className={`px-4 py-2.5 text-xs sm:text-sm font-bold transition-all border-b-4 -mb-[2px] flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`px-4 py-2.5 text-xs sm:text-sm font-bold transition-all border-b-3 neo:border-b-4 -mb-[1px] neo:-mb-[2px] flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === 'avatar'
-                ? 'border-[#123D32] dark:border-[#D6AD52] text-[#123D32] dark:text-[#D6AD52]'
-                : 'border-transparent text-[#292D2B]/60 dark:text-[#F1F4F8]/60 hover:text-[#292D2B] dark:hover:text-white'
+                ? 'border-[#013E37] neo:border-[#123D32] text-[#013E37] neo:text-[#123D32]'
+                : 'border-transparent text-[#5C6358] neo:text-[#292D2B]/60 hover:text-[#182C25] neo:hover:text-[#292D2B]'
             }`}
           >
             <Camera className="w-4 h-4" />
@@ -267,10 +267,10 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
 
           <button
             onClick={() => setActiveTab('security')}
-            className={`px-4 py-2.5 text-xs sm:text-sm font-bold transition-all border-b-4 -mb-[2px] flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`px-4 py-2.5 text-xs sm:text-sm font-bold transition-all border-b-3 neo:border-b-4 -mb-[1px] neo:-mb-[2px] flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === 'security'
-                ? 'border-[#123D32] dark:border-[#D6AD52] text-[#123D32] dark:text-[#D6AD52]'
-                : 'border-transparent text-[#292D2B]/60 dark:text-[#F1F4F8]/60 hover:text-[#292D2B] dark:hover:text-white'
+                ? 'border-[#013E37] neo:border-[#123D32] text-[#013E37] neo:text-[#123D32]'
+                : 'border-transparent text-[#5C6358] neo:text-[#292D2B]/60 hover:text-[#182C25] neo:hover:text-[#292D2B]'
             }`}
           >
             <Shield className="w-4 h-4" />
@@ -280,13 +280,13 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
 
         {/* Status Alert */}
         {statusMessage && (
-          <div className={`mx-6 mt-4 p-3.5 rounded-md border-2 text-xs font-bold flex items-center gap-2.5 shadow-[3px_3px_0px_#292D2B] ${
+          <div className={`mx-6 mt-4 p-3.5 rounded-xl neo:rounded-md border neo:border-2 text-xs font-bold flex items-center gap-2.5 shadow-xs neo:shadow-[3px_3px_0px_#292D2B] ${
             statusMessage.type === 'success'
-              ? 'bg-[#123D32] text-[#FAF7F0] border-[#D6AD52]'
-              : 'bg-[#F04438]/15 text-[#292D2B] dark:text-white border-[#F04438]'
+              ? 'bg-[#FFEFB3]/70 neo:bg-[#123D32] text-[#013E37] neo:text-[#FAF7F0] border-[#D6AD52] neo:border-[#D6AD52]'
+              : 'bg-red-50 neo:bg-[#F04438]/15 text-red-900 neo:text-[#292D2B] border-red-200 neo:border-[#F04438]'
           }`}>
             {statusMessage.type === 'success' ? (
-              <Check className="w-4 h-4 text-[#D6AD52] shrink-0" />
+              <Check className="w-4 h-4 text-[#013E37] neo:text-[#D6AD52] shrink-0" />
             ) : (
               <AlertCircle className="w-4 h-4 text-[#F04438] shrink-0" />
             )}
@@ -301,9 +301,9 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
             <form onSubmit={handleSaveProfile} className="space-y-4 text-xs sm:text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#292D2B] dark:text-[#D6AD52] mb-1.5">Nama Lengkap *</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#182C25] neo:text-[#292D2B] mb-1.5">Nama Lengkap *</label>
                   <div className="relative">
-                    <User className="w-4 h-4 absolute left-3 top-3 text-[#292D2B]/60 dark:text-[#D6AD52]" />
+                    <User className="w-4 h-4 absolute left-3 top-3 text-[#5C6358] neo:text-[#292D2B]/60" />
                     <input
                       type="text"
                       required
@@ -316,7 +316,7 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#292D2B] dark:text-[#D6AD52] mb-1.5">Kunyah / Nama Gelaran Arab</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#182C25] neo:text-[#292D2B] mb-1.5">Kunyah / Nama Gelaran Arab</label>
                   <input
                     type="text"
                     value={kunyah}
@@ -329,9 +329,9 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#292D2B] dark:text-[#D6AD52] mb-1.5">Nomor WhatsApp / Telepon</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#182C25] neo:text-[#292D2B] mb-1.5">Nomor WhatsApp / Telepon</label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 absolute left-3 top-3 text-[#292D2B]/60 dark:text-[#D6AD52]" />
+                    <Phone className="w-4 h-4 absolute left-3 top-3 text-[#5C6358] neo:text-[#292D2B]/60" />
                     <input
                       type="text"
                       value={phoneNumber}
@@ -343,9 +343,9 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#292D2B] dark:text-[#D6AD52] mb-1.5">Kota / Domisili</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#182C25] neo:text-[#292D2B] mb-1.5">Kota / Domisili</label>
                   <div className="relative">
-                    <MapPin className="w-4 h-4 absolute left-3 top-3 text-[#292D2B]/60 dark:text-[#D6AD52]" />
+                    <MapPin className="w-4 h-4 absolute left-3 top-3 text-[#5C6358] neo:text-[#292D2B]/60" />
                     <input
                       type="text"
                       value={location}
@@ -358,7 +358,7 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#292D2B] dark:text-[#D6AD52] mb-1.5">Catatan Pembelajaran / Bio Singkat</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#182C25] neo:text-[#292D2B] mb-1.5">Catatan Pembelajaran / Bio Singkat</label>
                 <textarea
                   rows={3}
                   value={bio}
@@ -372,7 +372,7 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
                 <button
                   type="submit"
                   disabled={saving}
-                  className="nb-btn nb-btn-gold px-6 py-2.5 text-xs sm:text-sm"
+                  className="nb-btn nb-btn-primary neo:nb-btn-gold px-6 py-2.5 text-xs sm:text-sm"
                 >
                   <Save className="w-4 h-4" />
                   <span>{saving ? 'Menyimpan...' : 'Simpan Perubahan'}</span>
@@ -385,9 +385,9 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
           {activeTab === 'avatar' && (
             <div className="space-y-6">
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#292D2B] dark:text-[#D6AD52] mb-3">Unggah Foto Profil Khusus</h4>
-                <div className="flex flex-col sm:flex-row items-center gap-4 bg-white dark:bg-[#101B2D] p-4 rounded-md border-2 border-[#292D2B] dark:border-[#D6AD52]/60 shadow-[3px_3px_0px_#292D2B]">
-                  <div className="w-20 h-20 rounded-md bg-[#243A56] border-2 border-[#292D2B] dark:border-[#D6AD52] overflow-hidden shrink-0 flex items-center justify-center font-bold text-2xl text-[#D6AD52]">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#182C25] neo:text-[#292D2B] mb-3">Unggah Foto Profil Khusus</h4>
+                <div className="flex flex-col sm:flex-row items-center gap-4 bg-[#FAF7F0] neo:bg-white p-4 rounded-xl neo:rounded-md border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] shadow-xs neo:shadow-[3px_3px_0px_#292D2B]">
+                  <div className="w-20 h-20 rounded-xl neo:rounded-md bg-[#013E37] neo:bg-[#243A56] border border-[#D6AD52] neo:border-2 neo:border-[#292D2B] overflow-hidden shrink-0 flex items-center justify-center font-bold text-2xl text-[#FFEFB3] neo:text-[#D6AD52]">
                     {photoURL ? (
                       <img src={photoURL} alt="Preview" className="w-full h-full object-cover" />
                     ) : (
@@ -395,10 +395,10 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
                     )}
                   </div>
                   <div className="space-y-2 text-center sm:text-left flex-1">
-                    <p className="text-xs text-[#292D2B]/80 dark:text-[#F1F4F8]/80">Pilih berkas foto (JPG, JPEG, PNG, WebP, maks 10MB) dari perangkat Anda.</p>
+                    <p className="text-xs text-[#5C6358] neo:text-[#292D2B]/80">Pilih berkas foto (JPG, JPEG, PNG, WebP, maks 10MB) dari perangkat Anda.</p>
                     <div className="flex flex-col sm:flex-row items-center gap-3">
                       <label className={`nb-btn nb-btn-secondary px-4 py-2 text-xs cursor-pointer ${uploading ? 'opacity-50 pointer-events-none' : ''}`}>
-                        <Upload className="w-4 h-4 text-[#123D32] dark:text-[#D6AD52]" />
+                        <Upload className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                         <span>{uploading ? `Mengunggah... ${uploadProgress}%` : 'Pilih Berkas Foto'}</span>
                         <input
                           type="file"
@@ -409,9 +409,9 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
                         />
                       </label>
                       {uploading && (
-                        <div className="w-full sm:w-36 bg-[#FAF7F0] dark:bg-[#243A56] rounded h-2.5 overflow-hidden border border-[#292D2B]">
+                        <div className="w-full sm:w-36 bg-[#FFFDF7] neo:bg-[#FAF7F0] rounded h-2.5 overflow-hidden border border-[#D6AD52] neo:border-[#292D2B]">
                           <div
-                            className="bg-[#D6AD52] h-full transition-all duration-300"
+                            className="bg-[#013E37] neo:bg-[#D6AD52] h-full transition-all duration-300"
                             style={{ width: `${uploadProgress}%` }}
                           />
                         </div>
@@ -422,7 +422,7 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
               </div>
 
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#292D2B] dark:text-[#D6AD52] mb-3">Atau Pilih Avatar Pembelajaran Islami</h4>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#182C25] neo:text-[#292D2B] mb-3">Atau Pilih Avatar Pembelajaran Islami</h4>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {PRESET_AVATARS.map((item) => (
                     <button
@@ -437,14 +437,14 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
                           showStatus('error', 'Gagal menyimpan avatar: ' + (err.message || String(err)));
                         }
                       }}
-                      className={`p-3 rounded-md border-2 transition-all flex flex-col items-center gap-2 cursor-pointer ${
+                      className={`p-3 rounded-xl neo:rounded-md border neo:border-2 transition-all flex flex-col items-center gap-2 cursor-pointer ${
                         photoURL === item.url
-                          ? 'bg-[#D6AD52]/20 border-[#292D2B] dark:border-[#D6AD52] shadow-[3px_3px_0px_#292D2B]'
-                          : 'bg-white dark:bg-[#101B2D] border-[#292D2B]/40 dark:border-[#D6AD52]/40 hover:border-[#292D2B]'
+                          ? 'bg-[#FFEFB3]/70 neo:bg-[#D6AD52]/20 border-[#013E37] neo:border-[#292D2B] shadow-xs neo:shadow-[3px_3px_0px_#292D2B]'
+                          : 'bg-[#FFFDF7] neo:bg-white border-[#E6DEC8] neo:border-[#292D2B]/40 hover:border-[#D6AD52] neo:hover:border-[#292D2B]'
                       }`}
                     >
-                      <img src={item.url} alt={item.label} className="w-14 h-14 rounded-md object-cover border border-[#292D2B]" />
-                      <span className="text-[11px] font-bold text-[#292D2B] dark:text-[#F1F4F8]">{item.label}</span>
+                      <img src={item.url} alt={item.label} className="w-14 h-14 rounded-lg neo:rounded-md object-cover border border-[#E6DEC8] neo:border-[#292D2B]" />
+                      <span className="text-[11px] font-bold text-[#182C25] neo:text-[#292D2B]">{item.label}</span>
                     </button>
                   ))}
                 </div>
@@ -454,7 +454,7 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
                 <button
                   onClick={handleSaveProfile}
                   disabled={saving}
-                  className="nb-btn nb-btn-gold px-6 py-2.5 text-xs sm:text-sm"
+                  className="nb-btn nb-btn-primary neo:nb-btn-gold px-6 py-2.5 text-xs sm:text-sm"
                 >
                   <Save className="w-4 h-4" />
                   <span>{saving ? 'Menyimpan...' : 'Simpan Foto Profil'}</span>
@@ -466,42 +466,42 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
           {/* TAB 3: AKUN & KEAMANAN */}
           {activeTab === 'security' && (
             <div className="space-y-6 text-xs sm:text-sm">
-              <div className="bg-white dark:bg-[#101B2D] p-4 rounded-md border-2 border-[#292D2B] dark:border-[#D6AD52]/60 shadow-[3px_3px_0px_#292D2B] space-y-3">
-                <h4 className="text-xs font-bold text-[#123D32] dark:text-[#D6AD52] uppercase tracking-wider">Detail Akun Firebase</h4>
+              <div className="bg-[#FAF7F0] neo:bg-white p-4 rounded-xl neo:rounded-md border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] shadow-xs neo:shadow-[3px_3px_0px_#292D2B] space-y-3">
+                <h4 className="text-xs font-bold text-[#013E37] neo:text-[#123D32] uppercase tracking-wider">Detail Akun Firebase</h4>
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between py-1.5 border-b border-[#292D2B]/15 dark:border-[#D6AD52]/20">
-                    <span className="text-[#292D2B]/70 dark:text-[#F1F4F8]/70">Email Terdaftar</span>
-                    <span className="font-bold text-[#292D2B] dark:text-white">{user.email}</span>
+                  <div className="flex items-center justify-between py-1.5 border-b border-[#E6DEC8] neo:border-[#292D2B]/15">
+                    <span className="text-[#5C6358] neo:text-[#292D2B]/70">Email Terdaftar</span>
+                    <span className="font-bold text-[#182C25] neo:text-[#292D2B]">{user.email}</span>
                   </div>
-                  <div className="flex items-center justify-between py-1.5 border-b border-[#292D2B]/15 dark:border-[#D6AD52]/20">
-                    <span className="text-[#292D2B]/70 dark:text-[#F1F4F8]/70">User ID (UID)</span>
+                  <div className="flex items-center justify-between py-1.5 border-b border-[#E6DEC8] neo:border-[#292D2B]/15">
+                    <span className="text-[#5C6358] neo:text-[#292D2B]/70">User ID (UID)</span>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] font-bold text-[#292D2B] dark:text-[#D6AD52] max-w-[140px] truncate">{user.uid}</span>
+                      <span className="font-mono text-[11px] font-bold text-[#013E37] neo:text-[#292D2B] max-w-[140px] truncate">{user.uid}</span>
                       <button
                         onClick={copyUidToClipboard}
-                        className="p-1 bg-[#FAF7F0] dark:bg-[#243A56] border border-[#292D2B] dark:border-[#D6AD52] rounded text-[#292D2B] dark:text-[#D6AD52] cursor-pointer"
+                        className="p-1 bg-[#FFFDF7] neo:bg-[#FAF7F0] border border-[#E6DEC8] neo:border-[#292D2B] rounded text-[#013E37] neo:text-[#292D2B] cursor-pointer"
                         title="Salin UID"
                       >
-                        {copiedUid ? <Check className="w-3.5 h-3.5 text-[#123D32] dark:text-[#D6AD52]" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedUid ? <Check className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between py-1.5 border-b border-[#292D2B]/15 dark:border-[#D6AD52]/20">
-                    <span className="text-[#292D2B]/70 dark:text-[#F1F4F8]/70">Peran Sistem</span>
-                    <span className="font-bold text-[#123D32] dark:text-[#D6AD52]">{isAdmin ? 'Administrator' : 'Peserta'}</span>
+                  <div className="flex items-center justify-between py-1.5 border-b border-[#E6DEC8] neo:border-[#292D2B]/15">
+                    <span className="text-[#5C6358] neo:text-[#292D2B]/70">Peran Sistem</span>
+                    <span className="font-bold text-[#013E37] neo:text-[#123D32]">{isAdmin ? 'Administrator' : 'Peserta'}</span>
                   </div>
                   <div className="flex items-center justify-between py-1.5">
-                    <span className="text-[#292D2B]/70 dark:text-[#F1F4F8]/70">Terdaftar Sejak</span>
-                    <span className="font-medium text-[#292D2B] dark:text-[#F1F4F8]">
+                    <span className="text-[#5C6358] neo:text-[#292D2B]/70">Terdaftar Sejak</span>
+                    <span className="font-medium text-[#182C25] neo:text-[#292D2B]">
                       {userProfile?.createdAt ? new Date(userProfile.createdAt).toLocaleDateString('id-ID') : 'Baru saja'}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-[#101B2D] p-4 rounded-md border-2 border-[#292D2B] dark:border-[#D6AD52]/60 shadow-[3px_3px_0px_#292D2B] space-y-3">
-                <h4 className="text-xs font-bold text-[#123D32] dark:text-[#D6AD52] uppercase tracking-wider">Kata Sandi & Keamanan</h4>
-                <p className="text-[#292D2B]/80 dark:text-[#F1F4F8]/80 text-xs leading-relaxed">
+              <div className="bg-[#FAF7F0] neo:bg-white p-4 rounded-xl neo:rounded-md border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] shadow-xs neo:shadow-[3px_3px_0px_#292D2B] space-y-3">
+                <h4 className="text-xs font-bold text-[#013E37] neo:text-[#123D32] uppercase tracking-wider">Kata Sandi & Keamanan</h4>
+                <p className="text-[#5C6358] neo:text-[#292D2B]/80 text-xs leading-relaxed">
                   Aplikasi menggunakan autentikasi terenkripsi Firebase Auth. Klik tombol di bawah ini untuk menerima tautan pemulihan kata sandi ke alamat email Anda.
                 </p>
                 <button
@@ -509,7 +509,7 @@ export const ProfileSettingsModal: React.FC<ProfileSettingsModalProps> = ({ isOp
                   onClick={handleSendResetEmail}
                   className="nb-btn nb-btn-secondary px-4 py-2.5 text-xs"
                 >
-                  <Key className="w-4 h-4 text-[#D6AD52]" />
+                  <Key className="w-4 h-4 text-[#013E37] neo:text-[#D6AD52]" />
                   <span>Kirim Tautan Riset Kata Sandi ke Email</span>
                 </button>
               </div>

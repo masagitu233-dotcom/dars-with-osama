@@ -63,7 +63,7 @@ export const PDF_ACADEMIC_STYLES = `
       content: "Dars with Osama • Dokumen Arsip Resmi";
       font-size: 8pt;
       font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-      color: #64748B;
+      color: #5C6358;
     }
     @bottom-right {
       content: "Halaman " counter(page);
@@ -133,7 +133,7 @@ export const PDF_ACADEMIC_STYLES = `
   .pdf-header-meta {
     text-align: right;
     font-size: 8pt;
-    color: #64748B;
+    color: #5C6358;
   }
 
   .pdf-header-meta strong {
@@ -144,8 +144,8 @@ export const PDF_ACADEMIC_STYLES = `
 
   /* Metadata Info Grid */
   .pdf-meta-box {
-    background-color: #F8FAFC;
-    border: 1px solid #E2E8F0;
+    background-color: #FAF7F0;
+    border: 1px solid #E6DEC8;
     border-left: 4px solid #C9A34E;
     border-radius: 6px;
     padding: 8px 14px;
@@ -162,20 +162,20 @@ export const PDF_ACADEMIC_STYLES = `
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #64748B;
+    color: #5C6358;
     margin-bottom: 2px;
   }
 
   .pdf-meta-item span {
     font-weight: 600;
-    color: #0F172A;
+    color: #182C25;
   }
 
   /* Question Section in Q&A */
   .pdf-question-card {
-    background-color: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-left: 4px solid #0EA5A4;
+    background-color: #FAF7F0;
+    border: 1px solid #E6DEC8;
+    border-left: 4px solid #013E37;
     border-radius: 6px;
     padding: 12px 16px;
     margin-bottom: 16px;
@@ -302,12 +302,12 @@ export const PDF_ACADEMIC_STYLES = `
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 9pt;
     font-style: italic;
-    color: #475569;
+    color: #5C6358;
     direction: ltr;
     text-align: left;
     margin-top: 6px;
     padding-top: 6px;
-    border-top: 1px dashed #E2E8F0;
+    border-top: 1px dashed #E6DEC8;
   }
 
   .inline-arabic {
@@ -339,13 +339,13 @@ export const PDF_ACADEMIC_STYLES = `
   }
 
   table th, table td {
-    border: 1px solid #CBD5E1;
+    border: 1px solid #D9CEB4;
     padding: 6px 8px;
     text-align: left;
   }
 
   table th {
-    background-color: #F1F5F9;
+    background-color: #FAF7F0;
     color: #073B2E;
     font-weight: 700;
   }
@@ -361,14 +361,14 @@ export const PDF_ACADEMIC_STYLES = `
     max-height: 220px;
     object-fit: cover;
     border-radius: 6px;
-    border: 1px solid #E2E8F0;
+    border: 1px solid #E6DEC8;
     display: block;
     margin: 0 auto;
   }
 
   .pdf-cover-caption {
     font-size: 7.5pt;
-    color: #64748B;
+    color: #5C6358;
     font-style: italic;
     margin-top: 4px;
     text-align: center;
@@ -378,9 +378,9 @@ export const PDF_ACADEMIC_STYLES = `
   .pdf-kolofon {
     margin-top: 18px;
     padding-top: 10px;
-    border-top: 1px solid #E2E8F0;
+    border-top: 1px solid #E6DEC8;
     font-size: 7.5pt;
-    color: #64748B;
+    color: #5C6358;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -622,7 +622,7 @@ export function buildArticlePdfHtml(article: BlogPost): string {
       ` : ''}
 
       ${article.excerpt ? `
-        <div style="font-size: 10pt; font-style: italic; color: #475569; border-left: 3px solid #0EA5A4; padding: 6px 14px; background-color: #F8FAFC; margin-bottom: 18px; border-radius: 0 4px 4px 0;">
+        <div style="font-size: 10pt; font-style: italic; color: #5C6358; border-left: 3px solid #013E37; padding: 6px 14px; background-color: #FAF7F0; margin-bottom: 18px; border-radius: 0 4px 4px 0;">
           ${article.excerpt}
         </div>
       ` : ''}
@@ -646,7 +646,7 @@ export function buildArticlePdfHtml(article: BlogPost): string {
       ` : ''}
 
       ${article.tags && article.tags.length > 0 ? `
-        <div style="margin-top: 18px; font-size: 8pt; color: #64748B;">
+        <div style="margin-top: 18px; font-size: 8pt; color: #5C6358;">
           <strong>Kata Kunci / Tag:</strong> ${article.tags.map(t => `#${t}`).join(', ')}
         </div>
       ` : ''}
@@ -684,7 +684,7 @@ function buildPage1HeaderMarkup(category: string, publishedDate: string): string
       </div>
       <div style="text-align: right;">
         <div style="font-size: 7.5pt; font-weight: 800; color: #073B2E; text-transform: uppercase; letter-spacing: 0.5px;">NASKAH RESMI ARSIP</div>
-        <div style="font-size: 7pt; color: #64748B; margin-top: 1px;">${category} ${publishedDate ? '• ' + publishedDate : ''}</div>
+        <div style="font-size: 7pt; color: #5C6358; margin-top: 1px;">${category} ${publishedDate ? '• ' + publishedDate : ''}</div>
       </div>
     </div>
   `;
@@ -699,8 +699,8 @@ function buildRunningHeaderMarkup(title: string, category: string): string {
       <div style="display: flex; align-items: center; gap: 8px;">
         ${getPdfOfficialLogoSvg(22, 22)}
         <span style="font-family: 'Playfair Display', Georgia, serif; font-size: 9pt; font-weight: 800; color: #073B2E; letter-spacing: 0.5px;">DARS WITH OSAMA</span>
-        <span style="color: #CBD5E1; font-size: 8pt;">•</span>
-        <span style="font-size: 8pt; color: #475569; font-weight: 600; max-width: 420px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${title}</span>
+        <span style="color: #D9CEB4; font-size: 8pt;">•</span>
+        <span style="font-size: 8pt; color: #5C6358; font-weight: 600; max-width: 420px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${title}</span>
       </div>
       <div style="font-size: 7pt; font-weight: 700; color: #C9A34E; text-transform: uppercase; letter-spacing: 0.5px; background: #FDFBF7; padding: 2px 7px; border-radius: 4px; border: 1px solid #E9DDC2;">
         ${category}
@@ -714,12 +714,12 @@ function buildRunningHeaderMarkup(title: string, category: string): string {
  */
 function buildFooterMarkup(pageNumPlaceholder: number | string = 'X', totalPagesPlaceholder: number | string = 'Y'): string {
   return `
-    <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1.5px solid #E2E8F0; font-size: 7.5pt; color: #64748B;">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1.5px solid #E6DEC8; font-size: 7.5pt; color: #5C6358;">
       <div style="display: flex; align-items: center; gap: 6px;">
         <strong style="color: #073B2E; font-weight: 700;">Dars with Osama</strong>
-        <span style="color: #CBD5E1;">—</span>
-        <span style="color: #0EA5A4; font-weight: 600;">https://darswithosama.com</span>
-        <span style="color: #CBD5E1;">•</span>
+        <span style="color: #D9CEB4;">—</span>
+        <span style="color: #013E37; font-weight: 600;">https://darswithosama.com</span>
+        <span style="color: #D9CEB4;">•</span>
         <span>Platform Kajian Islam & Matan Kitab Turats</span>
       </div>
       <div style="font-weight: 700; color: #073B2E; font-size: 8pt;">

@@ -88,15 +88,15 @@ export const StudentNotificationPreferencesModal: React.FC<StudentNotificationPr
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-[#163835] border-2 border-[#171717] dark:border-[#4CA7A1] shadow-[8px_8px_0px_#171717] rounded-md max-w-lg w-full p-5 sm:p-6 space-y-5">
+    <div className="fixed inset-0 z-50 bg-[#0B2E28]/60 neo:bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div className="bg-[#FFFDF7] border border-[#E6DEC8] rounded-2xl shadow-xl neo:border-2 neo:border-[#171717] neo:shadow-[8px_8px_0px_#171717] neo:rounded-md max-w-lg w-full p-5 sm:p-6 space-y-5">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#171717]/15 dark:border-[#4CA7A1]/30 pb-3">
+        <div className="flex items-center justify-between border-b border-[#E6DEC8] neo:border-[#171717]/15 pb-3">
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded bg-[#123D32] text-[#D6AD52] border border-[#171717]">
+            <span className="p-1.5 rounded-lg neo:rounded bg-[#013E37] text-[#FFEFB3] neo:bg-[#123D32] neo:text-[#D6AD52] border border-[#013E37] neo:border-[#171717]">
               <Bell className="w-4 h-4" />
             </span>
-            <h3 className="font-serif-brand font-extrabold text-base text-[#171717] dark:text-[#CEFEF1]">
+            <h3 className="font-serif-brand font-extrabold text-base text-[#013E37] neo:text-[#171717]">
               Preferensi Notifikasi Email Siswa
             </h3>
           </div>
@@ -109,12 +109,12 @@ export const StudentNotificationPreferencesModal: React.FC<StudentNotificationPr
           </button>
         </div>
 
-        <p className="text-xs text-[#525856] dark:text-[#A6D6C9] leading-relaxed">
+        <p className="text-xs text-[#5C6358] neo:text-[#525856] leading-relaxed">
           Atur jenis pemberitahuan yang ingin Anda terima melalui email. Kami menghormati privasi dan pilihan preferensi Anda.
         </p>
 
         {successMsg && (
-          <div className="p-3 rounded bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-bold flex items-center gap-2">
+          <div className="p-3 rounded-xl neo:rounded bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-bold flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>{successMsg}</span>
           </div>
@@ -122,13 +122,13 @@ export const StudentNotificationPreferencesModal: React.FC<StudentNotificationPr
 
         <form onSubmit={handleSave} className="space-y-4">
           {/* Master Unsubscribe Toggle */}
-          <div className="p-3.5 rounded bg-[#FAF7F0] dark:bg-[#0D2B36] border border-[#171717]/20 dark:border-[#4CA7A1]/40 space-y-2">
+          <div className="p-3.5 rounded-xl neo:rounded bg-[#FAF7F0] neo:bg-[#FAF7F0] border border-[#E6DEC8] neo:border-[#171717]/20 space-y-2">
             <div className="flex items-center justify-between gap-3">
               <div className="space-y-0.5">
-                <span className="text-xs font-extrabold text-[#171717] dark:text-[#CEFEF1] block">
+                <span className="text-xs font-extrabold text-[#182C25] neo:text-[#171717] block">
                   Berhenti Menerima Notifikasi Umum
                 </span>
-                <span className="text-[11px] text-[#525856] dark:text-[#A6D6C9] block">
+                <span className="text-[11px] text-[#5C6358] neo:text-[#525856] block">
                   Nonaktifkan seluruh email pemberitahuan materi, artikel, dan pengumuman
                 </span>
               </div>
@@ -137,22 +137,21 @@ export const StudentNotificationPreferencesModal: React.FC<StudentNotificationPr
                 type="checkbox"
                 checked={preferences.unsubscribedAll}
                 onChange={(e) => handleToggleUnsubscribeAll(e.target.checked)}
-                className="w-4 h-4 rounded text-rose-600 focus:ring-rose-500 border-gray-300 cursor-pointer"
+                className="w-4 h-4 rounded text-rose-600 focus:ring-rose-500 border-[#D9CEB4] cursor-pointer"
               />
             </div>
           </div>
 
           {/* Detailed Category Checkboxes */}
           <div className="space-y-2.5 pt-1">
-            <span className="text-xs font-extrabold text-[#123D32] dark:text-[#D6AD52] uppercase tracking-wider block">
+            <span className="text-xs font-extrabold text-[#013E37] neo:text-[#123D32] uppercase tracking-wider block">
               Pilihan Kategori Email:
             </span>
 
             {/* Courses */}
-            <label className="flex items-center justify-between p-2.5 rounded bg-white dark:bg-[#0D2B36] border border-[#171717]/15 dark:border-[#4CA7A1]/30 cursor-pointer hover:bg-[#FAF7F0] dark:hover:bg-[#163835] transition">
+            <label className="flex items-center justify-between p-2.5 rounded-xl neo:rounded bg-white border border-[#E6DEC8] neo:border-[#171717]/15 cursor-pointer hover:bg-[#FAF7F0] neo:hover:bg-[#FAF7F0] transition">
               <div className="flex items-center gap-2">
-                <span className="text-sm">📚</span>
-                <span className="text-xs font-bold text-[#171717] dark:text-[#CEFEF1]">
+                <span className="text-xs font-bold text-[#182C25] neo:text-[#171717]">
                   Materi Pembelajaran & Sesi Baru
                 </span>
               </div>
@@ -161,15 +160,14 @@ export const StudentNotificationPreferencesModal: React.FC<StudentNotificationPr
                 checked={preferences.courses && !preferences.unsubscribedAll}
                 disabled={preferences.unsubscribedAll}
                 onChange={(e) => setPreferences({ ...preferences, courses: e.target.checked })}
-                className="w-4 h-4 rounded text-[#123D32] focus:ring-[#123D32] border-gray-300 cursor-pointer"
+                className="w-4 h-4 rounded text-[#013E37] neo:text-[#123D32] border-[#D9CEB4] cursor-pointer"
               />
             </label>
 
             {/* Articles */}
-            <label className="flex items-center justify-between p-2.5 rounded bg-white dark:bg-[#0D2B36] border border-[#171717]/15 dark:border-[#4CA7A1]/30 cursor-pointer hover:bg-[#FAF7F0] dark:hover:bg-[#163835] transition">
+            <label className="flex items-center justify-between p-2.5 rounded-xl neo:rounded bg-white border border-[#E6DEC8] neo:border-[#171717]/15 cursor-pointer hover:bg-[#FAF7F0] neo:hover:bg-[#FAF7F0] transition">
               <div className="flex items-center gap-2">
-                <span className="text-sm">📝</span>
-                <span className="text-xs font-bold text-[#171717] dark:text-[#CEFEF1]">
+                <span className="text-xs font-bold text-[#182C25] neo:text-[#171717]">
                   Artikel Ilmiah Baru
                 </span>
               </div>
@@ -178,19 +176,18 @@ export const StudentNotificationPreferencesModal: React.FC<StudentNotificationPr
                 checked={preferences.articles && !preferences.unsubscribedAll}
                 disabled={preferences.unsubscribedAll}
                 onChange={(e) => setPreferences({ ...preferences, articles: e.target.checked })}
-                className="w-4 h-4 rounded text-[#123D32] focus:ring-[#123D32] border-gray-300 cursor-pointer"
+                className="w-4 h-4 rounded text-[#013E37] neo:text-[#123D32] border-[#D9CEB4] cursor-pointer"
               />
             </label>
 
             {/* QA */}
-            <label className="flex items-center justify-between p-2.5 rounded bg-white dark:bg-[#0D2B36] border border-[#171717]/15 dark:border-[#4CA7A1]/30 cursor-pointer hover:bg-[#FAF7F0] dark:hover:bg-[#163835] transition">
+            <label className="flex items-center justify-between p-2.5 rounded-xl neo:rounded bg-white border border-[#E6DEC8] neo:border-[#171717]/15 cursor-pointer hover:bg-[#FAF7F0] neo:hover:bg-[#FAF7F0] transition">
               <div className="flex items-center gap-2">
-                <span className="text-sm">❓</span>
                 <div className="flex flex-col">
-                  <span className="text-xs font-bold text-[#171717] dark:text-[#CEFEF1]">
+                  <span className="text-xs font-bold text-[#182C25] neo:text-[#171717]">
                     Jawaban Tanya Jawab Saya
                   </span>
-                  <span className="text-[10px] text-[#525856] dark:text-[#A6D6C9]">
+                  <span className="text-[10px] text-[#5C6358] neo:text-[#525856]">
                     Notifikasi ketika pertanyaan Anda telah dijawab
                   </span>
                 </div>
@@ -199,15 +196,14 @@ export const StudentNotificationPreferencesModal: React.FC<StudentNotificationPr
                 type="checkbox"
                 checked={preferences.qa}
                 onChange={(e) => setPreferences({ ...preferences, qa: e.target.checked })}
-                className="w-4 h-4 rounded text-[#123D32] focus:ring-[#123D32] border-gray-300 cursor-pointer"
+                className="w-4 h-4 rounded text-[#013E37] neo:text-[#123D32] border-[#D9CEB4] cursor-pointer"
               />
             </label>
 
             {/* Announcements */}
-            <label className="flex items-center justify-between p-2.5 rounded bg-white dark:bg-[#0D2B36] border border-[#171717]/15 dark:border-[#4CA7A1]/30 cursor-pointer hover:bg-[#FAF7F0] dark:hover:bg-[#163835] transition">
+            <label className="flex items-center justify-between p-2.5 rounded-xl neo:rounded bg-white border border-[#E6DEC8] neo:border-[#171717]/15 cursor-pointer hover:bg-[#FAF7F0] neo:hover:bg-[#FAF7F0] transition">
               <div className="flex items-center gap-2">
-                <span className="text-sm">📢</span>
-                <span className="text-xs font-bold text-[#171717] dark:text-[#CEFEF1]">
+                <span className="text-xs font-bold text-[#182C25] neo:text-[#171717]">
                   Pengumuman Penting Website
                 </span>
               </div>
@@ -216,12 +212,12 @@ export const StudentNotificationPreferencesModal: React.FC<StudentNotificationPr
                 checked={preferences.announcements && !preferences.unsubscribedAll}
                 disabled={preferences.unsubscribedAll}
                 onChange={(e) => setPreferences({ ...preferences, announcements: e.target.checked })}
-                className="w-4 h-4 rounded text-[#123D32] focus:ring-[#123D32] border-gray-300 cursor-pointer"
+                className="w-4 h-4 rounded text-[#013E37] neo:text-[#123D32] border-[#D9CEB4] cursor-pointer"
               />
             </label>
           </div>
 
-          <div className="pt-3 flex items-center justify-end gap-2 border-t border-[#171717]/10 dark:border-[#4CA7A1]/20">
+          <div className="pt-3 flex items-center justify-end gap-2 border-t border-[#E6DEC8] neo:border-[#171717]/10">
             <button
               type="button"
               onClick={onClose}

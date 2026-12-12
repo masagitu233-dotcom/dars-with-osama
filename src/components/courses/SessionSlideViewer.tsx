@@ -72,7 +72,7 @@ export const SessionSlideViewer: React.FC<SessionSlideViewerProps> = ({
     <div
       ref={containerRef}
       style={fontControl.style}
-      className="w-full border-x-0 border-y sm:border-2 rounded-none sm:rounded-lg shadow-none sm:shadow-[5px_5px_0px_#171717] dark:sm:shadow-[5px_5px_0px_#001722] px-4 py-5 sm:p-6 md:p-8 space-y-5 bg-white dark:bg-[#1F5F63] border-[#171717] dark:border-[#4CA7A1] transition-all"
+      className="w-full border-x-0 border-y sm:border rounded-none sm:rounded-xl shadow-none sm:shadow-[var(--dars-shadow)] px-4 py-5 sm:p-6 md:p-8 space-y-5 bg-[#FFFDF7] border-[#E6DEC8] neo:bg-white neo:sm:border-2 neo:sm:rounded-lg neo:sm:shadow-[5px_5px_0px_#171717] neo:border-[#171717] transition-all"
     >
       {/* =========================================================================
           VIEW A: DAFTAR ISI OTOMATIS (Initial & Table of Contents Overview)
@@ -80,21 +80,21 @@ export const SessionSlideViewer: React.FC<SessionSlideViewerProps> = ({
       {!isSlideOpen && (
         <div className="space-y-6 animate-fade-in" data-testid="session-toc-view">
           {/* Top Bar: TOC Title & Font Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#171717] dark:border-[#4CA7A1] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] pb-4">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-md bg-[#001722] text-[#CEFEF1] border-2 border-[#171717] dark:border-[#4CA7A1] shrink-0">
+              <div className="p-2.5 rounded-lg neo:rounded-md bg-[#013E37] text-white border border-[#013E37] neo:bg-[#001722] neo:text-[#CEFEF1] neo:border-2 neo:border-[#171717] shrink-0">
                 <ListOrdered className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-base sm:text-lg font-extrabold font-serif-brand text-[#171717] dark:text-[#CEFEF1] leading-snug">
+                  <h3 className="text-base sm:text-lg font-extrabold font-serif-brand text-[#013E37] neo:text-[#171717] leading-snug">
                     Daftar Isi Pembahasan
                   </h3>
-                  <span className="nb-badge bg-[#123D32] text-[#CEFEF1] border-[#171717] text-[10px]">
+                  <span className="nb-badge bg-[#FFEFB3]/70 text-[#013E37] border-[#D6AD52]/60 neo:bg-[#123D32] neo:text-[#CEFEF1] neo:border-[#171717] text-[10px]">
                     {slides.length} {slides.length === 1 ? 'Poin Pembahasan' : 'Poin Pembahasan (Slide)'}
                   </span>
                 </div>
-                <p className="text-xs text-[#525855] dark:text-[#A6D6C9] font-sans mt-0.5">
+                <p className="text-xs text-[#5C6358] neo:text-[#525855] font-sans mt-0.5">
                   Pilih salah satu poin pembahasan di bawah untuk membaca materi pembelajaran dan faedah ilmiah.
                 </p>
               </div>
@@ -114,10 +114,10 @@ export const SessionSlideViewer: React.FC<SessionSlideViewerProps> = ({
 
           {/* Fallback Notice for Admin (if legacy content has no H1) */}
           {fallbackUsed && isAdmin && (
-            <div className="p-3.5 rounded-md bg-[#FAF7F0] dark:bg-[#0D2B36] border-2 border-[#D6AD52] text-[#171717] dark:text-[#CEFEF1] text-xs flex items-start gap-2.5">
-              <Info className="w-4 h-4 text-[#D6AD52] shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-xl neo:rounded-md bg-[#FAF7F0] neo:bg-[#FAF7F0] border border-[#D6AD52]/60 neo:border-2 neo:border-[#D6AD52] text-[#182C25] neo:text-[#171717] text-xs flex items-start gap-2.5">
+              <Info className="w-4 h-4 text-[#013E37] neo:text-[#D6AD52] shrink-0 mt-0.5" />
               <div>
-                <strong className="block text-[#123D32] dark:text-[#D6AD52]">Panduan Format Sesi Admin:</strong>
+                <strong className="block text-[#013E37] neo:text-[#123D32]">Panduan Format Sesi Admin:</strong>
                 Materi sesi ini saat ini disajikan dalam 1 slide utuh. Anda dapat membaginya menjadi beberapa slide pembahasan dan memperbarui daftar isi secara otomatis dengan menandai judul pembahasan menggunakan format <strong>Heading 1 (H1)</strong> di editor.
               </div>
             </div>
@@ -130,24 +130,24 @@ export const SessionSlideViewer: React.FC<SessionSlideViewerProps> = ({
                 key={slide.id}
                 type="button"
                 onClick={() => handleSelectSlide(idx)}
-                className="w-full text-left p-4 sm:p-5 rounded-lg bg-[#FAF7F0] dark:bg-[#0D2B36] hover:bg-[#F5DABF] dark:hover:bg-[#254F55] border-2 border-[#171717] dark:border-[#4CA7A1] shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722] hover:shadow-[4px_4px_0px_#171717] hover:-translate-y-0.5 transition-all duration-150 flex items-center justify-between gap-4 cursor-pointer group"
+                className="w-full text-left p-4 sm:p-5 rounded-xl neo:rounded-lg bg-[#FAF7F0] hover:bg-[#FFEFB3]/60 border border-[#E6DEC8] hover:border-[#D6AD52] shadow-xs hover:shadow-sm neo:bg-[#FAF7F0] neo:hover:bg-[#F5DABF] neo:border-2 neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717] neo:hover:shadow-[4px_4px_0px_#171717] hover:-translate-y-0.5 transition-all duration-150 flex items-center justify-between gap-4 cursor-pointer group"
                 data-testid={`session-toc-item-${idx}`}
               >
                 <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-[#123D32] text-[#FAF7F0] font-black text-sm sm:text-base flex items-center justify-center shrink-0 border-2 border-[#171717] group-hover:bg-[#001722] transition-colors">
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg neo:rounded-md bg-[#013E37] text-white neo:bg-[#123D32] neo:text-[#FAF7F0] font-black text-sm sm:text-base flex items-center justify-center shrink-0 border border-[#013E37] neo:border-2 neo:border-[#171717] group-hover:bg-[#123D32] neo:group-hover:bg-[#001722] transition-colors">
                     {idx + 1}
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-sm sm:text-base font-extrabold font-serif-brand text-[#171717] dark:text-[#CEFEF1] group-hover:text-[#001722] dark:group-hover:text-white leading-snug">
+                    <h4 className="text-sm sm:text-base font-extrabold font-serif-brand text-[#182C25] group-hover:text-[#013E37] neo:text-[#171717] neo:group-hover:text-[#001722] leading-snug">
                       {slide.title}
                     </h4>
-                    <span className="text-[11px] text-[#525855] dark:text-[#A6D6C9] font-medium block mt-0.5">
+                    <span className="text-[11px] text-[#5C6358] neo:text-[#525855] font-medium block mt-0.5">
                       Klik untuk membuka slide pembahasan #{idx + 1}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 shrink-0 text-xs font-black text-[#123D32] dark:text-[#CEFEF1] group-hover:translate-x-1 transition-transform">
+                <div className="flex items-center gap-1.5 shrink-0 text-xs font-black text-[#013E37] neo:text-[#123D32] group-hover:translate-x-1 transition-transform">
                   <span className="hidden sm:inline">Buka Slide</span>
                   <ChevronRight className="w-4 h-4" />
                 </div>
@@ -163,7 +163,7 @@ export const SessionSlideViewer: React.FC<SessionSlideViewerProps> = ({
       {isSlideOpen && currentSlide && navInfo && (
         <div className="space-y-6 animate-fade-in" data-testid="session-slide-view">
           {/* Top Slide Control Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#171717] dark:border-[#4CA7A1] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] pb-4">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -175,7 +175,7 @@ export const SessionSlideViewer: React.FC<SessionSlideViewerProps> = ({
                 <span>Daftar Isi</span>
               </button>
 
-              <span className="nb-badge bg-[#001722] text-[#CEFEF1] border-[#171717] text-[11px] font-bold">
+              <span className="nb-badge bg-[#013E37] text-white border-[#013E37] neo:bg-[#001722] neo:text-[#CEFEF1] neo:border-[#171717] text-[11px] font-bold">
                 Pembahasan {currentSlide.index + 1} dari {slides.length}
               </span>
             </div>
@@ -200,10 +200,10 @@ export const SessionSlideViewer: React.FC<SessionSlideViewerProps> = ({
               className="text-left w-full group cursor-pointer"
               title="Klik judul untuk kembali ke daftar isi"
             >
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-serif-brand text-[#171717] dark:text-[#CEFEF1] group-hover:text-[#123D32] dark:group-hover:text-[#F5DABF] transition-colors leading-snug">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-serif-brand text-[#013E37] group-hover:text-[#123D32] neo:text-[#171717] neo:group-hover:text-[#123D32] transition-colors leading-snug">
                 {currentSlide.title}
               </h2>
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#123D32] dark:text-[#4CA7A1] underline group-hover:text-[#001722] dark:group-hover:text-white mt-1 transition-colors">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#123D32] group-hover:text-[#013E37] neo:text-[#123D32] underline neo:group-hover:text-[#001722] mt-1 transition-colors">
                 <ListOrdered className="w-3 h-3" />
                 <span>Klik judul untuk kembali ke daftar isi</span>
               </span>
@@ -213,17 +213,17 @@ export const SessionSlideViewer: React.FC<SessionSlideViewerProps> = ({
           {/* Slide Body Content (H2, H3, paragraphs, Arabic verses, tables, etc.) */}
           {currentSlide.htmlContent ? (
             <div
-              className="prose dark:prose-invert max-w-none text-[#171717] dark:text-[#CEFEF1] leading-relaxed space-y-4 font-sans blog-content"
+              className="prose max-w-none text-[#182C25] neo:text-[#171717] leading-relaxed space-y-4 font-sans blog-content"
               dangerouslySetInnerHTML={{ __html: renderFormattedContentHtml(currentSlide.htmlContent) }}
             />
           ) : (
-            <p className="text-xs italic text-[#525855] dark:text-[#A6D6C9]">
+            <p className="text-xs italic text-[#5C6358] neo:text-[#525855]">
               Tidak ada catatan tambahan di bawah judul ini. Silakan lanjut ke pembahasan berikutnya.
             </p>
           )}
 
           {/* Bottom Slide Navigation Bar */}
-          <div className="pt-6 border-t-2 border-[#171717] dark:border-[#4CA7A1] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div className="pt-6 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             {/* Tombol Sebelumnya */}
             <div className="flex-1 min-w-0">
               {!navInfo.isFirst && navInfo.prevSlide ? (

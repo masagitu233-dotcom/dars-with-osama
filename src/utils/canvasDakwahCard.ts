@@ -718,7 +718,7 @@ export async function renderDakwahCardToCanvas(options: DakwahCardOptions): Prom
     arabicText: isLight ? '#063B2F' : '#FDE68A',
     footerDivider: isLight ? 'rgba(18, 59, 109, 0.15)' : 'rgba(244, 185, 66, 0.25)',
     footerBrand: isLight ? brandNavy : brandGold,
-    footerLink: isLight ? '#475569' : 'rgba(255, 255, 255, 0.75)',
+    footerLink: isLight ? '#5C6358' : 'rgba(255, 255, 255, 0.75)',
     footerBadge: isLight ? brandNavy : '#FFFFFF'
   };
 
@@ -1054,7 +1054,7 @@ export async function renderDakwahCardToCanvas(options: DakwahCardOptions): Prom
 
     // E. REFERENCE / SUMBER BLOCK (24px)
     if (block.type === 'reference') {
-      ctx.fillStyle = isLight ? '#64748B' : 'rgba(255, 255, 255, 0.72)';
+      ctx.fillStyle = isLight ? '#5C6358' : 'rgba(255, 255, 255, 0.72)';
       ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
       const lines = wrapTextLines(block.text, contentWidth - 32, (s) => ctx.measureText(s).width);
 

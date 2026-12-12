@@ -85,7 +85,7 @@ const PortfolioPortrait: React.FC<{
   };
 
   return (
-    <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-md overflow-hidden border-2 border-[#D6AD52] bg-[#243A56] shadow-[4px_4px_0px_#000000] flex items-center justify-center relative">
+    <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-xl neo:rounded-md overflow-hidden border border-[#D6AD52]/50 neo:border-2 neo:border-[#D6AD52] bg-[#123D32] neo:bg-[#243A56] shadow-md neo:shadow-[4px_4px_0px_#000000] flex items-center justify-center relative">
       {currentSrc && !failedAll ? (
         <img
           data-testid="instructor-profile-photo"
@@ -99,12 +99,12 @@ const PortfolioPortrait: React.FC<{
       ) : (
         <div
           data-testid="instructor-profile-monogram"
-          className="w-full h-full flex flex-col items-center justify-center bg-[#243A56] text-[#D6AD52] select-none"
+          className="w-full h-full flex flex-col items-center justify-center bg-[#123D32] neo:bg-[#243A56] text-[#FFEFB3] neo:text-[#D6AD52] select-none"
         >
           <span className="font-serif text-4xl sm:text-5xl font-bold tracking-wider">
             {initials}
           </span>
-          <span className="text-[10px] uppercase tracking-widest text-[#FAF7F0]/80 mt-1 font-extrabold">
+          <span className="text-[10px] uppercase tracking-widest text-white/80 neo:text-[#FAF7F0]/80 mt-1 font-bold neo:font-extrabold">
             Dars with Osama
           </span>
         </div>
@@ -330,10 +330,10 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
         data-testid="instructor-profile-view"
         className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 py-6 pb-16 animate-fade-in font-sans"
       >
-        <section className="relative overflow-hidden rounded-lg bg-[#123D32] dark:bg-[#16263D] text-[#FAF7F0] dark:text-[#F1F4F8] border-2 border-[#292D2B] dark:border-[#D6AD52] shadow-[6px_6px_0px_#292D2B] dark:shadow-[6px_6px_0px_#000000] p-6 sm:p-10">
+        <section className="relative overflow-hidden rounded-2xl neo:rounded-lg bg-[#013E37] neo:bg-[#123D32] text-white neo:text-[#FAF7F0] border border-[#013E37] neo:border-2 neo:border-[#292D2B] shadow-md neo:shadow-[6px_6px_0px_#292D2B] p-6 sm:p-10">
           <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
             <div className="shrink-0 flex flex-col items-center space-y-2.5">
-              <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-md overflow-hidden border-2 border-[#D6AD52] bg-[#243A56] shadow-[4px_4px_0px_#000000] flex items-center justify-center relative">
+              <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-xl neo:rounded-md overflow-hidden border border-[#D6AD52]/60 neo:border-2 neo:border-[#D6AD52] bg-[#123D32] neo:bg-[#243A56] shadow-sm neo:shadow-[4px_4px_0px_#000000] flex items-center justify-center relative">
                 {profileData.photoUrl && !previewPhotoError ? (
                   <img
                     data-testid="instructor-profile-photo"
@@ -345,40 +345,40 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
                 ) : (
                   <div
                     data-testid="instructor-profile-monogram"
-                    className="w-full h-full flex flex-col items-center justify-center bg-[#243A56] text-[#D6AD52] select-none"
+                    className="w-full h-full flex flex-col items-center justify-center bg-[#123D32] neo:bg-[#243A56] text-[#FFEFB3] neo:text-[#D6AD52] select-none"
                   >
                     <span className="font-serif text-4xl sm:text-5xl font-bold tracking-wider">
                       {previewInitials}
                     </span>
-                    <span className="text-[10px] uppercase tracking-widest text-[#FAF7F0]/80 mt-1 font-extrabold">
+                    <span className="text-[10px] uppercase tracking-widest text-white/80 neo:text-[#FAF7F0]/80 mt-1 font-extrabold">
                       Dars with Osama
                     </span>
                   </div>
                 )}
               </div>
               {profileData.photoCaption && (
-                <p className="text-[11px] text-[#D6AD52] text-center max-w-[200px] leading-snug italic">
+                <p className="text-[11px] text-[#FFEFB3] neo:text-[#D6AD52] text-center max-w-[200px] leading-snug italic">
                   {profileData.photoCaption}
                 </p>
               )}
             </div>
 
             <div className="flex-1 text-center md:text-left space-y-4 min-w-0">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#C6A75E] border-2 border-[#171717] text-[#171923] text-xs font-extrabold uppercase tracking-wider">
-                <UserCheck className="w-3.5 h-3.5 text-[#171923]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg neo:rounded bg-[#FFEFB3] text-[#013E37] border-[#D6AD52] neo:bg-[#C6A75E] border neo:border-2 neo:border-[#171717] neo:text-[#171923] text-xs font-extrabold uppercase tracking-wider">
+                <UserCheck className="w-3.5 h-3.5 text-[#013E37] neo:text-[#171923]" />
                 <span data-testid="instructor-profile-title">{profileData.title || 'Profil Pengajar Dars with Osama'}</span>
               </div>
 
               <div className="space-y-1.5">
                 <h1
                   data-testid="instructor-profile-name"
-                  className="text-2xl sm:text-4xl font-bold font-serif tracking-tight text-[#F0EEE8] leading-tight"
+                  className="text-2xl sm:text-4xl font-bold font-serif tracking-tight text-white neo:text-[#F0EEE8] leading-tight"
                 >
                   {profileData.name}
                 </h1>
                 <p
                   data-testid="instructor-profile-role"
-                  className="text-sm sm:text-base font-bold text-[#C6A75E]"
+                  className="text-sm sm:text-base font-bold text-[#FFEFB3] neo:text-[#C6A75E]"
                 >
                   {profileData.role}
                 </p>
@@ -387,7 +387,7 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
               {profileData.biography && (
                 <div
                   data-testid="instructor-profile-biography"
-                  className="pt-2 text-sm sm:text-base text-[#F0EEE8] leading-relaxed space-y-3 blog-content instructor-dark-panel-content"
+                  className="pt-2 text-sm sm:text-base text-white/95 neo:text-[#F0EEE8] leading-relaxed space-y-3 blog-content instructor-dark-panel-content"
                   dangerouslySetInnerHTML={{
                     __html: autoWrapArabicText(sanitizeRichTextHtml(profileData.biography))
                   }}
@@ -399,13 +399,13 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
 
         {profileData.mainContent && profileData.mainContent.replace(/<[^>]*>/g, '').trim() !== '' && (
           <article className="nb-reading-surface p-6 sm:p-10 space-y-4">
-            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#123D32] dark:text-[#D6AD52] border-b-2 border-[#292D2B]/15 dark:border-[#D6AD52]/25 pb-3">
-              <Sparkles className="w-4 h-4 text-[#D6AD52]" />
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#013E37] neo:text-[#123D32] border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#292D2B]/15 pb-3">
+              <Sparkles className="w-4 h-4 text-[#D6AD52] neo:text-[#D6AD52]" />
               <span>Pengantar &amp; Catatan Profil</span>
             </div>
             <div
               data-testid="instructor-profile-main-content"
-              className="prose dark:prose-invert max-w-none text-[#292D2B] dark:text-[#F1F4F8] text-sm sm:text-base leading-relaxed space-y-4 font-sans blog-content"
+              className="prose max-w-none text-[#182C25] neo:text-[#292D2B] text-sm sm:text-base leading-relaxed space-y-4 font-sans blog-content"
               dangerouslySetInnerHTML={{
                 __html: autoWrapArabicText(sanitizeRichTextHtml(profileData.mainContent))
               }}
@@ -418,15 +418,15 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
             {orderedSections.map((sec) => (
               <section key={sec.id} className="nb-reading-surface p-6 sm:p-10 space-y-5">
                 {sec.title && (
-                  <div className="border-b-2 border-[#292D2B]/15 dark:border-[#D6AD52]/25 pb-3">
-                    <h2 className="text-lg sm:text-2xl font-bold text-[#292D2B] dark:text-white font-serif">
+                  <div className="border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#292D2B]/15 pb-3">
+                    <h2 className="text-lg sm:text-2xl font-bold text-[#013E37] neo:text-[#292D2B] font-serif">
                       {sec.title}
                     </h2>
                   </div>
                 )}
                 {sec.imageUrl && (
                   <figure className="space-y-2">
-                    <div className="rounded-md overflow-hidden bg-[#123D32] dark:bg-[#16263D] border-2 border-[#292D2B] dark:border-[#D6AD52]/60 max-h-[460px] flex items-center justify-center">
+                    <div className="rounded-xl neo:rounded-md overflow-hidden bg-[#FAF7F0] neo:bg-[#123D32] border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] max-h-[460px] flex items-center justify-center">
                       <ResilientGoogleDriveImage
                         src={sec.imageUrl}
                         alt={sec.imageCaption || sec.title || 'Gambar Bagian Profil'}
@@ -438,7 +438,7 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
                 )}
                 {sec.content && (
                   <div
-                    className="prose dark:prose-invert max-w-none text-[#292D2B] dark:text-[#F1F4F8] text-sm sm:text-base leading-relaxed space-y-4 font-sans blog-content"
+                    className="prose max-w-none text-[#182C25] neo:text-[#292D2B] text-sm sm:text-base leading-relaxed space-y-4 font-sans blog-content"
                     dangerouslySetInnerHTML={{
                       __html: autoWrapArabicText(sanitizeRichTextHtml(sec.content))
                     }}
@@ -451,12 +451,12 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
 
         {orderedImages.length > 0 && (
           <section data-testid="instructor-supporting-images" className="nb-card p-6 sm:p-10 space-y-5">
-            <div className="flex items-center justify-between border-b-2 border-[#292D2B]/15 dark:border-[#D6AD52]/25 pb-3">
-              <h2 className="text-lg sm:text-xl font-bold text-[#292D2B] dark:text-white font-serif flex items-center gap-2">
-                <ImageIcon className="w-5 h-5 text-[#123D32] dark:text-[#D6AD52]" />
+            <div className="flex items-center justify-between border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#292D2B]/15 pb-3">
+              <h2 className="text-lg sm:text-xl font-bold text-[#013E37] neo:text-[#292D2B] font-serif flex items-center gap-2">
+                <ImageIcon className="w-5 h-5 text-[#013E37] neo:text-[#123D32]" />
                 <span>Galeri &amp; Dokumentasi Pendukung</span>
               </h2>
-              <span className="text-xs text-[#123D32] dark:text-[#D6AD52] font-extrabold">
+              <span className="text-xs text-[#013E37] neo:text-[#123D32] font-extrabold">
                 {orderedImages.length} Gambar
               </span>
             </div>
@@ -468,7 +468,7 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
                   onClick={() => setSelectedLightboxImage(img)}
                   className="group nb-card-interactive overflow-hidden flex flex-col justify-between cursor-pointer"
                 >
-                  <div className="aspect-video w-full overflow-hidden bg-[#123D32] dark:bg-[#16263D] border-b-2 border-[#292D2B] dark:border-[#D6AD52]/60">
+                  <div className="aspect-video w-full overflow-hidden bg-[#FAF7F0] neo:bg-[#123D32] border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#292D2B]">
                     <ResilientGoogleDriveImage
                       src={img.url}
                       alt={img.caption || profileData.name}
@@ -479,7 +479,7 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
                     />
                   </div>
                   {img.caption && (
-                    <figcaption className="p-3 text-xs text-[#292D2B] dark:text-[#F1F4F8] font-bold line-clamp-2">
+                    <figcaption className="p-3 text-xs text-[#182C25] neo:text-[#292D2B] font-bold line-clamp-2">
                       {img.caption}
                     </figcaption>
                   )}
@@ -493,40 +493,40 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
           <div
             data-testid="certificate-modal-backdrop"
             onClick={() => setSelectedLightboxImage(null)}
-            className="fixed inset-0 z-70 bg-black/85 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 md:p-6 animate-fade-in overscroll-none"
+            className="fixed inset-0 z-70 bg-[#0B2E28]/85 neo:bg-black/85 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 md:p-6 animate-fade-in overscroll-none"
           >
             <div
               data-testid="certificate-modal-dialog"
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#FAF7F0] dark:bg-[#1A283C] border-2 border-[#292D2B] dark:border-[#D6AD52] rounded-lg overflow-hidden max-w-5xl w-full max-h-[94dvh] sm:max-h-[90vh] flex flex-col shadow-[8px_8px_0px_#292D2B] dark:shadow-[8px_8px_0px_#000000]"
+              className="bg-[#FFFDF7] neo:bg-[#FAF7F0] border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] rounded-2xl neo:rounded-lg overflow-hidden max-w-5xl w-full max-h-[94dvh] sm:max-h-[90vh] flex flex-col shadow-xl neo:shadow-[8px_8px_0px_#292D2B]"
             >
-              <div className="p-3 sm:p-4 bg-[#123D32] dark:bg-[#16263D] text-[#FAF7F0] border-b-2 border-[#292D2B] dark:border-[#D6AD52]/60 flex items-center justify-between gap-3 shrink-0">
-                <h3 className="text-xs sm:text-sm font-bold text-[#D6AD52] truncate">
+              <div className="p-3 sm:p-4 bg-[#013E37] neo:bg-[#123D32] text-white neo:text-[#FAF7F0] border-b border-[#123D32] neo:border-b-2 neo:border-[#292D2B] flex items-center justify-between gap-3 shrink-0">
+                <h3 className="text-xs sm:text-sm font-bold text-[#FFEFB3] neo:text-[#D6AD52] truncate">
                   {selectedLightboxImage.caption || profileData.name}
                 </h3>
                 <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                  <button type="button" onClick={handleZoomOut} disabled={lightboxZoom <= 0.75} className="p-1.5 rounded bg-[#243A56] text-[#FAF7F0] border border-[#D6AD52]/60 disabled:opacity-40 cursor-pointer">
-                    <ZoomOut className="w-4 h-4 text-[#D6AD52]" />
+                  <button type="button" onClick={handleZoomOut} disabled={lightboxZoom <= 0.75} className="p-1.5 rounded bg-[#123D32] neo:bg-[#243A56] text-white neo:text-[#FAF7F0] border border-[#D6AD52]/40 neo:border-[#D6AD52]/60 disabled:opacity-40 cursor-pointer">
+                    <ZoomOut className="w-4 h-4 text-[#FFEFB3] neo:text-[#D6AD52]" />
                   </button>
-                  <button type="button" onClick={handleResetZoom} className="px-2 py-1 rounded bg-[#243A56] text-[#D6AD52] border border-[#D6AD52]/60 text-[11px] font-extrabold cursor-pointer">
+                  <button type="button" onClick={handleResetZoom} className="px-2 py-1 rounded bg-[#123D32] neo:bg-[#243A56] text-[#FFEFB3] neo:text-[#D6AD52] border border-[#D6AD52]/40 neo:border-[#D6AD52]/60 text-[11px] font-extrabold cursor-pointer">
                     {Math.round(lightboxZoom * 100)}%
                   </button>
-                  <button type="button" onClick={handleZoomIn} disabled={lightboxZoom >= 3.0} className="p-1.5 rounded bg-[#243A56] text-[#FAF7F0] border border-[#D6AD52]/60 disabled:opacity-40 cursor-pointer">
-                    <ZoomIn className="w-4 h-4 text-[#D6AD52]" />
+                  <button type="button" onClick={handleZoomIn} disabled={lightboxZoom >= 3.0} className="p-1.5 rounded bg-[#123D32] neo:bg-[#243A56] text-white neo:text-[#FAF7F0] border border-[#D6AD52]/40 neo:border-[#D6AD52]/60 disabled:opacity-40 cursor-pointer">
+                    <ZoomIn className="w-4 h-4 text-[#FFEFB3] neo:text-[#D6AD52]" />
                   </button>
-                  <button type="button" onClick={handleToggleMode} className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#243A56] text-[#FAF7F0] border border-[#D6AD52]/60 text-[11px] font-bold cursor-pointer">
-                    {lightboxMode === 'fit' ? <Maximize2 className="w-3.5 h-3.5 text-[#D6AD52]" /> : <RotateCcw className="w-3.5 h-3.5 text-[#D6AD52]" />}
+                  <button type="button" onClick={handleToggleMode} className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#123D32] neo:bg-[#243A56] text-white neo:text-[#FAF7F0] border border-[#D6AD52]/40 neo:border-[#D6AD52]/60 text-[11px] font-bold cursor-pointer">
+                    {lightboxMode === 'fit' ? <Maximize2 className="w-3.5 h-3.5 text-[#FFEFB3] neo:text-[#D6AD52]" /> : <RotateCcw className="w-3.5 h-3.5 text-[#FFEFB3] neo:text-[#D6AD52]" />}
                     <span>{lightboxMode === 'fit' ? 'Gulir Penuh' : 'Pas Layar'}</span>
                   </button>
                   <a
                     href={isGoogleDriveUrl(selectedLightboxImage.url) ? getGoogleDriveViewerUrl(selectedLightboxImage.url) : selectedLightboxImage.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-1.5 rounded bg-[#243A56] text-[#FAF7F0] border border-[#D6AD52]/60"
+                    className="p-1.5 rounded bg-[#123D32] neo:bg-[#243A56] text-white neo:text-[#FAF7F0] border border-[#D6AD52]/40 neo:border-[#D6AD52]/60"
                   >
-                    <ExternalLink className="w-4 h-4 text-[#D6AD52]" />
+                    <ExternalLink className="w-4 h-4 text-[#FFEFB3] neo:text-[#D6AD52]" />
                   </a>
-                  <button type="button" onClick={() => setSelectedLightboxImage(null)} className="p-1.5 rounded bg-[#243A56] hover:bg-[#F04438] text-[#FAF7F0] border border-[#D6AD52] cursor-pointer">
+                  <button type="button" onClick={() => setSelectedLightboxImage(null)} className="p-1.5 rounded bg-[#123D32] neo:bg-[#243A56] hover:bg-[#F04438] text-white neo:text-[#FAF7F0] border border-[#D6AD52]/70 neo:border-[#D6AD52] cursor-pointer">
                     <X className="w-4 h-4" />
                   </button>
                 </div>
@@ -551,14 +551,14 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
                 }}
                 onMouseUp={() => setIsDragging(false)}
                 onMouseLeave={() => setIsDragging(false)}
-                className="flex-1 min-h-[260px] overflow-auto bg-[#171923] dark:bg-[#0D1520] p-4 flex items-center justify-center relative"
+                className="flex-1 min-h-[260px] overflow-auto bg-[#0B221E] neo:bg-[#171923] p-4 flex items-center justify-center relative"
               >
                 {orderedImages.length > 1 && (
                   <>
-                    <button type="button" onClick={(e) => { e.stopPropagation(); handlePrevImage(); }} className="absolute left-3 z-20 p-2 rounded-full bg-[#123D32]/90 text-[#D6AD52] border-2 border-[#D6AD52] cursor-pointer">
+                    <button type="button" onClick={(e) => { e.stopPropagation(); handlePrevImage(); }} className="absolute left-3 z-20 p-2 rounded-full bg-[#013E37]/90 neo:bg-[#123D32]/90 text-[#FFEFB3] neo:text-[#D6AD52] border-2 border-[#D6AD52] neo:border-[#D6AD52] cursor-pointer">
                       <ChevronLeft className="w-5 h-5" />
                     </button>
-                    <button type="button" onClick={(e) => { e.stopPropagation(); handleNextImage(); }} className="absolute right-3 z-20 p-2 rounded-full bg-[#123D32]/90 text-[#D6AD52] border-2 border-[#D6AD52] cursor-pointer">
+                    <button type="button" onClick={(e) => { e.stopPropagation(); handleNextImage(); }} className="absolute right-3 z-20 p-2 rounded-full bg-[#013E37]/90 neo:bg-[#123D32]/90 text-[#FFEFB3] neo:text-[#D6AD52] border-2 border-[#D6AD52] neo:border-[#D6AD52] cursor-pointer">
                       <ChevronRight className="w-5 h-5" />
                     </button>
                   </>
@@ -599,7 +599,7 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
               onClick={onBack}
               className="nb-btn nb-btn-secondary px-3.5 py-2 text-xs"
             >
-              <ArrowLeft className="w-4 h-4 text-[#123D32] dark:text-[#D6AD52]" />
+              <ArrowLeft className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
               <span>Kembali</span>
             </button>
           ) : (
@@ -614,9 +614,9 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
               title="Salin tautan halaman Profil Pengajar"
             >
               {copied ? (
-                <Check className="w-4 h-4 text-[#123D32] dark:text-[#D6AD52]" />
+                <Check className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
               ) : (
-                <Copy className="w-4 h-4 text-[#D6AD52]" />
+                <Copy className="w-4 h-4 text-[#013E37] neo:text-[#D6AD52]" />
               )}
               <span>{copied ? 'Tautan Disalin!' : 'Salin Link'}</span>
             </button>
@@ -637,21 +637,21 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
       {loading && !portfolio && (
         <section
           data-testid="instructor-profile-loading"
-          className="rounded-lg bg-[#123D32] dark:bg-[#16263D] text-[#FAF7F0] border-2 border-[#292D2B] dark:border-[#D6AD52] shadow-[5px_5px_0px_#292D2B] dark:shadow-[5px_5px_0px_#000000] p-5 sm:p-7"
+          className="rounded-xl neo:rounded-lg bg-[#013E37] neo:bg-[#123D32] text-white neo:text-[#FAF7F0] border border-[#013E37] neo:border-2 neo:border-[#292D2B] shadow-[0_6px_24px_rgba(1,62,55,0.14)] neo:shadow-[5px_5px_0px_#292D2B] p-5 sm:p-7"
         >
           <div className="flex flex-col md:flex-row items-center md:items-start gap-5 sm:gap-6 animate-pulse">
-            <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-md bg-[#243A56] border-2 border-[#D6AD52]/50 shrink-0" />
+            <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-xl neo:rounded-md bg-[#123D32] neo:bg-[#243A56] border border-[#D6AD52]/30 neo:border-2 neo:border-[#D6AD52]/50 shrink-0" />
             <div className="flex-1 w-full space-y-4">
-              <div className="h-5 w-44 rounded bg-[#FAF7F0]/20 mx-auto md:mx-0" />
-              <div className="h-9 w-64 max-w-full rounded bg-[#FAF7F0]/25 mx-auto md:mx-0" />
-              <div className="h-5 w-80 max-w-full rounded bg-[#D6AD52]/30 mx-auto md:mx-0" />
+              <div className="h-5 w-44 rounded bg-white/20 mx-auto md:mx-0" />
+              <div className="h-9 w-64 max-w-full rounded bg-white/25 mx-auto md:mx-0" />
+              <div className="h-5 w-80 max-w-full rounded bg-white/20 mx-auto md:mx-0" />
               <div className="space-y-2 pt-2">
-                <div className="h-4 w-full rounded bg-[#FAF7F0]/15" />
-                <div className="h-4 w-5/6 rounded bg-[#FAF7F0]/15" />
+                <div className="h-4 w-full rounded bg-white/15" />
+                <div className="h-4 w-5/6 rounded bg-white/15" />
               </div>
             </div>
           </div>
-          <p className="mt-6 text-center md:text-left text-xs font-bold text-[#D6AD52]">
+          <p className="mt-6 text-center md:text-left text-xs font-bold text-[#FFEFB3] neo:text-[#D6AD52]">
             Memuat profil pengajar...
           </p>
         </section>
@@ -663,15 +663,15 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
           data-testid="instructor-profile-error"
           className="nb-card p-6 sm:p-10 text-center space-y-5"
         >
-          <div className="w-12 h-12 rounded-md bg-[#D6AD52]/20 border-2 border-[#292D2B] dark:border-[#D6AD52] flex items-center justify-center mx-auto text-[#123D32] dark:text-[#D6AD52]">
+          <div className="w-12 h-12 rounded-xl neo:rounded-md bg-[#FFEFB3]/70 border border-[#D6AD52]/60 neo:bg-[#D6AD52]/20 neo:border-2 neo:border-[#292D2B] flex items-center justify-center mx-auto text-[#013E37] neo:text-[#123D32]">
             <AlertCircle className="w-6 h-6" />
           </div>
 
           <div className="space-y-2 max-w-xl mx-auto">
-            <h1 className="text-xl sm:text-2xl font-bold font-serif text-[#292D2B] dark:text-white">
+            <h1 className="text-xl sm:text-2xl font-bold font-serif text-[#013E37] neo:text-[#292D2B]">
               Profil Pengajar Sementara Tidak Tersedia
             </h1>
-            <p className="text-sm text-[#292D2B]/80 dark:text-[#F1F4F8]/80 leading-relaxed">
+            <p className="text-sm text-[#5C6358] neo:text-[#292D2B]/80 leading-relaxed">
               {loadError}
             </p>
           </div>
@@ -683,7 +683,7 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
               onClick={() => setRetryNonce((prev) => prev + 1)}
               className="nb-btn nb-btn-primary px-4 py-2.5 text-xs"
             >
-              <RefreshCw className="w-4 h-4 text-[#D6AD52]" />
+              <RefreshCw className="w-4 h-4 text-[#FFEFB3] neo:text-[#D6AD52]" />
               <span>Coba Muat Ulang</span>
             </button>
 
@@ -707,7 +707,7 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
           {/* HERO PROFILE SUMMARY CARD */}
           <section
             data-aos="fade-up"
-            className="relative overflow-hidden rounded-lg bg-[#123D32] dark:bg-[#16263D] text-[#FAF7F0] dark:text-[#F1F4F8] border-2 border-[#292D2B] dark:border-[#D6AD52] shadow-[5px_5px_0px_#292D2B] dark:shadow-[5px_5px_0px_#000000] p-5 sm:p-7"
+            className="relative overflow-hidden rounded-xl neo:rounded-lg bg-[#013E37] neo:bg-[#123D32] text-white neo:text-[#FAF7F0] border border-[#013E37] neo:border-2 neo:border-[#292D2B] shadow-[0_8px_28px_rgba(1,62,55,0.14)] neo:shadow-[5px_5px_0px_#292D2B] p-5 sm:p-7"
           >
             <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-5 sm:gap-6">
               {/* Public Google Drive Portrait */}
@@ -720,8 +720,8 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
 
               {/* Core Identity & Short Bio */}
               <div className="flex-1 text-center md:text-left space-y-3 min-w-0">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#C6A75E] border-2 border-[#171717] text-[#171923] text-[11px] font-extrabold uppercase tracking-wider">
-                  <UserCheck className="w-3 h-3 text-[#171923]" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md neo:rounded bg-[#123D32] text-[#FFEFB3] border border-[#D6AD52]/40 neo:bg-[#C6A75E] neo:border-2 neo:border-[#171717] neo:text-[#171923] text-[11px] font-bold neo:font-extrabold uppercase tracking-wider">
+                  <UserCheck className="w-3 h-3 text-[#D6AD52] neo:text-[#171923]" />
                   <span data-testid="instructor-profile-title">Profil Pengajar Dars with Osama</span>
                 </div>
 
@@ -729,7 +729,7 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
                   {portfolio.fullName && (
                     <h1
                       data-testid="instructor-profile-name"
-                      className="dars-page-title font-bold font-serif tracking-tight text-[#F0EEE8]"
+                      className="dars-page-title font-bold font-serif tracking-tight text-white neo:text-[#F0EEE8]"
                     >
                       {portfolio.fullName}
                     </h1>
@@ -737,14 +737,14 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
                   {portfolio.headline && (
                     <p
                       data-testid="instructor-profile-role"
-                      className="text-sm sm:text-[15px] font-bold text-[#D6AD52] leading-snug"
+                      className="text-sm sm:text-[15px] font-semibold neo:font-bold text-[#FFEFB3] neo:text-[#D6AD52] leading-snug"
                     >
                       {portfolio.headline}
                     </p>
                   )}
                   {portfolio.domicile && (
-                    <p className="inline-flex items-center justify-center md:justify-start gap-1.5 text-xs sm:text-[13px] text-[#FAF7F0]/80 pt-0.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#D6AD52] shrink-0" />
+                    <p className="inline-flex items-center justify-center md:justify-start gap-1.5 text-xs sm:text-[13px] text-white/80 neo:text-[#FAF7F0]/80 pt-0.5">
+                      <MapPin className="w-3.5 h-3.5 text-[#D6AD52] neo:text-[#D6AD52] shrink-0" />
                       <span>{portfolio.domicile}</span>
                     </p>
                   )}
@@ -753,7 +753,7 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
                 {portfolio.shortBio && (
                   <p
                     data-testid="instructor-profile-biography"
-                    className="pt-0.5 text-xs sm:text-sm text-[#F0EEE8]/95 leading-relaxed max-w-3xl"
+                    className="pt-0.5 text-xs sm:text-sm text-white/90 neo:text-[#F0EEE8]/95 leading-relaxed max-w-3xl"
                   >
                     {portfolio.shortBio}
                   </p>
@@ -777,25 +777,25 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onNavigate('courses')}
-                        className="px-4 py-2.5 rounded-md bg-[#243A56] hover:bg-[#42658A] text-[#FAF7F0] border-2 border-[#D6AD52] font-bold text-xs transition flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_#000000]"
+                        className="px-4 py-2.5 rounded-lg neo:rounded-md bg-white/10 hover:bg-white/20 text-white border border-white/25 neo:bg-[#243A56] neo:hover:bg-[#42658A] neo:text-[#FAF7F0] neo:border-2 neo:border-[#D6AD52] font-semibold neo:font-bold text-xs transition flex items-center gap-1.5 cursor-pointer neo:shadow-[3px_3px_0px_#000000]"
                       >
-                        <BookOpen className="w-3.5 h-3.5 text-[#D6AD52]" />
+                        <BookOpen className="w-3.5 h-3.5 text-[#FFEFB3] neo:text-[#D6AD52]" />
                         <span>Katalog Kursus &amp; Matan</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => onNavigate('blog')}
-                        className="px-4 py-2.5 rounded-md bg-[#243A56] hover:bg-[#42658A] text-[#FAF7F0] border-2 border-[#D6AD52] font-bold text-xs transition flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_#000000]"
+                        className="px-4 py-2.5 rounded-lg neo:rounded-md bg-white/10 hover:bg-white/20 text-white border border-white/25 neo:bg-[#243A56] neo:hover:bg-[#42658A] neo:text-[#FAF7F0] neo:border-2 neo:border-[#D6AD52] font-semibold neo:font-bold text-xs transition flex items-center gap-1.5 cursor-pointer neo:shadow-[3px_3px_0px_#000000]"
                       >
-                        <FileText className="w-3.5 h-3.5 text-[#D6AD52]" />
+                        <FileText className="w-3.5 h-3.5 text-[#FFEFB3] neo:text-[#D6AD52]" />
                         <span>Artikel &amp; Naskah Ilmu</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => onNavigate('public-qa')}
-                        className="px-4 py-2.5 rounded-md bg-[#243A56] hover:bg-[#42658A] text-[#FAF7F0] border-2 border-[#D6AD52] font-bold text-xs transition flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_#000000]"
+                        className="px-4 py-2.5 rounded-lg neo:rounded-md bg-white/10 hover:bg-white/20 text-white border border-white/25 neo:bg-[#243A56] neo:hover:bg-[#42658A] neo:text-[#FAF7F0] neo:border-2 neo:border-[#D6AD52] font-semibold neo:font-bold text-xs transition flex items-center gap-1.5 cursor-pointer neo:shadow-[3px_3px_0px_#000000]"
                       >
-                        <HelpCircle className="w-3.5 h-3.5 text-[#D6AD52]" />
+                        <HelpCircle className="w-3.5 h-3.5 text-[#FFEFB3] neo:text-[#D6AD52]" />
                         <span>Arsip Tanya Jawab</span>
                       </button>
                     </>
@@ -812,11 +812,11 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
               data-aos="fade-up"
               className="nb-reading-surface p-4 sm:p-6 space-y-4"
             >
-              <div className="flex items-center gap-2.5 border-b-2 border-[#292D2B]/15 dark:border-[#D6AD52]/25 pb-2.5">
-                <div className="w-8 h-8 rounded-md bg-[#123D32] dark:bg-[#243A56] border-2 border-[#292D2B] dark:border-[#D6AD52] flex items-center justify-center shrink-0">
-                  <GraduationCap className="w-4 h-4 text-[#D6AD52]" />
+              <div className="flex items-center gap-2.5 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#292D2B]/15 pb-2.5">
+                <div className="w-8 h-8 rounded-lg neo:rounded-md bg-[#013E37] border border-[#013E37] neo:bg-[#123D32] neo:border-2 neo:border-[#292D2B] flex items-center justify-center shrink-0">
+                  <GraduationCap className="w-4 h-4 text-[#FFEFB3] neo:text-[#D6AD52]" />
                 </div>
-                <h2 className="dars-section-title font-bold text-[#292D2B] dark:text-white font-serif">
+                <h2 className="dars-section-title font-bold text-[#013E37] neo:text-[#292D2B] font-serif">
                   Ringkasan Pendidikan
                 </h2>
               </div>
@@ -825,22 +825,22 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
                 {portfolio.education.map((edu) => (
                   <article
                     key={edu.id}
-                    className="rounded-md bg-[#FAF7F0] dark:bg-[#1A283C] border-2 border-[#292D2B]/20 dark:border-[#D6AD52]/35 p-4 sm:p-5 space-y-2"
+                    className="rounded-xl neo:rounded-md bg-[#FAF7F0] border border-[#E6DEC8] neo:bg-[#FAF7F0] neo:border-2 neo:border-[#292D2B]/20 p-4 sm:p-5 space-y-2"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                       <div className="space-y-0.5 min-w-0">
-                        <h3 className="text-base sm:text-lg font-bold text-[#123D32] dark:text-[#FAF7F0] font-serif leading-snug">
+                        <h3 className="text-base sm:text-lg font-bold text-[#013E37] neo:text-[#123D32] font-serif leading-snug">
                           {edu.institution}
                         </h3>
                         {(edu.degree || edu.fieldOfStudy) && (
-                          <p className="text-sm font-semibold text-[#292D2B] dark:text-[#D6AD52]">
+                          <p className="text-sm font-semibold text-[#182C25] neo:text-[#292D2B]">
                             {[edu.degree, edu.fieldOfStudy].filter(Boolean).join(' — ')}
                           </p>
                         )}
                       </div>
 
                       {(edu.period || edu.graduationYear) && (
-                        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#123D32]/10 dark:bg-[#243A56] border border-[#123D32]/25 dark:border-[#D6AD52]/40 text-xs font-bold text-[#123D32] dark:text-[#D6AD52] shrink-0 self-start">
+                        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md neo:rounded bg-[#FFEFB3]/70 border border-[#D6AD52]/50 text-xs font-bold text-[#013E37] neo:bg-[#123D32]/10 neo:border-[#123D32]/25 neo:text-[#123D32] shrink-0 self-start">
                           <Calendar className="w-3.5 h-3.5 shrink-0" />
                           <span>{edu.period || `Lulus ${edu.graduationYear}`}</span>
                         </div>
@@ -848,14 +848,14 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
                     </div>
 
                     {edu.location && (
-                      <p className="inline-flex items-center gap-1.5 text-xs text-[#626A66] dark:text-[#B4C0D0] font-medium">
-                        <MapPin className="w-3.5 h-3.5 text-[#D6AD52] shrink-0" />
+                      <p className="inline-flex items-center gap-1.5 text-xs text-[#5C6358] neo:text-[#626A66] font-medium">
+                        <MapPin className="w-3.5 h-3.5 text-[#013E37] neo:text-[#D6AD52] shrink-0" />
                         <span>{edu.location}</span>
                       </p>
                     )}
 
                     {edu.description && (
-                      <p className="text-sm text-[#292D2B]/85 dark:text-[#F1F4F8]/85 leading-relaxed pt-1">
+                      <p className="text-sm text-[#182C25]/85 neo:text-[#292D2B]/85 leading-relaxed pt-1">
                         {edu.description}
                       </p>
                     )}
@@ -872,11 +872,11 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
               data-aos="fade-up"
               className="nb-reading-surface p-4 sm:p-6 space-y-4"
             >
-              <div className="flex items-center gap-2.5 border-b-2 border-[#292D2B]/15 dark:border-[#D6AD52]/25 pb-2.5">
-                <div className="w-8 h-8 rounded-md bg-[#123D32] dark:bg-[#243A56] border-2 border-[#292D2B] dark:border-[#D6AD52] flex items-center justify-center shrink-0">
-                  <Briefcase className="w-4 h-4 text-[#D6AD52]" />
+              <div className="flex items-center gap-2.5 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#292D2B]/15 pb-2.5">
+                <div className="w-8 h-8 rounded-lg neo:rounded-md bg-[#013E37] border border-[#013E37] neo:bg-[#123D32] neo:border-2 neo:border-[#292D2B] flex items-center justify-center shrink-0">
+                  <Briefcase className="w-4 h-4 text-[#FFEFB3] neo:text-[#D6AD52]" />
                 </div>
-                <h2 className="dars-section-title font-bold text-[#292D2B] dark:text-white font-serif">
+                <h2 className="dars-section-title font-bold text-[#013E37] neo:text-[#292D2B] font-serif">
                   Ringkasan Pengalaman
                 </h2>
               </div>
@@ -885,29 +885,29 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
                 {portfolio.experiences.map((exp) => (
                   <article
                     key={exp.id}
-                    className="rounded-md bg-[#FAF7F0] dark:bg-[#1A283C] border-2 border-[#292D2B]/20 dark:border-[#D6AD52]/35 p-4 sm:p-5 space-y-2.5"
+                    className="rounded-xl neo:rounded-md bg-[#FAF7F0] border border-[#E6DEC8] neo:bg-[#FAF7F0] neo:border-2 neo:border-[#292D2B]/20 p-4 sm:p-5 space-y-2.5"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                       <div className="space-y-0.5 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-base sm:text-lg font-bold text-[#123D32] dark:text-[#FAF7F0] font-serif leading-snug">
+                          <h3 className="text-base sm:text-lg font-bold text-[#013E37] neo:text-[#123D32] font-serif leading-snug">
                             {exp.role || exp.institution}
                           </h3>
                           {exp.categoryLabel && (
-                            <span className="px-2 py-0.5 rounded bg-[#C6A75E]/25 dark:bg-[#D6AD52]/15 border border-[#C6A75E]/60 text-[11px] font-bold text-[#123D32] dark:text-[#D6AD52]">
+                            <span className="px-2 py-0.5 rounded bg-[#FFEFB3]/70 border border-[#D6AD52]/50 text-[11px] font-bold text-[#013E37] neo:bg-[#C6A75E]/25 neo:border-[#C6A75E]/60 neo:text-[#123D32]">
                               {exp.categoryLabel}
                             </span>
                           )}
                         </div>
                         {exp.role && exp.institution && (
-                          <p className="text-sm font-semibold text-[#292D2B] dark:text-[#D6AD52]">
+                          <p className="text-sm font-semibold text-[#182C25] neo:text-[#292D2B]">
                             {exp.institution}
                           </p>
                         )}
                       </div>
 
                       {(exp.period || exp.duration) && (
-                        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#123D32]/10 dark:bg-[#243A56] border border-[#123D32]/25 dark:border-[#D6AD52]/40 text-xs font-bold text-[#123D32] dark:text-[#D6AD52] shrink-0 self-start">
+                        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md neo:rounded bg-[#FFEFB3]/70 border border-[#D6AD52]/50 text-xs font-bold text-[#013E37] neo:bg-[#123D32]/10 neo:border-[#123D32]/25 neo:text-[#123D32] shrink-0 self-start">
                           <Calendar className="w-3.5 h-3.5 shrink-0" />
                           <span>{[exp.period, exp.duration].filter(Boolean).join(' · ')}</span>
                         </div>
@@ -915,20 +915,20 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
                     </div>
 
                     {exp.location && (
-                      <p className="inline-flex items-center gap-1.5 text-xs text-[#626A66] dark:text-[#B4C0D0] font-medium">
-                        <MapPin className="w-3.5 h-3.5 text-[#D6AD52] shrink-0" />
+                      <p className="inline-flex items-center gap-1.5 text-xs text-[#5C6358] neo:text-[#626A66] font-medium">
+                        <MapPin className="w-3.5 h-3.5 text-[#013E37] neo:text-[#D6AD52] shrink-0" />
                         <span>{exp.location}</span>
                       </p>
                     )}
 
                     {exp.summary && (
-                      <p className="text-sm text-[#292D2B]/85 dark:text-[#F1F4F8]/85 leading-relaxed">
+                      <p className="text-sm text-[#182C25]/85 neo:text-[#292D2B]/85 leading-relaxed">
                         {exp.summary}
                       </p>
                     )}
 
                     {exp.responsibilities.length > 0 && (
-                      <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-[#292D2B]/85 dark:text-[#F1F4F8]/85">
+                      <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-[#182C25]/85 neo:text-[#292D2B]/85">
                         {exp.responsibilities.map((item, index) => (
                           <li key={`${exp.id}-resp-${index}`}>{item}</li>
                         ))}
@@ -947,11 +947,11 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
               data-aos="fade-up"
               className="nb-reading-surface p-4 sm:p-6 space-y-4"
             >
-              <div className="flex items-center gap-2.5 border-b-2 border-[#292D2B]/15 dark:border-[#D6AD52]/25 pb-2.5">
-                <div className="w-8 h-8 rounded-md bg-[#123D32] dark:bg-[#243A56] border-2 border-[#292D2B] dark:border-[#D6AD52] flex items-center justify-center shrink-0">
-                  <Award className="w-4 h-4 text-[#D6AD52]" />
+              <div className="flex items-center gap-2.5 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#292D2B]/15 pb-2.5">
+                <div className="w-8 h-8 rounded-lg neo:rounded-md bg-[#013E37] border border-[#013E37] neo:bg-[#123D32] neo:border-2 neo:border-[#292D2B] flex items-center justify-center shrink-0">
+                  <Award className="w-4 h-4 text-[#FFEFB3] neo:text-[#D6AD52]" />
                 </div>
-                <h2 className="dars-section-title font-bold text-[#292D2B] dark:text-white font-serif">
+                <h2 className="dars-section-title font-bold text-[#013E37] neo:text-[#292D2B] font-serif">
                   Keahlian &amp; Bidang Kompetensi
                 </h2>
               </div>
@@ -960,25 +960,25 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
                 {portfolio.skills.map((skill) => (
                   <div
                     key={skill.id}
-                    className="rounded-md bg-[#FAF7F0] dark:bg-[#1A283C] border-2 border-[#292D2B]/20 dark:border-[#D6AD52]/35 p-4 space-y-1.5"
+                    className="rounded-xl neo:rounded-md bg-[#FAF7F0] border border-[#E6DEC8] neo:bg-[#FAF7F0] neo:border-2 neo:border-[#292D2B]/20 p-4 space-y-1.5"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-sm font-bold text-[#123D32] dark:text-[#FAF7F0] leading-snug">
+                      <h3 className="text-sm font-bold text-[#013E37] neo:text-[#123D32] leading-snug">
                         {skill.name}
                       </h3>
                       {skill.proficiencyLabel && (
-                        <span className="px-2 py-0.5 rounded bg-[#123D32]/10 dark:bg-[#243A56] text-[10px] font-bold text-[#123D32] dark:text-[#D6AD52] shrink-0">
+                        <span className="px-2 py-0.5 rounded bg-[#FFEFB3]/70 border border-[#D6AD52]/40 text-[10px] font-bold text-[#013E37] neo:bg-[#123D32]/10 neo:text-[#123D32] shrink-0">
                           {skill.proficiencyLabel}
                         </span>
                       )}
                     </div>
                     {skill.categoryLabel && (
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-[#626A66] dark:text-[#B4C0D0]">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-[#5C6358] neo:text-[#626A66]">
                         {skill.categoryLabel}
                       </p>
                     )}
                     {skill.description && (
-                      <p className="text-xs text-[#292D2B]/80 dark:text-[#F1F4F8]/80 leading-relaxed">
+                      <p className="text-xs text-[#182C25]/80 neo:text-[#292D2B]/80 leading-relaxed">
                         {skill.description}
                       </p>
                     )}
@@ -991,10 +991,10 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
           {/* PORTFOLIO REDIRECT FOOTER BANNER */}
           <section data-aos="fade-up" className="nb-card p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-center sm:text-left space-y-1">
-              <h2 className="text-base sm:text-lg font-bold font-serif text-[#123D32] dark:text-[#FAF7F0]">
+              <h2 className="text-base sm:text-lg font-bold font-serif text-[#013E37] neo:text-[#123D32]">
                 Ingin Melihat Rekam Jejak Lengkap?
               </h2>
-              <p className="text-xs sm:text-sm text-[#292D2B]/80 dark:text-[#F1F4F8]/80">
+              <p className="text-xs sm:text-sm text-[#5C6358] neo:text-[#292D2B]/80">
                 Kunjungi website portofolio resmi untuk melihat daftar pengalaman lengkap, sertifikat, karya, publikasi, dan CV.
               </p>
             </div>
@@ -1007,7 +1007,7 @@ export const InstructorProfileView: React.FC<InstructorProfileViewProps> = ({
               className="nb-btn nb-btn-primary px-5 py-2.5 text-xs sm:text-sm shrink-0"
             >
               <span>Lihat Portofolio</span>
-              <ExternalLink className="w-4 h-4 text-[#D6AD52]" />
+              <ExternalLink className="w-4 h-4 text-[#FFEFB3] neo:text-[#D6AD52]" />
             </a>
           </section>
         </>

@@ -352,10 +352,10 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
       {feedback && (
         <div
           data-testid="profile-admin-feedback"
-          className={`p-4 rounded-md border-2 border-[#171717] shadow-[4px_4px_0px_#171717] text-xs sm:text-sm font-bold flex items-center justify-between gap-3 animate-fade-in ${
+          className={`p-4 rounded-xl neo:rounded-md border border-[#E6DEC8] neo:border-2 neo:border-[#171717] shadow-sm neo:shadow-[4px_4px_0px_#171717] text-xs sm:text-sm font-bold flex items-center justify-between gap-3 animate-fade-in ${
             feedback.type === 'success'
-              ? 'bg-[#D9AC45] text-[#171717]'
-              : 'bg-[#F04438] text-white'
+              ? 'bg-[#FFEFB3] text-[#013E37] neo:bg-[#D9AC45] neo:text-[#171717]'
+              : 'bg-rose-600 neo:bg-[#F04438] text-white'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -377,13 +377,13 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
       )}
 
       {/* TOP HEADER BAR */}
-      <div data-aos="fade-up" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 nb-card bg-white dark:bg-[#16263D] p-6">
+      <div data-aos="fade-up" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 nb-card bg-[#FFFDF7] p-6">
         <div>
-          <h2 className="text-lg font-extrabold font-serif-brand text-[#292D2B] dark:text-[#F1F4F8] flex items-center gap-2">
-            <UserCheck className="w-5 h-5 text-[#123D32] dark:text-[#D6AD52]" />
+          <h2 className="text-lg font-extrabold font-serif-brand text-[#182C25] neo:text-[#292D2B] flex items-center gap-2">
+            <UserCheck className="w-5 h-5 text-[#013E37] neo:text-[#123D32]" />
             <span>Pengelolaan Halaman Profil Pengajar</span>
           </h2>
-          <p className="text-xs text-[#626A66] dark:text-[#B4C0D0] mt-1">
+          <p className="text-xs text-[#5C6358] neo:text-[#626A66] mt-1">
             Kelola identitas, foto profil, biografi, bagian konten dinamis, serta gambar pendukung untuk {formData.name || 'Osama Nur Samsil, S.H.'}
           </p>
         </div>
@@ -395,7 +395,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
               onClick={onOpenPublicProfile}
               className="nb-btn nb-btn-secondary px-3.5 py-2.5 text-xs"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-[#123D32] dark:text-[#D6AD52]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" />
               <span>Buka Halaman Publik</span>
             </button>
           )}
@@ -410,7 +410,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                 : 'nb-btn-secondary'
             }`}
           >
-            {isPreviewMode ? <Edit className="w-4 h-4" /> : <Eye className="w-4 h-4 text-[#123D32] dark:text-[#D6AD52]" />}
+            {isPreviewMode ? <Edit className="w-4 h-4" /> : <Eye className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />}
             <span>{isPreviewMode ? 'Kembali ke Editor' : 'Pratinjau Sebelum Menyimpan'}</span>
           </button>
 
@@ -421,7 +421,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
             disabled={saving || loading}
             className="nb-btn nb-btn-primary px-5 py-2.5 text-xs disabled:opacity-50"
           >
-            {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4 text-[#D6AD52]" />}
+            {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4 text-[#D6AD52] neo:text-[#D6AD52]" />}
             <span>{saving ? 'Menyimpan...' : 'Simpan Perubahan Profil'}</span>
           </button>
         </div>
@@ -430,7 +430,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
       {/* PREVIEW MODE */}
       {isPreviewMode ? (
         <div className="space-y-4">
-          <div className="p-4 rounded-md bg-[#D6AD52] border-2 border-[#292D2B] shadow-[4px_4px_0px_#292D2B] flex flex-wrap items-center justify-between gap-3 text-xs text-[#292D2B] font-bold">
+          <div className="p-4 rounded-xl neo:rounded-md bg-[#FFEFB3] neo:bg-[#D6AD52] border border-[#D6AD52] neo:border-2 neo:border-[#292D2B] shadow-sm neo:shadow-[4px_4px_0px_#292D2B] flex flex-wrap items-center justify-between gap-3 text-xs text-[#013E37] neo:text-[#292D2B] font-bold">
             <div className="flex items-center gap-2">
               <Eye className="w-4 h-4 shrink-0" />
               <span>
@@ -462,15 +462,15 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
         /* EDIT FORM MODE */
         <form onSubmit={handleSaveProfile} className="space-y-6">
           {/* 1. IDENTITAS UTAMA & FOTO PROFIL */}
-          <div className="nb-card bg-white dark:bg-[#16263D] p-6 space-y-6">
-            <h3 className="text-base font-extrabold font-serif-brand text-[#292D2B] dark:text-[#F1F4F8] border-b-2 border-[#292D2B]/20 dark:border-[#34465D] pb-3">
+          <div className="nb-card bg-[#FFFDF7] p-6 space-y-6">
+            <h3 className="text-base font-extrabold font-serif-brand text-[#182C25] neo:text-[#292D2B] border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#292D2B]/20 pb-3">
               1. Identitas Pengajar & Foto Profil
             </h3>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Photo Upload & Preview Column */}
-              <div className="p-4 bg-[#FAF7F0] dark:bg-[#243A56] rounded-lg border-2 border-[#292D2B] dark:border-[#34465D] flex flex-col items-center space-y-3">
-                <div className="w-36 h-36 rounded-lg overflow-hidden bg-[#123D32] dark:bg-[#101B2D] text-[#D6AD52] border-2 border-[#292D2B] shadow-[4px_4px_0px_#292D2B] flex items-center justify-center relative">
+              <div className="p-4 bg-[#FAF7F0] neo:bg-[#FAF7F0] rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] flex flex-col items-center space-y-3">
+                <div className="w-36 h-36 rounded-xl neo:rounded-lg overflow-hidden bg-[#013E37] neo:bg-[#123D32] text-[#D6AD52] neo:text-[#D6AD52] border border-[#D6AD52]/50 neo:border-2 neo:border-[#292D2B] shadow-sm neo:shadow-[4px_4px_0px_#292D2B] flex items-center justify-center relative">
                   {formData.photoUrl ? (
                     <img
                       data-testid="profile-photo-preview"
@@ -481,14 +481,14 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                   ) : (
                     <div className="flex flex-col items-center justify-center select-none text-center">
                       <span className="font-serif-brand text-3xl font-extrabold">ON</span>
-                      <span className="text-[9px] uppercase tracking-wider text-[#D6AD52]/80 mt-1 font-bold">Inisial Nama</span>
+                      <span className="text-[9px] uppercase tracking-wider text-white/80 neo:text-[#D6AD52]/80 mt-1 font-bold">Inisial Nama</span>
                     </div>
                   )}
                 </div>
 
                 <div className="w-full space-y-2 text-center">
                   <label className="nb-btn nb-btn-primary w-full px-3 py-2 text-xs justify-center cursor-pointer">
-                    <Upload className="w-3.5 h-3.5 text-[#D6AD52]" />
+                    <Upload className="w-3.5 h-3.5 text-[#D6AD52] neo:text-[#D6AD52]" />
                     <span>{formData.photoUrl ? 'Ganti Foto Profil' : 'Unggah Foto Profil'}</span>
                     <input
                       type="file"
@@ -500,7 +500,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                   </label>
 
                   {uploadingPhoto && (
-                    <p className="text-[11px] text-[#123D32] dark:text-[#D6AD52] font-extrabold">
+                    <p className="text-[11px] text-[#013E37] neo:text-[#123D32] font-extrabold">
                       Mengunggah foto... {photoProgress}%
                     </p>
                   )}
@@ -518,8 +518,8 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                   )}
                 </div>
 
-                <div className="w-full pt-2 border-t-2 border-[#292D2B]/20 dark:border-[#34465D] space-y-2 text-left">
-                  <label className="text-[11px] font-extrabold text-[#292D2B] dark:text-[#F1F4F8] block">
+                <div className="w-full pt-2 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#292D2B]/20 space-y-2 text-left">
+                  <label className="text-[11px] font-extrabold text-[#182C25] neo:text-[#292D2B] block">
                     URL Foto Profil (Opsional):
                   </label>
                   <input
@@ -531,7 +531,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                     className="nb-input w-full px-3 py-1.5 text-xs"
                   />
 
-                  <label className="text-[11px] font-extrabold text-[#292D2B] dark:text-[#F1F4F8] block">
+                  <label className="text-[11px] font-extrabold text-[#182C25] neo:text-[#292D2B] block">
                     Keterangan Foto (Caption):
                   </label>
                   <input
@@ -548,7 +548,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
               <div className="lg:col-span-2 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-extrabold text-[#292D2B] dark:text-[#F1F4F8] block mb-1">
+                    <label className="text-xs font-extrabold text-[#182C25] neo:text-[#292D2B] block mb-1">
                       Nama Lengkap & Gelar Pengajar *
                     </label>
                     <input
@@ -563,7 +563,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                   </div>
 
                   <div>
-                    <label className="text-xs font-extrabold text-[#292D2B] dark:text-[#F1F4F8] block mb-1">
+                    <label className="text-xs font-extrabold text-[#182C25] neo:text-[#292D2B] block mb-1">
                       Peran / Amanah Pengajar *
                     </label>
                     <input
@@ -579,7 +579,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                 </div>
 
                 <div>
-                  <label className="text-xs font-extrabold text-[#292D2B] dark:text-[#F1F4F8] block mb-1">
+                  <label className="text-xs font-extrabold text-[#182C25] neo:text-[#292D2B] block mb-1">
                     Judul Halaman Profil *
                   </label>
                   <input
@@ -594,7 +594,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                 </div>
 
                 <div>
-                  <label className="text-xs font-extrabold text-[#292D2B] dark:text-[#F1F4F8] block mb-1">
+                  <label className="text-xs font-extrabold text-[#182C25] neo:text-[#292D2B] block mb-1">
                     Biografi Singkat (Tampil di Kartu Utama Atas)
                   </label>
                   <RichTextEditor
@@ -609,12 +609,12 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
           </div>
 
           {/* 2. ISI TULISAN UTAMA */}
-          <div className="nb-card bg-white dark:bg-[#16263D] p-6 space-y-4">
+          <div className="nb-card bg-[#FFFDF7] p-6 space-y-4">
             <div>
-              <h3 className="text-base font-extrabold font-serif-brand text-[#292D2B] dark:text-[#F1F4F8]">
+              <h3 className="text-base font-extrabold font-serif-brand text-[#182C25] neo:text-[#292D2B]">
                 2. Isi Tulisan Utama Profil
               </h3>
-              <p className="text-xs text-[#626A66] dark:text-[#B4C0D0] mt-0.5">
+              <p className="text-xs text-[#5C6358] neo:text-[#626A66] mt-0.5">
                 Mendukung Heading 1–3, Paragraf Normal, Rata Kiri/Tengah/Kanan/Justify, Daftar Poin/Angka, Hyperlink Otomatis, dan Gambar.
               </p>
             </div>
@@ -628,14 +628,14 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
           </div>
 
           {/* 3. BAGIAN KONTEN DINAMIS */}
-          <div className="nb-card bg-white dark:bg-[#16263D] p-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#292D2B]/20 dark:border-[#34465D] pb-3">
+          <div className="nb-card bg-[#FFFDF7] p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#292D2B]/20 pb-3">
               <div>
-                <h3 className="text-base font-extrabold font-serif-brand text-[#292D2B] dark:text-[#F1F4F8] flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-[#123D32] dark:text-[#D6AD52]" />
+                <h3 className="text-base font-extrabold font-serif-brand text-[#182C25] neo:text-[#292D2B] flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                   <span>3. Bagian Konten Dinamis ({formData.sections.length})</span>
                 </h3>
-                <p className="text-xs text-[#626A66] dark:text-[#B4C0D0] mt-0.5">
+                <p className="text-xs text-[#5C6358] neo:text-[#626A66] mt-0.5">
                   Tambah, edit, hapus, dan atur urutan bagian konten khusus (misal: Latar Belakang Keilmuan, Metode Pengajaran, Karya/Kajian, dsb.).
                 </p>
               </div>
@@ -646,13 +646,13 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                 onClick={handleOpenAddSection}
                 className="nb-btn nb-btn-primary px-4 py-2 text-xs shrink-0"
               >
-                <Plus className="w-4 h-4 text-[#D6AD52]" />
+                <Plus className="w-4 h-4 text-[#FFFDF7] neo:text-[#D6AD52]" />
                 <span>+ Tambah Bagian Konten</span>
               </button>
             </div>
 
             {formData.sections.length === 0 ? (
-              <div className="p-8 text-center rounded-md border-2 border-dashed border-[#292D2B]/40 text-xs text-[#626A66] dark:text-[#B4C0D0]">
+              <div className="p-8 text-center rounded-xl neo:rounded-md border-2 border-dashed border-[#E6DEC8] neo:border-[#292D2B]/40 text-xs text-[#5C6358] neo:text-[#626A66]">
                 Belum ada bagian konten tambahan. Klik <strong>"+ Tambah Bagian Konten"</strong> untuk menambahkan bagian baru sesuai kebutuhan admin.
               </div>
             ) : (
@@ -661,17 +661,17 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                   <div
                     key={sec.id}
                     data-testid={`admin-profile-section-item-${idx}`}
-                    className="p-4 rounded-md bg-[#FAF7F0] dark:bg-[#243A56] border-2 border-[#292D2B] dark:border-[#34465D] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    className="p-4 rounded-xl neo:rounded-md bg-[#FAF7F0] border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="flex items-start gap-3 min-w-0">
-                      <span className="w-7 h-7 rounded-md bg-[#123D32] text-[#D6AD52] border-2 border-[#292D2B] font-extrabold text-xs flex items-center justify-center shrink-0">
+                      <span className="w-7 h-7 rounded-lg neo:rounded-md bg-[#013E37] neo:bg-[#123D32] text-[#FFEFB3] neo:text-[#D6AD52] border border-[#123D32] neo:border-2 neo:border-[#292D2B] font-extrabold text-xs flex items-center justify-center shrink-0">
                         {idx + 1}
                       </span>
                       <div className="min-w-0 space-y-1">
-                        <h4 className="font-extrabold text-[#292D2B] dark:text-[#F1F4F8] text-xs sm:text-sm truncate">
+                        <h4 className="font-extrabold text-[#182C25] neo:text-[#292D2B] text-xs sm:text-sm truncate">
                           {sec.title || `Bagian #${idx + 1}`}
                         </h4>
-                        <p className="text-xs text-[#626A66] dark:text-[#B4C0D0] line-clamp-2">
+                        <p className="text-xs text-[#5C6358] neo:text-[#626A66] line-clamp-2">
                           {sec.content.replace(/<[^>]*>/g, ' ').trim() || '(Tanpa teks)'}
                         </p>
                       </div>
@@ -724,21 +724,21 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
           </div>
 
           {/* 4. GAMBAR PENDUKUNG */}
-          <div className="nb-card bg-white dark:bg-[#16263D] p-6 space-y-5">
-            <div className="border-b-2 border-[#292D2B]/20 dark:border-[#34465D] pb-3">
-              <h3 className="text-base font-extrabold font-serif-brand text-[#292D2B] dark:text-[#F1F4F8] flex items-center gap-2">
-                <ImageIcon className="w-4 h-4 text-[#123D32] dark:text-[#D6AD52]" />
+          <div className="nb-card bg-[#FFFDF7] p-6 space-y-5">
+            <div className="border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#292D2B]/20 pb-3">
+              <h3 className="text-base font-extrabold font-serif-brand text-[#182C25] neo:text-[#292D2B] flex items-center gap-2">
+                <ImageIcon className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                 <span>4. Gambar Pendukung Profil ({formData.supportingImages.length})</span>
               </h3>
-              <p className="text-xs text-[#626A66] dark:text-[#B4C0D0] mt-0.5">
+              <p className="text-xs text-[#5C6358] neo:text-[#626A66] mt-0.5">
                 Unggah, ganti, atau hapus gambar pendukung/dokumentasi untuk ditampilkan pada halaman profil.
               </p>
             </div>
 
             {/* Add New Supporting Image Controls */}
-            <div className="p-4 rounded-lg bg-[#FAF7F0] dark:bg-[#243A56] border-2 border-[#292D2B] dark:border-[#34465D] grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+            <div className="p-4 rounded-xl neo:rounded-lg bg-[#FAF7F0] border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
               <div>
-                <label className="text-xs font-extrabold text-[#292D2B] dark:text-[#F1F4F8] block mb-1">
+                <label className="text-xs font-extrabold text-[#182C25] neo:text-[#292D2B] block mb-1">
                   Keterangan Gambar Baru (Caption)
                 </label>
                 <input
@@ -752,7 +752,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
               </div>
 
               <div>
-                <label className="text-xs font-extrabold text-[#292D2B] dark:text-[#F1F4F8] block mb-1">
+                <label className="text-xs font-extrabold text-[#182C25] neo:text-[#292D2B] block mb-1">
                   Masukkan URL Gambar Pendukung
                 </label>
                 <div className="flex items-center gap-2">
@@ -775,8 +775,8 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                   </button>
                 </div>
                 {isGoogleDriveUrl(newSupportingUrl) && (
-                  <p className="text-[10px] text-[#123D32] dark:text-[#D6AD52] font-bold mt-1 flex items-center gap-1">
-                    <CheckCircle className="w-3 h-3 text-[#123D32] dark:text-[#D6AD52]" />
+                  <p className="text-[10px] text-[#013E37] neo:text-[#123D32] font-bold mt-1 flex items-center gap-1">
+                    <CheckCircle className="w-3 h-3 text-[#013E37] neo:text-[#123D32]" />
                     <span>Tautan Google Drive terdeteksi. Sistem akan mengonversi ke format gambar langsung.</span>
                   </p>
                 )}
@@ -784,7 +784,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
 
               <div>
                 <label className="nb-btn nb-btn-primary w-full px-4 py-2 text-xs justify-center">
-                  <Upload className="w-3.5 h-3.5 text-[#D6AD52]" />
+                  <Upload className="w-3.5 h-3.5 text-[#FFFDF7] neo:text-[#D6AD52]" />
                   <span>{uploadingSupporting ? `Mengunggah ${supportingProgress}%...` : 'Unggah Berkas Gambar'}</span>
                   <input
                     type="file"
@@ -804,9 +804,9 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                   <div
                     key={img.id}
                     data-testid={`supporting-img-card-${idx}`}
-                    className="rounded-lg border-2 border-[#292D2B] dark:border-[#34465D] bg-[#FAF7F0] dark:bg-[#243A56] overflow-hidden flex flex-col justify-between shadow-[3px_3px_0px_#292D2B] dark:shadow-[3px_3px_0px_#34465D]"
+                    className="rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] bg-[#FAF7F0] overflow-hidden flex flex-col justify-between shadow-xs neo:shadow-[3px_3px_0px_#292D2B]"
                   >
-                    <div className="aspect-video w-full bg-white dark:bg-[#16263D] overflow-hidden border-b-2 border-[#292D2B] dark:border-[#34465D]">
+                    <div className="aspect-video w-full bg-[#FFFDF7] overflow-hidden border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#292D2B]">
                       <ResilientGoogleDriveImage
                         src={img.url}
                         alt={img.caption || 'Pendukung'}
@@ -833,13 +833,13 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                       />
 
                       {isGoogleDriveUrl(img.url) && (
-                        <div className="flex items-center justify-between text-[10px] text-[#626A66] dark:text-[#B4C0D0] pt-0.5">
-                          <span className="font-extrabold text-[#123D32] dark:text-[#D6AD52]">Google Drive</span>
+                        <div className="flex items-center justify-between text-[10px] text-[#5C6358] neo:text-[#626A66] pt-0.5">
+                          <span className="font-extrabold text-[#013E37] neo:text-[#123D32]">Google Drive</span>
                           <a
                             href={getGoogleDriveViewerUrl(img.url)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 hover:underline text-[#243A56] dark:text-[#D6AD52] font-bold"
+                            className="inline-flex items-center gap-1 hover:underline text-[#013E37] font-bold"
                           >
                             <ExternalLink className="w-2.5 h-2.5" />
                             <span>Buka Link Asli</span>
@@ -878,10 +878,10 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
 
       {/* SECTION ADD / EDIT MODAL */}
       {editingSection && (
-        <div className="fixed inset-0 z-70 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
-          <div className="nb-card bg-white dark:bg-[#16263D] w-full max-w-3xl overflow-hidden my-8 flex flex-col max-h-[90vh]">
-            <div className="p-5 border-b-2 border-[#292D2B] dark:border-[#34465D] bg-[#123D32] dark:bg-[#243A56] text-[#F1F4F8] flex items-center justify-between">
-              <h3 className="font-extrabold font-serif-brand text-[#F1F4F8] text-base">
+        <div className="fixed inset-0 z-70 bg-[#0B2E28]/65 neo:bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
+          <div className="nb-card bg-[#FFFDF7] w-full max-w-3xl overflow-hidden my-8 flex flex-col max-h-[90vh]">
+            <div className="p-5 border-b border-[#123D32] neo:border-b-2 neo:border-[#292D2B] bg-[#013E37] neo:bg-[#123D32] text-[#FFFDF7] neo:text-[#F1F4F8] flex items-center justify-between">
+              <h3 className="font-extrabold font-serif-brand text-[#FFFDF7] neo:text-[#F1F4F8] text-base">
                 {formData.sections.some(s => s.id === editingSection.id)
                   ? 'Edit Bagian Konten Profil'
                   : 'Tambah Bagian Konten Profil Baru'}
@@ -897,7 +897,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
 
             <div className="p-6 overflow-y-auto space-y-4 flex-1 text-xs">
               <div>
-                <label className="text-xs font-extrabold text-[#292D2B] dark:text-[#F1F4F8] block mb-1">
+                <label className="text-xs font-extrabold text-[#182C25] neo:text-[#292D2B] block mb-1">
                   Judul Bagian Konten *
                 </label>
                 <input
@@ -910,8 +910,8 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                 />
               </div>
 
-              <div className="p-4 rounded-lg bg-[#FAF7F0] dark:bg-[#243A56] border-2 border-[#292D2B] dark:border-[#34465D] space-y-3">
-                <label className="text-xs font-extrabold text-[#292D2B] dark:text-[#F1F4F8] block">
+              <div className="p-4 rounded-xl neo:rounded-lg bg-[#FAF7F0] border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] space-y-3">
+                <label className="text-xs font-extrabold text-[#182C25] neo:text-[#292D2B] block">
                   Gambar Bagian Konten (Opsional)
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
@@ -920,10 +920,10 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                       type="file"
                       accept="image/*"
                       onChange={handleSectionImageUpload}
-                      className="w-full text-xs text-[#292D2B] dark:text-[#F1F4F8] file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-2 file:border-[#292D2B] file:text-xs file:font-extrabold file:bg-[#D6AD52] file:text-[#292D2B] cursor-pointer"
+                      className="w-full text-xs text-[#182C25] neo:text-[#292D2B] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg neo:file:rounded-md file:border neo:file:border-2 file:border-[#123D32] neo:file:border-[#292D2B] file:text-xs file:font-extrabold file:bg-[#013E37] file:text-[#FFEFB3] neo:file:bg-[#D6AD52] neo:file:text-[#292D2B] cursor-pointer"
                     />
                     {uploadingSectionImg && (
-                      <p className="text-[11px] font-bold text-[#123D32] dark:text-[#D6AD52]">Mengunggah... {sectionImgProgress}%</p>
+                      <p className="text-[11px] font-bold text-[#013E37] neo:text-[#123D32]">Mengunggah... {sectionImgProgress}%</p>
                     )}
                     <input
                       type="url"
@@ -933,7 +933,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                       className="nb-input w-full px-3 py-1.5 text-xs"
                     />
                     {isGoogleDriveUrl(editingSection.imageUrl) && (
-                      <p className="text-[10px] text-[#123D32] dark:text-[#D6AD52] font-bold">
+                      <p className="text-[10px] text-[#013E37] neo:text-[#123D32] font-bold">
                         ✓ Tautan Google Drive terdeteksi.
                       </p>
                     )}
@@ -945,7 +945,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                       className="nb-input w-full px-3 py-1.5 text-xs"
                     />
                   </div>
-                  <div className="aspect-video rounded-md bg-white dark:bg-[#16263D] overflow-hidden flex items-center justify-center relative border-2 border-[#292D2B] dark:border-[#34465D]">
+                  <div className="aspect-video rounded-lg neo:rounded-md bg-[#FFFDF7] overflow-hidden flex items-center justify-center relative border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B]">
                     {editingSection.imageUrl ? (
                       <>
                         <ResilientGoogleDriveImage
@@ -964,14 +964,14 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
                         </button>
                       </>
                     ) : (
-                      <span className="text-[#626A66] dark:text-[#B4C0D0] text-xs font-bold">Tanpa Gambar</span>
+                      <span className="text-[#5C6358] neo:text-[#626A66] text-xs font-bold">Tanpa Gambar</span>
                     )}
                   </div>
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-extrabold text-[#292D2B] dark:text-[#F1F4F8] block mb-1">
+                <label className="text-xs font-extrabold text-[#182C25] neo:text-[#292D2B] block mb-1">
                   Isi Konten Bagian *
                 </label>
                 <RichTextEditor
@@ -983,7 +983,7 @@ export const AdminInstructorProfileManager: React.FC<AdminInstructorProfileManag
               </div>
             </div>
 
-            <div className="p-4 border-t-2 border-[#292D2B] dark:border-[#34465D] bg-[#FAF7F0] dark:bg-[#243A56] flex items-center justify-end gap-2">
+            <div className="p-4 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#292D2B] bg-[#FAF7F0] flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setEditingSection(null)}

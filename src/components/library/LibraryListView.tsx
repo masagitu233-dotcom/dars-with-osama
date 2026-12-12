@@ -105,40 +105,40 @@ export const LibraryListView: React.FC<LibraryListViewProps> = ({
       {/* HERO / HEADER SECTION */}
       <div
         data-aos="fade-up"
-        className="relative overflow-hidden rounded-lg bg-[#123D32] dark:bg-[#1F5F63] text-[#FAF7F0] dark:text-[#CEFEF1] p-4 sm:p-6 border-2 border-[#171717] dark:border-[#4CA7A1] shadow-[4px_4px_0px_#171717] dark:shadow-[4px_4px_0px_#001722]"
+        className="relative overflow-hidden rounded-2xl bg-[#FFFDF7] text-[#182C25] p-5 sm:p-7 border border-[#E6DEC8] border-l-4 border-l-[#F0BE49] shadow-[0_2px_12px_-2px_rgba(1,62,55,0.06)] neo:rounded-lg neo:bg-[#123D32] neo:text-[#FAF7F0] neo:p-4 neo:sm:p-6 neo:border-2 neo:border-[#171717] neo:shadow-[4px_4px_0px_#171717]"
       >
         <div className="max-w-2xl space-y-2.5 sm:space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#D6AD52] border-2 border-[#171717] text-[#171717] text-[11px] font-extrabold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F0BE49]/25 border border-[#F0BE49]/55 text-[#6B4B06] text-[11px] font-semibold uppercase tracking-wider neo:rounded neo:bg-[#D6AD52] neo:border-2 neo:border-[#171717] neo:text-[#171717] neo:font-extrabold">
             <Library className="w-3.5 h-3.5" />
             <span>Library Digital</span>
           </div>
 
-          <h1 className="dars-page-title font-bold font-serif tracking-tight text-white leading-tight">
+          <h1 className="dars-page-title font-bold font-serif tracking-tight text-[#013E37] neo:text-white leading-tight">
             Koleksi Buku &amp; Kitab Ilmiah Dars with Osama
           </h1>
 
-          <p className="text-[#FAF7F0]/90 dark:text-[#A6D6C9] text-xs sm:text-[13px] leading-relaxed">
+          <p className="text-[#5C6358] neo:text-[#FAF7F0]/90 text-xs sm:text-[13px] leading-relaxed">
             Akses koleksi buku pilihan, panduan ilmiah, serta naskah kitab yang dapat dibaca langsung maupun melalui tautan dokumen resmi.
           </p>
 
           {/* SEARCH BAR */}
           <div className="pt-1 max-w-md">
-            <div className="relative flex items-center bg-white dark:bg-[#001722] border-2 border-[#171717] dark:border-[#4CA7A1] rounded-md shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722]">
-              <Search className="w-4 h-4 absolute left-3 text-[#123D32] dark:text-[#4CA7A1]" />
+            <div className="relative flex items-center bg-[#FAF7F0] border border-[#D9CEB4] focus-within:border-[#013E37] focus-within:bg-white rounded-xl shadow-2xs neo:bg-white neo:border-2 neo:border-[#171717] neo:rounded-md neo:shadow-[3px_3px_0px_#171717]">
+              <Search className="w-4 h-4 absolute left-3 text-[#5C6358] neo:text-[#123D32]" />
               <input
                 type="text"
                 data-testid="library-search-input"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari judul buku, kitab, atau penulis..."
-                className="w-full pl-9 pr-9 py-2 bg-transparent text-xs sm:text-sm font-semibold text-[#171717] dark:text-[#CEFEF1] placeholder:text-[#525855] dark:placeholder:text-[#A6D6C9] focus:outline-none"
+                className="w-full pl-9 pr-9 py-2 bg-transparent text-xs sm:text-sm font-medium neo:font-semibold text-[#182C25] neo:text-[#171717] placeholder:text-[#5C6358] neo:placeholder:text-[#525855] focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Hapus pencarian"
-                  className="absolute right-2.5 p-1 text-[#525855] dark:text-[#A6D6C9] hover:text-[#171717] dark:hover:text-white cursor-pointer"
+                  className="absolute right-2.5 p-1 text-[#5C6358] neo:text-[#525855] hover:text-[#013E37] neo:hover:text-[#171717] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -151,10 +151,10 @@ export const LibraryListView: React.FC<LibraryListViewProps> = ({
       {/* SECTION HEADER */}
       <div
         data-aos="fade-up"
-        className="flex items-center justify-between gap-3 border-b-2 border-[#171717] dark:border-[#4CA7A1] pb-2.5"
+        className="flex items-center justify-between gap-3 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] pb-2.5"
       >
-        <h2 className="dars-section-title font-bold font-serif text-[#171717] dark:text-[#CEFEF1] flex items-center gap-2">
-          <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 text-[#123D32] dark:text-[#4CA7A1]" />
+        <h2 className="dars-section-title font-bold font-serif text-[#013E37] neo:text-[#171717] flex items-center gap-2">
+          <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 text-[#9A6E0A] neo:text-[#123D32]" />
           <span>Koleksi Tersedia ({filteredBooks.length})</span>
         </h2>
       </div>
@@ -164,32 +164,32 @@ export const LibraryListView: React.FC<LibraryListViewProps> = ({
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map(i => (
             <div key={i} className="nb-card p-3 sm:p-4 space-y-3 animate-pulse">
-              <div className="aspect-[3/4] w-full rounded bg-[#171717]/10 dark:bg-[#0D2B36]" />
-              <div className="h-4 bg-[#171717]/10 dark:bg-[#0D2B36] rounded w-4/5" />
-              <div className="h-3 bg-[#171717]/10 dark:bg-[#0D2B36] rounded w-1/2" />
+              <div className="aspect-[3/4] w-full rounded bg-[#FFEFB3]/60 neo:bg-[#171717]/10" />
+              <div className="h-4 bg-[#FFEFB3]/60 neo:bg-[#171717]/10 rounded w-4/5" />
+              <div className="h-3 bg-[#FFEFB3]/60 neo:bg-[#171717]/10 rounded w-1/2" />
             </div>
           ))}
         </div>
       ) : error && publishedBooks.length === 0 ? (
-        /* DISTINCT ERROR STATE — NEVER DISGUISE PERMISSION OR NETWORK FAILURES AS EMPTY LIBRARY */
+        /* DISTINCT ERROR STATE */
         <div
           data-aos="fade-up"
           data-testid="library-error-state"
           data-error-category={error.category}
-          className="nb-card bg-white dark:bg-[#0D2B36] p-6 sm:p-10 text-center space-y-4 max-w-xl mx-auto border-2 border-[#171717] dark:border-[#D6AD52]"
+          className="nb-card bg-[#FFFDF7] neo:bg-white p-6 sm:p-10 text-center space-y-4 max-w-xl mx-auto border border-red-200 neo:border-2 neo:border-[#171717]"
         >
-          <div className="w-14 h-14 mx-auto rounded-lg bg-[#FEF2F2] dark:bg-[#3A1E24] border-2 border-[#171717] dark:border-[#F87171] flex items-center justify-center shadow-[3px_3px_0px_#171717]">
-            <AlertTriangle className="w-7 h-7 text-[#B91C1C] dark:text-[#FCA5A5]" />
+          <div className="w-14 h-14 mx-auto rounded-xl bg-red-50 border border-red-200 neo:rounded-lg neo:bg-[#FEF2F2] neo:border-2 neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717] flex items-center justify-center">
+            <AlertTriangle className="w-7 h-7 text-red-600 neo:text-[#B91C1C]" />
           </div>
           <div className="space-y-2">
-            <h3 className="text-lg font-bold font-serif text-[#171717] dark:text-[#CEFEF1]">
+            <h3 className="text-lg font-bold font-serif text-[#182C25] neo:text-[#171717]">
               {error.title}
             </h3>
-            <p className="text-xs sm:text-sm text-[#525855] dark:text-[#A6D6C9] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#5C6358] neo:text-[#525855] leading-relaxed">
               {error.message}
             </p>
             {error.code && (
-              <p className="text-[11px] font-mono text-[#525855]/80 dark:text-[#A6D6C9]/80">
+              <p className="text-[11px] font-mono text-[#5C6358]/80 neo:text-[#525855]/80">
                 Kode: {error.code}
               </p>
             )}
@@ -208,27 +208,27 @@ export const LibraryListView: React.FC<LibraryListViewProps> = ({
           )}
         </div>
       ) : publishedBooks.length === 0 ? (
-        /* CLEAN EMPTY STATE WHEN NO PUBLISHED BOOKS EXIST */
+        /* CLEAN EMPTY STATE */
         <div
           data-aos="fade-up"
           data-testid="library-empty-state"
-          className="nb-card bg-white dark:bg-[#0D2B36] p-8 sm:p-10 text-center space-y-3 max-w-xl mx-auto"
+          className="nb-card bg-[#FFFDF7] neo:bg-white p-8 sm:p-10 text-center space-y-3 max-w-xl mx-auto"
         >
-          <div className="w-12 h-12 mx-auto rounded-lg bg-[#FAF7F0] dark:bg-[#1F5F63] border-2 border-[#171717] dark:border-[#4CA7A1] flex items-center justify-center shadow-[3px_3px_0px_#171717]">
-            <Library className="w-6 h-6 text-[#123D32] dark:text-[#CEFEF1]" />
+          <div className="w-12 h-12 mx-auto rounded-xl bg-[#F0BE49]/25 border border-[#F0BE49]/55 neo:rounded-lg neo:bg-[#FAF7F0] neo:border-2 neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717] flex items-center justify-center">
+            <Library className="w-6 h-6 text-[#9A6E0A] neo:text-[#123D32]" />
           </div>
-          <h3 className="text-base sm:text-lg font-bold font-serif text-[#171717] dark:text-[#CEFEF1]">
+          <h3 className="text-base sm:text-lg font-bold font-serif text-[#182C25] neo:text-[#171717]">
             Koleksi Library Digital Belum Tersedia
           </h3>
-          <p className="text-xs sm:text-sm text-[#525855] dark:text-[#A6D6C9] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#5C6358] neo:text-[#525855] leading-relaxed">
             Saat ini belum ada buku atau kitab yang diterbitkan di Library Digital. Silakan kunjungi kembali dalam waktu dekat.
           </p>
         </div>
       ) : filteredBooks.length === 0 ? (
         /* EMPTY SEARCH STATE */
-        <div data-aos="fade-up" className="nb-card bg-white dark:bg-[#0D2B36] p-8 text-center space-y-3 max-w-lg mx-auto">
-          <Search className="w-8 h-8 mx-auto text-[#123D32] dark:text-[#4CA7A1] opacity-75" />
-          <p className="text-sm font-bold text-[#171717] dark:text-[#CEFEF1]">
+        <div data-aos="fade-up" className="nb-card bg-[#FFFDF7] neo:bg-white p-8 text-center space-y-3 max-w-lg mx-auto">
+          <Search className="w-8 h-8 mx-auto text-[#013E37] neo:text-[#123D32] opacity-75" />
+          <p className="text-sm font-bold text-[#182C25] neo:text-[#171717]">
             Tidak ditemukan buku untuk kata kunci &ldquo;{searchQuery}&rdquo;.
           </p>
           <button
@@ -240,7 +240,7 @@ export const LibraryListView: React.FC<LibraryListViewProps> = ({
           </button>
         </div>
       ) : (
-        /* RESPONSIVE BOOK COLLECTION GRID (Aligned with CourseCatalog) */
+        /* RESPONSIVE BOOK COLLECTION GRID */
         <div
           data-testid="library-book-grid"
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-stretch"

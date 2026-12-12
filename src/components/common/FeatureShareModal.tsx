@@ -142,31 +142,31 @@ export const FeatureShareModal: React.FC<FeatureShareModalProps> = ({
     <div
       data-testid="feature-share-modal-backdrop"
       onClick={onClose}
-      className="fixed inset-0 z-80 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-fade-in"
+      className="fixed inset-0 z-80 bg-[#0B2E28]/60 neo:bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-fade-in"
     >
       <div
         data-testid="feature-share-modal-dialog"
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#FAF7F0] dark:bg-[#1A283C] border-3 border-[#171717] dark:border-[#D6AD52] rounded-lg max-w-lg w-full text-[#171717] dark:text-[#FAF7F0] shadow-[6px_6px_0px_#171717] dark:shadow-[6px_6px_0px_#000000] overflow-hidden flex flex-col my-auto animate-modal-in"
+        className="bg-[#FFFDF7] neo:bg-[#FAF7F0] border border-[#E6DEC8] neo:border-3 neo:border-[#171717] rounded-2xl neo:rounded-lg max-w-lg w-full text-[#182C25] neo:text-[#171717] shadow-xl neo:shadow-[6px_6px_0px_#171717] overflow-hidden flex flex-col my-auto animate-modal-in"
         role="dialog"
         aria-modal="true"
         aria-labelledby="feature-share-modal-title"
       >
         {/* Modal Top Header Bar */}
-        <div className="p-4 sm:p-5 bg-[#123D32] dark:bg-[#16263D] text-[#FAF7F0] border-b-2 border-[#171717] dark:border-[#D6AD52]/60 flex items-center justify-between gap-3 shrink-0">
+        <div className="p-4 sm:p-5 bg-[#013E37] neo:bg-[#123D32] text-white neo:text-[#FAF7F0] border-b border-[#123D32] neo:border-b-2 neo:border-[#171717] flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-md bg-[#D6AD52] text-[#123D32] flex items-center justify-center border-2 border-[#171717] shadow-[2px_2px_0px_#171717] shrink-0">
+            <div className="w-8 h-8 rounded-lg neo:rounded-md bg-[#FFEFB3]/15 neo:bg-[#D6AD52] text-[#FFEFB3] neo:text-[#123D32] flex items-center justify-center border border-[#D6AD52]/50 neo:border-2 neo:border-[#171717] neo:shadow-[2px_2px_0px_#171717] shrink-0">
               <Share2 className="w-4 h-4" />
             </div>
             <div>
               <h3
                 id="feature-share-modal-title"
                 data-testid="feature-share-title"
-                className="text-sm sm:text-base font-extrabold font-serif-brand text-white leading-tight"
+                className="text-sm sm:text-base font-bold neo:font-extrabold font-serif-brand text-white leading-tight"
               >
                 Bagikan {config.title}
               </h3>
-              <p className="text-[11px] font-bold text-[#D6AD52]">
+              <p className="text-[11px] font-semibold neo:font-bold text-[#FFEFB3] neo:text-[#D6AD52]">
                 Dars with Osama — Ruang Belajar Fikih &amp; Turats
               </p>
             </div>
@@ -176,7 +176,7 @@ export const FeatureShareModal: React.FC<FeatureShareModalProps> = ({
             type="button"
             data-testid="feature-share-close-btn"
             onClick={onClose}
-            className="p-1.5 rounded bg-[#243A56] hover:bg-[#F04438] text-[#FAF7F0] border border-[#D6AD52] transition cursor-pointer shadow-xs shrink-0"
+            className="p-1.5 rounded-lg neo:rounded bg-white/10 neo:bg-[#243A56] hover:bg-[#F04438] text-white neo:text-[#FAF7F0] border border-white/25 neo:border-[#D6AD52] transition cursor-pointer shadow-xs shrink-0"
             title="Tutup (Esc)"
           >
             <X className="w-4 h-4" />
@@ -186,36 +186,36 @@ export const FeatureShareModal: React.FC<FeatureShareModalProps> = ({
         {/* Modal Body */}
         <div className="p-5 sm:p-6 space-y-5 text-xs">
           {/* Badge & Introduction */}
-          <div className="flex items-center justify-between gap-2 border-b-2 border-[#171717]/15 dark:border-[#D6AD52]/20 pb-3">
+          <div className="flex items-center justify-between gap-2 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717]/15 pb-3">
             <span
               data-testid="feature-share-badge"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#C6A75E] text-[#171923] text-[10px] font-extrabold uppercase tracking-wider border border-[#171717]"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md neo:rounded bg-[#FFEFB3] neo:bg-[#C6A75E] text-[#013E37] neo:text-[#171923] text-[10px] font-bold neo:font-extrabold uppercase tracking-wider border border-[#D6AD52]/60 neo:border-[#171717]"
             >
-              <Sparkles className="w-3 h-3 text-[#171923]" />
+              <Sparkles className="w-3 h-3 text-[#013E37] neo:text-[#171923]" />
               <span>{config.badge}</span>
             </span>
-            <span className="text-[11px] text-[#626A66] dark:text-[#B4C0D0] font-bold">
+            <span className="text-[11px] text-[#5C6358] neo:text-[#626A66] font-semibold neo:font-bold">
               Tautan Langsung Resmi
             </span>
           </div>
 
           {/* Narration Preview Card */}
           <div className="space-y-2">
-            <label className="text-xs font-extrabold text-[#123D32] dark:text-[#D6AD52] block uppercase tracking-wider">
+            <label className="text-xs font-bold neo:font-extrabold text-[#013E37] neo:text-[#123D32] block uppercase tracking-wider">
               Pesan &amp; Narasi Ajakan:
             </label>
             <div
               data-testid="feature-share-narration-box"
-              className="p-4 rounded-lg bg-white dark:bg-[#101B2D] border-2 border-[#171717] dark:border-[#34465D] shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#000000] space-y-3"
+              className="p-4 rounded-xl neo:rounded-lg bg-[#FAF7F0] neo:bg-white border border-[#E6DEC8] neo:border-2 neo:border-[#171717] shadow-xs neo:shadow-[3px_3px_0px_#171717] space-y-3"
             >
-              <p className="text-xs sm:text-[13px] leading-relaxed text-[#292D2B] dark:text-[#F1F4F8] font-medium italic">
+              <p className="text-xs sm:text-[13px] leading-relaxed text-[#182C25] neo:text-[#292D2B] font-medium italic">
                 &ldquo;{config.narration}&rdquo;
               </p>
 
               {/* URL Display Box */}
-              <div className="pt-2 border-t border-[#171717]/10 dark:border-[#34465D] flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#123D32] dark:text-[#D6AD52] truncate font-bold">
-                  <LinkIcon className="w-3.5 h-3.5 shrink-0 text-[#123D32] dark:text-[#D6AD52]" />
+              <div className="pt-2 border-t border-[#E6DEC8] neo:border-[#171717]/10 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#013E37] neo:text-[#123D32] truncate font-bold">
+                  <LinkIcon className="w-3.5 h-3.5 shrink-0 text-[#013E37] neo:text-[#123D32]" />
                   <span data-testid="feature-share-target-url" className="truncate">
                     {targetUrl}
                   </span>
@@ -224,7 +224,7 @@ export const FeatureShareModal: React.FC<FeatureShareModalProps> = ({
                   href={targetUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-1 rounded bg-[#FAF7F0] dark:bg-[#243A56] hover:bg-[#D6AD52] text-[#171717] dark:text-[#FAF7F0] border border-[#171717]/40 dark:border-[#D6AD52]/40 transition shrink-0"
+                  className="p-1 rounded-md neo:rounded bg-[#FFFDF7] neo:bg-[#FAF7F0] hover:bg-[#FFEFB3]/70 neo:hover:bg-[#D6AD52] text-[#013E37] neo:text-[#171717] border border-[#E6DEC8] neo:border-[#171717]/40 transition shrink-0"
                   title="Buka Tautan di Tab Baru"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -240,20 +240,20 @@ export const FeatureShareModal: React.FC<FeatureShareModalProps> = ({
               type="button"
               data-testid="feature-share-copy-full-btn"
               onClick={handleCopyFullMessage}
-              className={`w-full py-2.5 px-4 rounded-md font-extrabold text-xs flex items-center justify-center gap-2 border-2 border-[#171717] transition-all cursor-pointer shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#000000] ${
+              className={`w-full py-2.5 px-4 rounded-lg neo:rounded-md font-bold neo:font-extrabold text-xs flex items-center justify-center gap-2 border neo:border-2 transition-all cursor-pointer shadow-xs neo:shadow-[3px_3px_0px_#171717] ${
                 copiedText
-                  ? 'bg-[#123D32] text-[#FAF7F0]'
-                  : 'bg-[#D6AD52] hover:bg-[#E5BE65] text-[#171923]'
+                  ? 'bg-[#123D32] text-white neo:text-[#FAF7F0] border-[#013E37] neo:border-[#171717]'
+                  : 'bg-[#013E37] hover:bg-[#123D32] neo:bg-[#D6AD52] neo:hover:bg-[#E5BE65] text-white neo:text-[#171923] border-[#013E37] neo:border-[#171717]'
               }`}
             >
               {copiedText ? (
                 <>
-                  <Check className="w-4 h-4 text-[#D6AD52]" />
+                  <Check className="w-4 h-4 text-[#FFEFB3] neo:text-[#D6AD52]" />
                   <span>Pesan &amp; Tautan Berhasil Disalin!</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4 text-[#171923]" />
+                  <Copy className="w-4 h-4" />
                   <span>Salin Tautan Beserta Pesan Ajakan</span>
                 </>
               )}
@@ -264,7 +264,7 @@ export const FeatureShareModal: React.FC<FeatureShareModalProps> = ({
               type="button"
               data-testid="feature-share-whatsapp-btn"
               onClick={handleShareWhatsApp}
-              className="w-full py-2.5 px-4 rounded-md font-extrabold text-xs flex items-center justify-center gap-2 border-2 border-[#171717] bg-[#25D366] hover:bg-[#20BD5A] text-[#FAF7F0] transition-all cursor-pointer shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#000000]"
+              className="w-full py-2.5 px-4 rounded-lg neo:rounded-md font-bold neo:font-extrabold text-xs flex items-center justify-center gap-2 border border-transparent neo:border-2 neo:border-[#171717] bg-[#25D366] hover:bg-[#20BD5A] text-white neo:text-[#FAF7F0] transition-all cursor-pointer shadow-xs neo:shadow-[3px_3px_0px_#171717]"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Bagikan Melalui WhatsApp</span>
@@ -276,9 +276,9 @@ export const FeatureShareModal: React.FC<FeatureShareModalProps> = ({
                 type="button"
                 data-testid="feature-share-native-btn"
                 onClick={handleNativeShare}
-                className="w-full py-2.5 px-4 rounded-md font-extrabold text-xs flex items-center justify-center gap-2 border-2 border-[#171717] dark:border-[#D6AD52] bg-white dark:bg-[#243A56] hover:bg-[#FAF7F0] dark:hover:bg-[#345275] text-[#171717] dark:text-[#FAF7F0] transition-all cursor-pointer shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#000000]"
+                className="w-full py-2.5 px-4 rounded-lg neo:rounded-md font-bold neo:font-extrabold text-xs flex items-center justify-center gap-2 border border-[#E6DEC8] neo:border-2 neo:border-[#171717] bg-[#FFFDF7] hover:bg-[#FAF7F0] text-[#182C25] neo:text-[#171717] transition-all cursor-pointer shadow-xs neo:shadow-[3px_3px_0px_#171717]"
               >
-                <Share2 className="w-4 h-4 text-[#123D32] dark:text-[#D6AD52]" />
+                <Share2 className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                 <span>Bagikan via Menu Bawaan Perangkat</span>
               </button>
             )}
@@ -289,7 +289,7 @@ export const FeatureShareModal: React.FC<FeatureShareModalProps> = ({
                 type="button"
                 data-testid="feature-share-copy-url-only-btn"
                 onClick={handleCopyUrlOnly}
-                className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#626A66] dark:text-[#B4C0D0] hover:text-[#123D32] dark:hover:text-[#D6AD52] transition cursor-pointer hover:underline"
+                className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#5C6358] neo:text-[#626A66] hover:text-[#013E37] neo:hover:text-[#123D32] transition cursor-pointer hover:underline"
               >
                 {copiedUrlOnly ? (
                   <>
@@ -308,7 +308,7 @@ export const FeatureShareModal: React.FC<FeatureShareModalProps> = ({
         </div>
 
         {/* Modal Footer Info */}
-        <div className="px-5 py-3 bg-[#FAF7F0] dark:bg-[#16263D] border-t-2 border-[#171717]/15 dark:border-[#D6AD52]/40 text-center text-[10px] text-[#626A66] dark:text-[#B4C0D0] font-medium">
+        <div className="px-5 py-3 bg-[#FAF7F0] border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717]/15 text-center text-[10px] text-[#5C6358] neo:text-[#626A66] font-medium">
           Tautan ini mengarah langsung ke halaman utama {config.title} dan dapat dibuka dari semua perangkat.
         </div>
       </div>

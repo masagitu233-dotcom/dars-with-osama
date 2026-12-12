@@ -126,7 +126,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-x-0 top-[var(--app-header-height,54px)] bottom-0 z-30 bg-black/60 backdrop-blur-xs lg:hidden animate-fade-in cursor-pointer"
+          className="fixed inset-x-0 top-[var(--app-header-height,54px)] bottom-0 z-30 bg-[#0B2E28]/45 neo:bg-black/60 backdrop-blur-xs lg:hidden animate-fade-in cursor-pointer"
           aria-hidden="true"
         />
       )}
@@ -138,9 +138,9 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
         data-desktop-open={!isCollapsed ? 'true' : 'false'}
         data-mobile-open={mobileOpen ? 'true' : 'false'}
         aria-label="Navigasi Utama Dars with Osama"
-        className={`fixed top-[var(--app-header-height,54px)] lg:top-0 left-0 bottom-0 z-[35] lg:z-40 flex flex-col bg-[#FAF7F0] dark:bg-[#001722] text-[#171717] dark:text-[#CEFEF1] border-r-2 border-[#171717] dark:border-[#4CA7A1] transition-[transform,opacity,visibility] duration-300 ease-in-out select-none w-[272px] sm:w-[300px] max-w-[85vw] lg:w-[232px] lg:max-w-none ${
+        className={`fixed top-[var(--app-header-height,54px)] lg:top-0 left-0 bottom-0 z-[35] lg:z-40 flex flex-col bg-[#FFFDF7] text-[#182C25] border-r border-[#E6DEC8] neo:bg-[#FAF7F0] neo:text-[#171717] neo:border-r-2 neo:border-[#171717] transition-[transform,opacity,visibility] duration-300 ease-in-out select-none w-[272px] sm:w-[300px] max-w-[85vw] lg:w-[232px] lg:max-w-none ${
           mobileOpen
-            ? 'translate-x-0 opacity-100 visible pointer-events-auto shadow-[8px_0px_0px_#171717] dark:shadow-[8px_0px_0px_#001722]'
+            ? 'translate-x-0 opacity-100 visible pointer-events-auto shadow-xl neo:shadow-[8px_0px_0px_#171717]'
             : '-translate-x-full opacity-0 invisible pointer-events-none shadow-none'
         } ${
           isCollapsed
@@ -149,44 +149,44 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
         }`}
       >
         {/* Navigation Links Area */}
-        <div className="flex-1 overflow-y-auto px-2.5 py-3 space-y-4 bg-[#FAF7F0] dark:bg-[#001722]">
+        <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5 bg-[#FFFDF7] neo:bg-[#FAF7F0]">
           {/* Primary Public & Learning Navigation */}
           <div className="space-y-1.5">
-            <p className="px-2 text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-[#123D32] dark:text-[#A6D6C9] mb-1.5">
+            <p className="px-2 text-[10px] font-semibold neo:font-extrabold uppercase tracking-[0.14em] text-[#5C6358] neo:text-[#123D32] mb-2">
               Menu Utama
             </p>
 
             {navItems.map((item) => {
               const Icon = item.icon;
-              const sharedClassName = `w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left transition-all duration-150 cursor-pointer group relative border-2 ${
+              const sharedClassName = `w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left transition-all duration-150 cursor-pointer group relative border neo:rounded-md neo:border-2 ${
                 item.active
-                  ? 'bg-[#D6AD52] text-[#171717] font-extrabold border-[#171717] dark:bg-[#1F5F63] dark:text-[#CEFEF1] dark:border-[#4CA7A1] dark:border-l-4 dark:border-l-[#4CA7A1] shadow-[2px_2px_0px_#171717] dark:shadow-[2px_2px_0px_#001722]'
-                  : 'bg-white dark:bg-[#0D2B36] hover:bg-[#EFE5D2] dark:hover:bg-[#1F5F63] text-[#171717] dark:text-[#A6D6C9] dark:hover:text-[#CEFEF1] border-[#171717]/35 dark:border-[#4CA7A1] hover:border-[#171717] dark:hover:border-[#A6D6C9]'
+                  ? 'bg-[#FFEFB3]/70 text-[#013E37] font-semibold border-[#D6AD52]/70 shadow-2xs neo:bg-[#D6AD52] neo:text-[#171717] neo:font-extrabold neo:border-[#171717] neo:shadow-[2px_2px_0px_#171717]'
+                  : 'bg-[#FFFDF7] hover:bg-[#FAF7F0] text-[#182C25] border-transparent hover:border-[#E6DEC8] neo:bg-white neo:hover:bg-[#EFE5D2] neo:text-[#171717] neo:border-[#171717]/35 neo:hover:border-[#171717]'
               }`;
 
               const innerContent = (
                 <>
                   <div
-                    className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 transition-colors border-[1.5px] ${
+                    className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 transition-colors border ${
                       item.active
-                        ? 'bg-[#123D32] text-[#D6AD52] border-[#171717] dark:bg-[#4CA7A1] dark:text-[#001722] dark:border-[#CEFEF1]'
-                        : 'bg-[#EFE5D2] dark:bg-[#001722] text-[#123D32] dark:text-[#A6D6C9] border-[#171717]/25 dark:border-[#4CA7A1] group-hover:border-[#171717] dark:group-hover:border-[#CEFEF1]'
+                        ? 'bg-[#013E37] text-[#FFEFB3] border-[#013E37] neo:bg-[#123D32] neo:text-[#D6AD52] neo:border-[1.5px] neo:border-[#171717]'
+                        : 'bg-[#FAF7F0] text-[#013E37] border-[#E6DEC8] group-hover:border-[#D6AD52] neo:bg-[#EFE5D2] neo:text-[#123D32] neo:border-[1.5px] neo:border-[#171717]/25 neo:group-hover:border-[#171717]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
                   </div>
 
                   <div className="overflow-hidden flex-1">
-                    <p className={`text-xs font-extrabold truncate leading-tight ${
-                      item.active ? 'text-[#171717] dark:text-[#CEFEF1]' : 'text-[#171717] dark:text-[#A6D6C9] group-hover:dark:text-[#CEFEF1]'
+                    <p className={`text-xs font-semibold neo:font-extrabold truncate leading-tight ${
+                      item.active ? 'text-[#013E37] neo:text-[#171717]' : 'text-[#182C25] neo:text-[#171717]'
                     }`}>
                       {item.label}
                     </p>
                     <p
-                      className={`text-[10px] truncate mt-0.5 font-semibold ${
+                      className={`text-[10px] truncate mt-0.5 font-medium neo:font-semibold ${
                         item.active
-                          ? 'text-[#171717]/80 dark:text-[#A6D6C9]'
-                          : 'text-[#626A66] dark:text-[#A6D6C9]/85'
+                          ? 'text-[#123D32] neo:text-[#171717]/80'
+                          : 'text-[#5C6358] neo:text-[#626A66]'
                       }`}
                     >
                       {item.sublabel}
@@ -195,7 +195,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
 
                   {/* Active Indicator Pill */}
                   {item.active && (
-                    <span className="w-2 h-2 rounded-full bg-[#123D32] dark:bg-[#4CA7A1] shrink-0" />
+                    <span className="w-1.5 h-1.5 neo:w-2 neo:h-2 rounded-full bg-[#013E37] neo:bg-[#123D32] shrink-0" />
                   )}
                 </>
               );
@@ -235,8 +235,8 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
           </div>
 
           {/* Student Dashboard & Admin Navigation */}
-          <div className="space-y-1.5 pt-2.5 border-t-2 border-[#171717]/15 dark:border-[#1F5F63]">
-            <p className="px-2 text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-[#123D32] dark:text-[#A6D6C9] mb-1.5">
+          <div className="space-y-1.5 pt-3 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717]/15">
+            <p className="px-2 text-[10px] font-semibold neo:font-extrabold uppercase tracking-[0.14em] text-[#5C6358] neo:text-[#123D32] mb-2">
               Ruang Siswa
             </p>
 
@@ -250,30 +250,30 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                   openAuthModal('login');
                 }
               }}
-              className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left transition-all duration-150 cursor-pointer group border-2 ${
+              className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left transition-all duration-150 cursor-pointer group border neo:rounded-md neo:border-2 ${
                 isStudentDashboardActive
-                  ? 'bg-[#D6AD52] text-[#171717] font-extrabold border-[#171717] dark:bg-[#1F5F63] dark:text-[#CEFEF1] dark:border-[#4CA7A1] shadow-[2px_2px_0px_#171717] dark:shadow-[2px_2px_0px_#001722]'
-                  : 'bg-white dark:bg-[#0D2B36] hover:bg-[#EFE5D2] dark:hover:bg-[#1F5F63] text-[#171717] dark:text-[#A6D6C9] dark:hover:text-[#CEFEF1] border-[#171717]/35 dark:border-[#4CA7A1]'
+                  ? 'bg-[#FFEFB3]/70 text-[#013E37] font-semibold border-[#D6AD52]/70 shadow-2xs neo:bg-[#D6AD52] neo:text-[#171717] neo:font-extrabold neo:border-[#171717] neo:shadow-[2px_2px_0px_#171717]'
+                  : 'bg-[#FFFDF7] hover:bg-[#FAF7F0] text-[#182C25] border-transparent hover:border-[#E6DEC8] neo:bg-white neo:hover:bg-[#EFE5D2] neo:text-[#171717] neo:border-[#171717]/35'
               }`}
             >
               <div
-                className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 border-[1.5px] ${
+                className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 border ${
                   isStudentDashboardActive
-                    ? 'bg-[#123D32] text-[#D6AD52] border-[#171717] dark:bg-[#4CA7A1] dark:text-[#001722] dark:border-[#CEFEF1]'
-                    : 'bg-[#EFE5D2] dark:bg-[#001722] text-[#123D32] dark:text-[#A6D6C9] border-[#171717]/25 dark:border-[#4CA7A1]'
+                    ? 'bg-[#013E37] text-[#FFEFB3] border-[#013E37] neo:bg-[#123D32] neo:text-[#D6AD52] neo:border-[1.5px] neo:border-[#171717]'
+                    : 'bg-[#FAF7F0] text-[#013E37] border-[#E6DEC8] neo:bg-[#EFE5D2] neo:text-[#123D32] neo:border-[1.5px] neo:border-[#171717]/25'
                 }`}
               >
                 <GraduationCap className="w-3.5 h-3.5" />
               </div>
               <div className="overflow-hidden flex-1">
-                <p className="text-xs font-extrabold truncate leading-tight">
+                <p className="text-xs font-semibold neo:font-extrabold truncate leading-tight">
                   Dashboard Siswa
                 </p>
                 <p
-                  className={`text-[10px] truncate mt-0.5 font-semibold ${
+                  className={`text-[10px] truncate mt-0.5 font-medium neo:font-semibold ${
                     isStudentDashboardActive
-                      ? 'text-[#171717]/80 dark:text-[#A6D6C9]'
-                      : 'text-[#626A66] dark:text-[#A6D6C9]/85'
+                      ? 'text-[#123D32] neo:text-[#171717]/80'
+                      : 'text-[#5C6358] neo:text-[#626A66]'
                   }`}
                 >
                   {user ? 'Progres, Nilai & Sertifikat' : 'Masuk untuk Melihat Progres'}
@@ -286,30 +286,30 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                 type="button"
                 data-testid="nav-admin-dashboard"
                 onClick={() => handleNavClick('admin-dashboard')}
-                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left transition-all duration-150 cursor-pointer group border-2 ${
+                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left transition-all duration-150 cursor-pointer group border neo:rounded-md neo:border-2 ${
                   isAdminDashboardActive
-                    ? 'bg-[#D6AD52] text-[#171717] font-extrabold border-[#171717] dark:bg-[#1F5F63] dark:text-[#CEFEF1] dark:border-[#4CA7A1] shadow-[2px_2px_0px_#171717] dark:shadow-[2px_2px_0px_#001722]'
-                    : 'bg-white dark:bg-[#0D2B36] hover:bg-[#EFE5D2] dark:hover:bg-[#1F5F63] text-[#123D32] dark:text-[#A6D6C9] dark:hover:text-[#CEFEF1] border-[#171717]/35 dark:border-[#4CA7A1]'
+                    ? 'bg-[#FFEFB3]/70 text-[#013E37] font-semibold border-[#D6AD52]/70 shadow-2xs neo:bg-[#D6AD52] neo:text-[#171717] neo:font-extrabold neo:border-[#171717] neo:shadow-[2px_2px_0px_#171717]'
+                    : 'bg-[#FFFDF7] hover:bg-[#FAF7F0] text-[#013E37] border-transparent hover:border-[#E6DEC8] neo:bg-white neo:hover:bg-[#EFE5D2] neo:text-[#123D32] neo:border-[#171717]/35'
                 }`}
               >
                 <div
-                  className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 border-[1.5px] ${
+                  className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 border ${
                     isAdminDashboardActive
-                      ? 'bg-[#123D32] text-[#D6AD52] border-[#171717] dark:bg-[#4CA7A1] dark:text-[#001722] dark:border-[#CEFEF1]'
-                      : 'bg-[#EFE5D2] dark:bg-[#001722] text-[#123D32] dark:text-[#A6D6C9] border-[#171717]/25 dark:border-[#4CA7A1]'
+                      ? 'bg-[#013E37] text-[#FFEFB3] border-[#013E37] neo:bg-[#123D32] neo:text-[#D6AD52] neo:border-[1.5px] neo:border-[#171717]'
+                      : 'bg-[#FAF7F0] text-[#013E37] border-[#E6DEC8] neo:bg-[#EFE5D2] neo:text-[#123D32] neo:border-[1.5px] neo:border-[#171717]/25'
                   }`}
                 >
                   <ShieldAlert className="w-3.5 h-3.5" />
                 </div>
                 <div className="overflow-hidden flex-1">
-                  <p className="text-xs font-extrabold truncate leading-tight">
+                  <p className="text-xs font-semibold neo:font-extrabold truncate leading-tight">
                     Admin Panel
                   </p>
                   <p
-                    className={`text-[10px] truncate mt-0.5 font-semibold ${
+                    className={`text-[10px] truncate mt-0.5 font-medium neo:font-semibold ${
                       isAdminDashboardActive
-                        ? 'text-[#171717]/80 dark:text-[#A6D6C9]'
-                        : 'text-[#626A66] dark:text-[#A6D6C9]/85'
+                        ? 'text-[#123D32] neo:text-[#171717]/80'
+                        : 'text-[#5C6358] neo:text-[#626A66]'
                     }`}
                   >
                     Kelola Materi &amp; Artikel
@@ -320,17 +320,17 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
           </div>
 
           {/* Callout Quote Card & Welcome Info */}
-          <div className="mt-3 p-3.5 rounded-md bg-[#E5EEE7] dark:bg-[#1F5F63] border-2 border-[#171717] dark:border-[#4CA7A1] shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722] space-y-1.5 text-[#171717] dark:text-[#CEFEF1]">
-            <div className="flex items-center justify-between text-[#123D32] dark:text-[#CEFEF1] text-[10px] font-extrabold uppercase tracking-wider">
+          <div className="mt-3 p-3.5 rounded-xl bg-[#FAF7F0] border border-[#E6DEC8] shadow-2xs neo:rounded-md neo:bg-[#E5EEE7] neo:border-2 neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717] space-y-1.5 text-[#182C25] neo:text-[#171717]">
+            <div className="flex items-center justify-between text-[#013E37] neo:text-[#123D32] text-[10px] font-bold neo:font-extrabold uppercase tracking-wider">
               <span className="flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#D6AD52] neo:text-[#123D32]" />
                 <span>Majelis Ilmu</span>
               </span>
               {onOpenWelcomeModal && (
                 <button
                   type="button"
                   onClick={onOpenWelcomeModal}
-                  className="hover:underline flex items-center gap-0.5 cursor-pointer text-[#123D32] dark:text-[#A6D6C9]"
+                  className="hover:underline flex items-center gap-0.5 cursor-pointer text-[#013E37] neo:text-[#123D32]"
                   title="Tentang Platform"
                 >
                   <Info className="w-3 h-3" />
@@ -338,19 +338,19 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                 </button>
               )}
             </div>
-            <p className="font-amiri text-base text-[#123D32] dark:text-[#CEFEF1] leading-relaxed text-right" dir="rtl">
+            <p className="font-amiri text-base text-[#013E37] neo:text-[#123D32] leading-relaxed text-right" dir="rtl">
               مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا
             </p>
-            <p className="text-[11px] text-[#626A66] dark:text-[#A6D6C9] leading-snug font-medium">
+            <p className="text-[11px] text-[#5C6358] neo:text-[#626A66] leading-snug font-medium">
               Pelajari matan ilmiah, simak video syarah, dan uji pemahaman secara bertahap.
             </p>
           </div>
         </div>
 
         {/* Bottom Platform Identity Footer (duplicate collapse button removed) */}
-        <div className="p-3 border-t-2 border-[#171717] dark:border-[#1F5F63] bg-[#EFE5D2] dark:bg-[#001722] shrink-0">
+        <div className="p-3 border-t border-[#E6DEC8] bg-[#FAF7F0] neo:border-t-2 neo:border-[#171717] neo:bg-[#EFE5D2] shrink-0">
           <div className="text-center py-1">
-            <p className="text-[10px] font-bold text-[#626A66] dark:text-[#A6D6C9]">
+            <p className="text-[10px] font-medium neo:font-bold text-[#5C6358] neo:text-[#626A66]">
               Dars with Osama • Platform Ilmu Syar'i
             </p>
           </div>

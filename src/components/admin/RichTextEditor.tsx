@@ -118,17 +118,17 @@ function sanitizeAndLinkifyHtml(rawHtml: string): string {
     }
 
     doc.querySelectorAll('table').forEach(el => {
-      el.className = 'w-full min-w-[580px] border-collapse border-2 border-[#171717] dark:border-[#454B5E] text-xs sm:text-sm my-0';
+      el.className = 'w-full min-w-[580px] border-collapse border border-[#D9CEB4] neo:border-2 neo:border-[#171717] text-xs sm:text-sm my-0';
       const parent = el.parentElement;
       if (!parent?.classList.contains('table-responsive-wrapper') && !parent?.classList.contains('overflow-x-auto')) {
         const wrapper = doc.createElement('div');
-        wrapper.className = 'table-responsive-wrapper w-full overflow-x-auto my-4 max-w-full rounded-md border-2 border-[#171717] dark:border-[#454B5E] shadow-xs';
+        wrapper.className = 'table-responsive-wrapper w-full overflow-x-auto my-4 max-w-full rounded-lg neo:rounded-md border border-[#E6DEC8] neo:border-2 neo:border-[#171717] shadow-xs';
         el.parentNode?.insertBefore(wrapper, el);
         wrapper.appendChild(el);
       }
     });
     doc.querySelectorAll('td, th').forEach(el => {
-      el.classList.add('border', 'border-[#171717]', 'p-2');
+      el.classList.add('border', 'border-[#D9CEB4]', 'neo:border-[#171717]', 'p-2');
     });
 
     return sanitizeRichTextHtml(doc.body.innerHTML);
@@ -208,20 +208,20 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
         // 3. Build section container with visual boundaries
         const isRingkas = type === 'ringkas';
         const label = isRingkas ? 'RINGKAS' : 'MENDETAIL';
-        const borderClass = isRingkas ? 'border-[#123D32]' : 'border-[#D6AD52]';
-        const bgClass = isRingkas ? 'bg-[#FAF7F0] dark:bg-[#102C2B]' : 'bg-[#FDFBF7] dark:bg-[#16263D]';
-        const shadowClass = isRingkas ? 'shadow-[3px_3px_0px_#123D32]' : 'shadow-[3px_3px_0px_#D6AD52]';
-        const badgeHeaderBg = isRingkas ? 'bg-[#123D32] text-[#D6AD52]' : 'bg-[#D6AD52] text-[#171717]';
+        const borderClass = isRingkas ? 'border-[#013E37] neo:border-[#123D32]' : 'border-[#D6AD52] neo:border-[#D6AD52]';
+        const bgClass = isRingkas ? 'bg-[#FAF7F0] neo:bg-[#FAF7F0]' : 'bg-[#FFFDF7] neo:bg-[#FDFBF7]';
+        const shadowClass = isRingkas ? 'shadow-xs neo:shadow-[3px_3px_0px_#123D32]' : 'shadow-xs neo:shadow-[3px_3px_0px_#D6AD52]';
+        const badgeHeaderBg = isRingkas ? 'bg-[#013E37] text-[#FFFDF7] neo:bg-[#123D32] neo:text-[#D6AD52]' : 'bg-[#FFEFB3] text-[#013E37] neo:bg-[#D6AD52] neo:text-[#171717]';
 
         const sectionEl = document.createElement('section');
         sectionEl.setAttribute('data-qa-section', type);
-        sectionEl.className = `dars-qa-marked-section ${type} my-4 p-3.5 sm:p-4 rounded-md border-2 ${borderClass} ${bgClass} text-[#171717] dark:text-[#CEFEF1] ${shadowClass} transition-all`;
+        sectionEl.className = `dars-qa-marked-section ${type} my-4 p-3.5 sm:p-4 rounded-xl neo:rounded-md border neo:border-2 ${borderClass} ${bgClass} text-[#182C25] neo:text-[#171717] ${shadowClass} transition-all`;
 
         // Header boundary
         const headerEl = document.createElement('div');
         headerEl.setAttribute('contenteditable', 'false');
         headerEl.setAttribute('data-qa-boundary', 'start');
-        headerEl.className = `dars-qa-boundary-start select-none py-1.5 px-3 mb-2 rounded text-[11px] font-extrabold uppercase tracking-wider flex items-center justify-between border ${badgeHeaderBg} border-[#171717]`;
+        headerEl.className = `dars-qa-boundary-start select-none py-1.5 px-3 mb-2 rounded-lg neo:rounded text-[11px] font-bold neo:font-extrabold uppercase tracking-wider flex items-center justify-between border ${badgeHeaderBg} border-[#D9CEB4] neo:border-[#171717]`;
         headerEl.innerHTML = `<span>📌 [AWAL JAWABAN ${label}]</span><span class="text-[9px] font-mono opacity-80">Batas Visual Editor</span>`;
 
         // Body container
@@ -234,7 +234,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
         const footerEl = document.createElement('div');
         footerEl.setAttribute('contenteditable', 'false');
         footerEl.setAttribute('data-qa-boundary', 'end');
-        footerEl.className = `dars-qa-boundary-end select-none py-1.5 px-3 mt-2 rounded text-[11px] font-extrabold uppercase tracking-wider flex items-center justify-between border ${badgeHeaderBg} border-[#171717]`;
+        footerEl.className = `dars-qa-boundary-end select-none py-1.5 px-3 mt-2 rounded-lg neo:rounded text-[11px] font-bold neo:font-extrabold uppercase tracking-wider flex items-center justify-between border ${badgeHeaderBg} border-[#D9CEB4] neo:border-[#171717]`;
         footerEl.innerHTML = `<span>🏁 [AKHIR JAWABAN ${label}]</span><span class="text-[9px] font-mono opacity-80">Batas Akhir</span>`;
 
         sectionEl.appendChild(headerEl);
@@ -675,7 +675,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
               anchor.href = safeHref;
               anchor.target = '_blank';
               anchor.rel = 'noopener noreferrer';
-              anchor.className = 'text-[#06251D] dark:text-[#D9AC45] underline font-bold hover:opacity-80';
+              anchor.className = 'text-[#013E37] neo:text-[#06251D] underline font-bold hover:opacity-80';
               anchor.textContent = rawUrl;
 
               range.deleteContents();
@@ -736,7 +736,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
       activeLinkElement.href = safeHref;
       activeLinkElement.target = '_blank';
       activeLinkElement.rel = 'noopener noreferrer';
-      activeLinkElement.className = 'text-[#06251D] dark:text-[#D9AC45] underline font-bold hover:opacity-80';
+      activeLinkElement.className = 'text-[#013E37] neo:text-[#06251D] underline font-bold hover:opacity-80';
       if (linkText.trim()) {
         activeLinkElement.textContent = linkText.trim();
       }
@@ -745,7 +745,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
       const sel = window.getSelection();
       const currentSelectedText = sel ? sel.toString().trim() : '';
       const label = linkText.trim() || currentSelectedText || safeHref;
-      const anchorHtml = `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="text-[#06251D] dark:text-[#D9AC45] underline font-bold hover:opacity-80">${escapeHtml(label)}</a>`;
+      const anchorHtml = `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="text-[#013E37] neo:text-[#06251D] underline font-bold hover:opacity-80">${escapeHtml(label)}</a>`;
       document.execCommand('insertHTML', false, anchorHtml);
       emitChange();
     }
@@ -778,7 +778,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
       const directSrc = isDrive && fileId ? resolveDisplayImageUrl(trimmedUrl) : trimmedUrl;
       const driveAttrs = isDrive && fileId ? ` data-drive-id="${fileId}" data-original-src="${escapeHtml(trimmedUrl)}"` : '';
 
-      const imgHtml = `<figure class="my-6 max-w-full"><img src="${escapeHtml(directSrc)}"${driveAttrs} alt="${safeCaption || 'Gambar Artikel'}" class="w-full h-auto max-w-full rounded-lg border-2 border-[#171717] dark:border-[#4CA7A1]" loading="lazy" />${safeCaption ? `<figcaption class="text-center text-xs text-[#171717]/70 dark:text-[#F8F3E8]/70 mt-2 font-bold">${safeCaption}</figcaption>` : ''}</figure><p><br></p>`;
+      const imgHtml = `<figure class="my-6 max-w-full"><img src="${escapeHtml(directSrc)}"${driveAttrs} alt="${safeCaption || 'Gambar Artikel'}" class="w-full h-auto max-w-full rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717]" loading="lazy" />${safeCaption ? `<figcaption class="text-center text-xs text-[#5C6358] neo:text-[#171717]/70 mt-2 font-semibold neo:font-bold">${safeCaption}</figcaption>` : ''}</figure><p><br></p>`;
       execCommand('insertHTML', imgHtml);
       setImageUrl('');
       setImageCaption('');
@@ -825,7 +825,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
     if (tableHeader) {
       let ths = '';
       for (let c = 1; c <= colsCount; c++) {
-        ths += `<th class="border-2 border-[#171717] dark:border-[#B8E8D8] px-2.5 py-1.5 sm:px-3 sm:py-2 font-extrabold text-left bg-[#FAF7F0] dark:bg-[#214743] text-[#171717] dark:text-[#F0F7F5]">Judul Kolom ${c}</th>`;
+        ths += `<th class="border border-[#D9CEB4] neo:border-2 neo:border-[#171717] px-2.5 py-1.5 sm:px-3 sm:py-2 font-bold neo:font-extrabold text-left bg-[#FAF7F0] neo:bg-[#FAF7F0] text-[#182C25] neo:text-[#171717]">Judul Kolom ${c}</th>`;
       }
       headerHtml = `<thead><tr>${ths}</tr></thead>`;
     }
@@ -834,12 +834,12 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
     for (let r = 1; r <= rowsCount; r++) {
       let tds = '';
       for (let c = 1; c <= colsCount; c++) {
-        tds += `<td class="border-2 border-[#171717] dark:border-[#B8E8D8] px-2.5 py-1.5 sm:px-3 sm:py-2 text-[#171717] dark:text-[#F0F7F5]">Baris ${r}, Kolom ${c}</td>`;
+        tds += `<td class="border border-[#D9CEB4] neo:border-2 neo:border-[#171717] px-2.5 py-1.5 sm:px-3 sm:py-2 text-[#182C25] neo:text-[#171717]">Baris ${r}, Kolom ${c}</td>`;
       }
       tbodyRows += `<tr>${tds}</tr>`;
     }
 
-    const tableHtml = `<div class="table-responsive-wrapper w-full overflow-x-auto my-4"><table class="w-full border-collapse border-2 border-[#171717] dark:border-[#B8E8D8] text-xs sm:text-sm">${headerHtml}<tbody>${tbodyRows}</tbody></table></div><p><br></p>`;
+    const tableHtml = `<div class="table-responsive-wrapper w-full overflow-x-auto my-4"><table class="w-full border-collapse border border-[#D9CEB4] neo:border-2 neo:border-[#171717] text-xs sm:text-sm">${headerHtml}<tbody>${tbodyRows}</tbody></table></div><p><br></p>`;
     execCommand('insertHTML', tableHtml);
     setShowTableModal(false);
   };
@@ -854,7 +854,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
     const newTr = document.createElement('tr');
     for (let i = 0; i < colsCount; i++) {
       const td = document.createElement('td');
-      td.className = 'border-2 border-[#171717] dark:border-[#B8E8D8] px-2.5 py-1.5 sm:px-3 sm:py-2';
+      td.className = 'border border-[#D9CEB4] neo:border-2 neo:border-[#171717] px-2.5 py-1.5 sm:px-3 sm:py-2';
       td.innerHTML = 'Data Baru';
       newTr.appendChild(td);
     }
@@ -877,7 +877,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
     rows.forEach(tr => {
       const isHeader = tr.parentNode?.nodeName === 'THEAD' || tr.querySelector('th');
       const newCell = document.createElement(isHeader ? 'th' : 'td');
-      newCell.className = 'border-2 border-[#171717] dark:border-[#B8E8D8] px-2.5 py-1.5 sm:px-3 sm:py-2 font-bold';
+      newCell.className = 'border border-[#D9CEB4] neo:border-2 neo:border-[#171717] px-2.5 py-1.5 sm:px-3 sm:py-2 font-bold';
       newCell.innerHTML = isHeader ? 'Kolom Baru' : 'Data Baru';
 
       const targetCell = tr.children[colIndex];
@@ -930,7 +930,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
   };
 
   const insertArabicBlock = () => {
-    const arabicHtml = `<div class="my-4 p-4 bg-[#FAF7F0] dark:bg-[#214743] rounded-md border-2 border-[#171717] dark:border-[#B8E8D8] text-right font-amiri text-xl text-[#171717] dark:text-[#F0F7F5] leading-relaxed" dir="rtl">نَصٌّ عَرَبِيٌّ مُشَكَّلٌ هُنَا...</div><p><br></p>`;
+    const arabicHtml = `<div class="my-4 p-4 bg-[#FAF7F0] neo:bg-[#FAF7F0] rounded-xl neo:rounded-md border border-[#E6DEC8] neo:border-2 neo:border-[#171717] text-right font-amiri text-xl text-[#182C25] neo:text-[#171717] leading-relaxed" dir="rtl">نَصٌّ عَرَبِيٌّ مُشَكَّلٌ هُنَا...</div><p><br></p>`;
     execCommand('insertHTML', arabicHtml);
   };
 
@@ -980,20 +980,20 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
     handleInput();
   };
 
-  const activeBtnClass = 'bg-[#F2D98A] text-[#102C2B] border-[#171717] dark:border-[#B8E8D8] font-extrabold';
-  const inactiveBtnClass = 'bg-white dark:bg-[#193A37] text-[#171717] dark:text-[#F0F7F5] border-transparent hover:border-[#171717] dark:hover:border-[#B8E8D8]';
+  const activeBtnClass = 'bg-[#FFEFB3] text-[#013E37] border-[#D6AD52] font-bold neo:bg-[#F2D98A] neo:text-[#102C2B] neo:border-[#171717] neo:font-extrabold';
+  const inactiveBtnClass = 'bg-[#FFFDF7] text-[#182C25] border-transparent hover:bg-[#FAF7F0] hover:border-[#E6DEC8] neo:text-[#171717] neo:hover:bg-white neo:hover:border-[#171717]';
 
   return (
     <div
       className={
         workspaceMode
-          ? 'flex flex-col flex-1 min-h-0 bg-white dark:bg-[#0D2520] transition-colors'
-          : 'border-2 border-[#171717] dark:border-[#B8E8D8] rounded-md overflow-hidden bg-white dark:bg-[#193A37] transition-colors shadow-[4px_4px_0px_#171717] dark:shadow-[4px_4px_0px_#071918]'
+          ? 'flex flex-col flex-1 min-h-0 bg-[#FFFDF7] transition-colors'
+          : 'border border-[#E6DEC8] neo:border-2 neo:border-[#171717] rounded-xl neo:rounded-md overflow-hidden bg-[#FFFDF7] transition-colors shadow-sm neo:shadow-[4px_4px_0px_#171717]'
       }
     >
       {/* Inline Editor Error Banner */}
       {editorError && (
-        <div className="px-3 py-2 bg-[#F04438] border-b-2 border-[#171717] text-white text-xs font-bold flex items-center justify-between gap-2 shrink-0">
+        <div className="px-3 py-2 bg-[#F04438] border-b border-[#D92D20] neo:border-b-2 neo:border-[#171717] text-white text-xs font-bold flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-1.5">
             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
             <span>{editorError}</span>
@@ -1013,13 +1013,13 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
         data-testid="rich-text-editor-toolbar"
         className={
           workspaceMode
-            ? 'px-3 sm:px-5 lg:px-6 py-1.5 bg-[#FAF7F0] dark:bg-[#09211B] border-b border-[#171717]/15 dark:border-[#D9AC45]/20 flex flex-wrap items-center justify-start lg:justify-center gap-1 text-[#171717] dark:text-[#F8F3E8] shrink-0'
-            : 'p-2 bg-[#F8F3E8] dark:bg-[#06251D] border-b-2 border-[#171717] dark:border-[#D9AC45]/60 flex flex-wrap items-center gap-1.5 text-[#171717] dark:text-[#F8F3E8] shrink-0'
+            ? 'px-3 sm:px-5 lg:px-6 py-1.5 bg-[#FAF7F0] neo:bg-[#FAF7F0] border-b border-[#E6DEC8] neo:border-[#171717]/15 flex flex-wrap items-center justify-start lg:justify-center gap-1 text-[#182C25] neo:text-[#171717] shrink-0'
+            : 'p-2 bg-[#FAF7F0] neo:bg-[#F8F3E8] border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] flex flex-wrap items-center gap-1.5 text-[#182C25] neo:text-[#171717] shrink-0'
         }
       >
         {/* Font Selection Dropdown */}
-        <div className="flex items-center gap-1 pr-1.5 border-r-2 border-[#171717]/25 dark:border-[#D9AC45]/30">
-          <Type className="w-3.5 h-3.5 text-[#06251D] dark:text-[#D9AC45] shrink-0 ml-1" />
+        <div className="flex items-center gap-1 pr-1.5 border-r border-[#E6DEC8] neo:border-r-2 neo:border-[#171717]/25">
+          <Type className="w-3.5 h-3.5 text-[#013E37] neo:text-[#06251D] shrink-0 ml-1" />
           <select
             value={selectedFont}
             onChange={(e) => handleFontChange(e.target.value)}
@@ -1079,7 +1079,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
           <Heading3 className="w-4 h-4" />
         </button>
 
-        <div className="h-4 w-[2px] bg-[#171717]/20 dark:bg-[#D9AC45]/30 mx-0.5" />
+        <div className="h-4 w-px bg-[#E6DEC8] neo:w-[2px] neo:bg-[#171717]/20 mx-0.5" />
 
         {/* Inline formatting */}
         <button
@@ -1119,7 +1119,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
           <Strikethrough className="w-4 h-4" />
         </button>
 
-        <div className="h-4 w-[2px] bg-[#171717]/20 dark:bg-[#D9AC45]/30 mx-0.5" />
+        <div className="h-4 w-px bg-[#E6DEC8] neo:w-[2px] neo:bg-[#171717]/20 mx-0.5" />
 
         {/* Alignment: Left, Center, Right, Justify */}
         <button
@@ -1159,7 +1159,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
           <AlignJustify className="w-4 h-4" />
         </button>
 
-        <div className="h-4 w-[2px] bg-[#171717]/20 dark:bg-[#D9AC45]/30 mx-0.5" />
+        <div className="h-4 w-px bg-[#E6DEC8] neo:w-[2px] neo:bg-[#171717]/20 mx-0.5" />
 
         {/* Lists & Quotes */}
         <button
@@ -1192,7 +1192,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
           <Quote className="w-4 h-4" />
         </button>
 
-        <div className="h-4 w-[2px] bg-[#171717]/20 dark:bg-[#D9AC45]/30 mx-0.5" />
+        <div className="h-4 w-px bg-[#E6DEC8] neo:w-[2px] neo:bg-[#171717]/20 mx-0.5" />
 
         {/* Table Creation */}
         <button
@@ -1201,11 +1201,11 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
           className={`px-2 py-1 rounded-sm border transition flex items-center gap-1 font-extrabold text-xs cursor-pointer ${inactiveBtnClass}`}
           title="Buat Tabel Baru"
         >
-          <TableIcon className="w-4 h-4 text-[#06251D] dark:text-[#D9AC45]" />
+          <TableIcon className="w-4 h-4 text-[#013E37] neo:text-[#06251D]" />
           <span className="hidden sm:inline">Tabel</span>
         </button>
 
-        <div className="h-4 w-[2px] bg-[#171717]/20 dark:bg-[#D9AC45]/30 mx-0.5" />
+        <div className="h-4 w-px bg-[#E6DEC8] neo:w-[2px] neo:bg-[#171717]/20 mx-0.5" />
 
         {/* Media & Links */}
         <button
@@ -1237,16 +1237,16 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
           className={`p-1.5 rounded-sm border transition cursor-pointer ${inactiveBtnClass}`}
           title="Sisipkan Gambar"
         >
-          <ImageIcon className="w-4 h-4 text-[#06251D] dark:text-[#D9AC45]" />
+          <ImageIcon className="w-4 h-4 text-[#013E37] neo:text-[#06251D]" />
         </button>
 
-        <div className="h-4 w-[2px] bg-[#171717]/20 dark:bg-[#D9AC45]/30 mx-0.5" />
+        <div className="h-4 w-px bg-[#E6DEC8] neo:w-[2px] neo:bg-[#171717]/20 mx-0.5" />
 
         {/* Arabic Text Block Helper */}
         <button
           type="button"
           onClick={insertArabicBlock}
-          className="px-2 py-1 bg-[#06251D] text-[#D9AC45] border border-[#171717] rounded-sm text-xs font-extrabold hover:bg-[#0B3026] transition flex items-center gap-1 cursor-pointer"
+          className="px-2 py-1 bg-[#013E37] hover:bg-[#123D32] text-[#FFFDF7] border border-[#123D32] neo:bg-[#06251D] neo:text-[#D9AC45] neo:border-[#171717] neo:hover:bg-[#0B3026] rounded-md neo:rounded-sm text-xs font-semibold neo:font-extrabold transition flex items-center gap-1 cursor-pointer"
           title="Sisipkan Blok Teks Bahasa Arab (RTL)"
         >
           <Languages className="w-3.5 h-3.5" />
@@ -1260,7 +1260,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
             execCommand('removeFormat');
             applyBlockFormat('p');
           }}
-          className="p-1.5 bg-[#F04438] text-white border border-[#171717] rounded-sm transition ml-auto cursor-pointer"
+          className="p-1.5 bg-[#F04438] text-white border border-[#D92D20] neo:border-[#171717] rounded-sm transition ml-auto cursor-pointer"
           title="Hapus Format & Kembalikan ke Paragraf Normal"
         >
           <RotateCcw className="w-4 h-4" />
@@ -1269,15 +1269,15 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
 
       {/* Contextual Active Hyperlink Action Bar */}
       {activeLinkElement && (
-        <div className="px-3 py-1.5 bg-[#F8F3E8] dark:bg-[#06251D] border-b-2 border-[#171717] flex flex-wrap items-center justify-between gap-2 text-xs text-[#171717] dark:text-[#F8F3E8] shrink-0">
+        <div className="px-3 py-1.5 bg-[#FAF7F0] neo:bg-[#F8F3E8] border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] flex flex-wrap items-center justify-between gap-2 text-xs text-[#182C25] neo:text-[#171717] shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <LinkIcon className="w-3.5 h-3.5 text-[#06251D] dark:text-[#D9AC45] shrink-0" />
-            <span className="font-extrabold shrink-0">Tautan Aktif:</span>
+            <LinkIcon className="w-3.5 h-3.5 text-[#013E37] neo:text-[#06251D] shrink-0" />
+            <span className="font-bold neo:font-extrabold shrink-0">Tautan Aktif:</span>
             <a
               href={activeLinkElement.getAttribute('href') || '#'}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline text-[#06251D] dark:text-[#D9AC45] truncate max-w-xs sm:max-w-md inline-flex items-center gap-1 font-bold"
+              className="underline text-[#013E37] neo:text-[#06251D] truncate max-w-xs sm:max-w-md inline-flex items-center gap-1 font-bold"
             >
               <span className="truncate">{activeLinkElement.getAttribute('href')}</span>
               <ExternalLink className="w-3 h-3 shrink-0" />
@@ -1304,9 +1304,9 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
 
       {/* Contextual Table Controls Action Bar */}
       {activeTableInfo && (
-        <div className="px-3 py-2 bg-[#F8F3E8] dark:bg-[#06251D] border-b-2 border-[#171717] flex flex-wrap items-center gap-2 text-xs text-[#171717] dark:text-[#F8F3E8] shrink-0">
-          <span className="font-extrabold flex items-center gap-1 mr-1">
-            <TableIcon className="w-3.5 h-3.5 text-[#06251D] dark:text-[#D9AC45]" /> Pengeditan Tabel:
+        <div className="px-3 py-2 bg-[#FAF7F0] neo:bg-[#F8F3E8] border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] flex flex-wrap items-center gap-2 text-xs text-[#182C25] neo:text-[#171717] shrink-0">
+          <span className="font-bold neo:font-extrabold flex items-center gap-1 mr-1">
+            <TableIcon className="w-3.5 h-3.5 text-[#013E37] neo:text-[#06251D]" /> Pengeditan Tabel:
           </span>
 
           <button
@@ -1377,7 +1377,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
               editorRef.current.focus();
             }
           }}
-          className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white dark:bg-[#0D2520] cursor-text"
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FFFDF7] cursor-text"
         >
           <div className="max-w-[74ch] mx-auto w-full px-5 sm:px-10 lg:px-12 pt-6 sm:pt-9 lg:pt-11 pb-24">
             {documentHeader && (
@@ -1411,7 +1411,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
               onCopy={handleCopy}
               onPaste={handlePaste}
               style={{ minHeight }}
-              className="w-full bg-transparent border-0 shadow-none focus:outline-hidden text-[15.5px] sm:text-[17px] text-[#1C1E1D] dark:text-[#EDF4F1] leading-[1.82] prose dark:prose-invert max-w-none rich-editor-content"
+              className="w-full bg-transparent border-0 shadow-none focus:outline-hidden text-[15.5px] sm:text-[17px] text-[#182C25] neo:text-[#1C1E1D] leading-[1.82] prose max-w-none rich-editor-content"
               data-placeholder={placeholder}
             />
           </div>
@@ -1439,7 +1439,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
           onCopy={handleCopy}
           onPaste={handlePaste}
           style={{ minHeight }}
-          className="p-4 focus:outline-hidden text-sm sm:text-base text-[#171717] dark:text-[#F8F3E8] leading-relaxed max-w-none prose dark:prose-invert rich-editor-content"
+          className="p-4 focus:outline-hidden text-sm sm:text-base text-[#182C25] neo:text-[#171717] leading-relaxed max-w-none prose rich-editor-content"
           data-placeholder={placeholder}
         />
       )}
@@ -1502,11 +1502,11 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
 
       {/* Table Creation Modal */}
       {showTableModal && (
-        <div className="fixed inset-0 z-70 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
-          <div className="nb-card bg-white dark:bg-[#0B3026] p-6 w-full max-w-md space-y-5">
-            <div className="flex items-center justify-between border-b-2 border-[#171717] pb-3">
-              <h4 className="font-extrabold text-[#171717] dark:text-[#F8F3E8] text-base flex items-center gap-2">
-                <TableIcon className="w-5 h-5 text-[#06251D] dark:text-[#D9AC45]" />
+        <div className="fixed inset-0 z-70 bg-[#0B2E28]/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="nb-card bg-[#FFFDF7] p-6 w-full max-w-md space-y-5">
+            <div className="flex items-center justify-between border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] pb-3">
+              <h4 className="font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] text-base flex items-center gap-2">
+                <TableIcon className="w-5 h-5 text-[#013E37] neo:text-[#06251D]" />
                 <span>Buat Tabel Baru</span>
               </h4>
               <button type="button" onClick={() => setShowTableModal(false)} className="nb-btn nb-btn-secondary p-1">
@@ -1517,7 +1517,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                  <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                     Jumlah Baris
                   </label>
                   <input
@@ -1531,7 +1531,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
                 </div>
 
                 <div>
-                  <label className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                  <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                     Jumlah Kolom
                   </label>
                   <input
@@ -1550,15 +1550,15 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
                   type="checkbox"
                   checked={tableHeader}
                   onChange={(e) => setTableHeader(e.target.checked)}
-                  className="w-4 h-4 accent-[#06251D] rounded"
+                  className="w-4 h-4 accent-[#013E37] neo:accent-[#06251D] rounded"
                 />
-                <span className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8]">
+                <span className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717]">
                   Gunakan Baris Judul Header (Thead)
                 </span>
               </label>
             </div>
 
-            <div className="flex justify-end gap-2 pt-3 border-t-2 border-[#171717]/20">
+            <div className="flex justify-end gap-2 pt-3 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717]/20">
               <button
                 type="button"
                 onClick={() => setShowTableModal(false)}
@@ -1580,11 +1580,11 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
 
       {/* Link Modal */}
       {showLinkModal && (
-        <div className="fixed inset-0 z-70 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
-          <div className="nb-card bg-white dark:bg-[#0B3026] p-6 w-full max-w-md space-y-4">
-            <div className="flex items-center justify-between border-b-2 border-[#171717] pb-3">
-              <h4 className="font-extrabold text-[#171717] dark:text-[#F8F3E8] text-base flex items-center gap-2">
-                <LinkIcon className="w-4 h-4 text-[#06251D] dark:text-[#D9AC45]" />
+        <div className="fixed inset-0 z-70 bg-[#0B2E28]/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="nb-card bg-[#FFFDF7] p-6 w-full max-w-md space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] pb-3">
+              <h4 className="font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] text-base flex items-center gap-2">
+                <LinkIcon className="w-4 h-4 text-[#013E37] neo:text-[#06251D]" />
                 <span>Sisipkan Tautan (Hyperlink)</span>
               </h4>
               <button type="button" onClick={() => setShowLinkModal(false)} className="nb-btn nb-btn-secondary p-1">
@@ -1593,7 +1593,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
             </div>
 
             {linkModalError && (
-              <div className="p-3 rounded-md bg-[#F04438] border-2 border-[#171717] text-white text-xs font-bold flex items-center gap-2">
+              <div className="p-3 rounded-lg neo:rounded-md bg-[#F04438] border border-[#D92D20] neo:border-2 neo:border-[#171717] text-white text-xs font-bold flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{linkModalError}</span>
               </div>
@@ -1601,7 +1601,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
 
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                   Teks Tautan (Opsional)
                 </label>
                 <input
@@ -1615,7 +1615,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
               </div>
 
               <div>
-                <label className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                   Alamat URL Tautan *
                 </label>
                 <input
@@ -1629,13 +1629,13 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
                   placeholder="https://darswithosama.com"
                   className="nb-input w-full px-3.5 py-2.5 text-xs"
                 />
-                <p className="text-[11px] text-[#171717]/70 dark:text-[#F8F3E8]/70 mt-1">
+                <p className="text-[11px] text-[#5C6358] neo:text-[#171717]/70 mt-1">
                   Tips: Anda juga dapat langsung menempelkan (paste) URL ke dalam editor untuk membuatnya menjadi hyperlink otomatis.
                 </p>
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t-2 border-[#171717]/20">
+            <div className="flex justify-end gap-2 pt-2 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717]/20">
               <button
                 type="button"
                 onClick={() => setShowLinkModal(false)}
@@ -1658,10 +1658,10 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
 
       {/* Image Modal */}
       {showImageModal && (
-        <div className="fixed inset-0 z-70 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
-          <div className="nb-card bg-white dark:bg-[#0B3026] p-6 w-full max-w-md space-y-4">
-            <div className="flex items-center justify-between border-b-2 border-[#171717] pb-3">
-              <h4 className="font-extrabold text-[#171717] dark:text-[#F8F3E8] text-base">Sisipkan Gambar dalam Konten</h4>
+        <div className="fixed inset-0 z-70 bg-[#0B2E28]/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="nb-card bg-[#FFFDF7] p-6 w-full max-w-md space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] pb-3">
+              <h4 className="font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] text-base">Sisipkan Gambar dalam Konten</h4>
               <button type="button" onClick={() => setShowImageModal(false)} className="nb-btn nb-btn-secondary p-1">
                 <X className="w-4 h-4" />
               </button>
@@ -1669,29 +1669,29 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
 
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                   Unggah dari Perangkat:
                 </label>
                 <input
                   type="file"
                   accept="image/*"
                   onChange={handleFileUpload}
-                  className="w-full text-xs text-[#171717] dark:text-[#F8F3E8] file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-2 file:border-[#171717] file:text-xs file:font-extrabold file:bg-[#D9AC45] file:text-[#171717] cursor-pointer"
+                  className="w-full text-xs text-[#182C25] neo:text-[#171717] file:mr-4 file:py-2 file:px-4 file:rounded-lg neo:file:rounded-md file:border file:border-[#123D32] neo:file:border-2 neo:file:border-[#171717] file:text-xs file:font-bold neo:file:font-extrabold file:bg-[#013E37] file:text-[#FFFDF7] neo:file:bg-[#D9AC45] neo:file:text-[#171717] cursor-pointer"
                 />
                 {uploadingImage && (
                   <div className="mt-2 space-y-1">
-                    <p className="text-[10px] font-bold text-[#06251D] dark:text-[#D9AC45]">Mengunggah gambar... {uploadProgress}%</p>
-                    <div className="w-full h-2 bg-white border border-[#171717] rounded-sm overflow-hidden">
-                      <div className="h-full bg-[#D9AC45] transition-all duration-300" style={{ width: `${uploadProgress}%` }} />
+                    <p className="text-[10px] font-bold text-[#013E37] neo:text-[#06251D]">Mengunggah gambar... {uploadProgress}%</p>
+                    <div className="w-full h-2 bg-[#FAF7F0] neo:bg-white border border-[#D9CEB4] neo:border-[#171717] rounded-sm overflow-hidden">
+                      <div className="h-full bg-[#013E37] neo:bg-[#D9AC45] transition-all duration-300" style={{ width: `${uploadProgress}%` }} />
                     </div>
                   </div>
                 )}
               </div>
 
-              <div className="text-center text-xs text-[#171717]/60 dark:text-[#F8F3E8]/60 font-extrabold uppercase">atau</div>
+              <div className="text-center text-xs text-[#5C6358] neo:text-[#171717]/60 font-bold neo:font-extrabold uppercase">atau</div>
 
               <div>
-                <label className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                   Atau Masukkan Tautan / URL Gambar:
                 </label>
                 <input
@@ -1702,20 +1702,20 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
                   placeholder="https://drive.google.com/file/d/... atau https://images.unsplash.com/..."
                   className="nb-input w-full px-3.5 py-2.5 text-xs font-medium"
                 />
-                <p className="text-[11px] text-[#171717]/70 dark:text-[#F8F3E8]/70 mt-1">
+                <p className="text-[11px] text-[#5C6358] neo:text-[#171717]/70 mt-1">
                   Mendukung tautan Google Drive publik, URL hosting gambar eksternal, atau unggahan berkas.
                 </p>
                 {imageUrl && isGoogleDriveUrl(imageUrl) && (
-                  <div className="mt-2 p-2.5 rounded-md bg-[#FAF7F0] dark:bg-[#1A283C] border-2 border-[#123D32] dark:border-[#D6AD52] text-xs space-y-1 animate-fade-in">
-                    <div className="flex items-center gap-1.5 font-bold text-[#123D32] dark:text-[#D6AD52]">
+                  <div className="mt-2 p-2.5 rounded-lg neo:rounded-md bg-[#FAF7F0] neo:bg-[#FAF7F0] border border-[#D6AD52] neo:border-2 neo:border-[#123D32] text-xs space-y-1 animate-fade-in">
+                    <div className="flex items-center gap-1.5 font-bold text-[#013E37] neo:text-[#123D32]">
                       <span>✓ Tautan Google Drive Terdeteksi</span>
                       {extractGoogleDriveFileId(imageUrl) && (
-                        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-[#102C2B] border border-[#171717]">
+                        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white border border-[#D9CEB4] neo:border-[#171717]">
                           ID: {extractGoogleDriveFileId(imageUrl)}
                         </span>
                       )}
                     </div>
-                    <p className="text-[10px] text-[#525855] dark:text-[#A6D6C9] leading-tight">
+                    <p className="text-[10px] text-[#5C6358] neo:text-[#525855] leading-tight">
                       Sistem akan mengonversi URL preview Drive menjadi sumber gambar berkualitas tinggi secara otomatis. Pastikan setelan berbagi di Google Drive telah diatur ke: <strong>&quot;Siapa saja yang memiliki link&quot;</strong>.
                     </p>
                     {extractGoogleDriveFileId(imageUrl) && (
@@ -1724,7 +1724,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
                           href={getGoogleDriveViewerUrl(imageUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[10px] font-bold text-[#123D32] dark:text-[#D6AD52] underline hover:opacity-80"
+                          className="inline-flex items-center gap-1 text-[10px] font-bold text-[#013E37] neo:text-[#123D32] underline hover:opacity-80"
                         >
                           Buka berkas di Google Drive ↗
                         </a>
@@ -1735,7 +1735,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
               </div>
 
               <div>
-                <label className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                   Keterangan Gambar (Caption):
                 </label>
                 <input
@@ -1750,10 +1750,10 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
 
               {imageUrl && (
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-bold text-[#171717]/80 dark:text-[#F8F3E8]/80 block">
+                  <span className="text-[11px] font-bold text-[#5C6358] neo:text-[#171717]/80 block">
                     Pratinjau Tampilan Gambar:
                   </span>
-                  <div className="aspect-video w-full rounded-md bg-white dark:bg-[#0D1520] overflow-hidden border-2 border-[#171717] relative">
+                  <div className="aspect-video w-full rounded-xl neo:rounded-md bg-[#FAF7F0] neo:bg-white overflow-hidden border border-[#E6DEC8] neo:border-2 neo:border-[#171717] relative">
                     <ResilientGoogleDriveImage
                       src={imageUrl}
                       alt={imageCaption || 'Pratinjau Gambar'}
@@ -1767,7 +1767,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, RichTextEditor
               )}
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t-2 border-[#171717]/20">
+            <div className="flex justify-end gap-2 pt-2 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717]/20">
               <button
                 type="button"
                 onClick={() => setShowImageModal(false)}

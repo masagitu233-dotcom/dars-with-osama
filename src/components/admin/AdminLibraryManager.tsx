@@ -471,25 +471,25 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
       data-testid="admin-library-collection-type-selector"
       className={
         compact
-          ? 'flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-[#171717]/10 dark:border-white/10'
-          : 'p-5 sm:p-6 bg-white dark:bg-[#0E2B24] rounded-lg border-2 border-[#171717] dark:border-[#D9AC45]/45 space-y-3'
+          ? 'flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-[#E6DEC8] neo:border-[#171717]/10'
+          : 'p-5 sm:p-6 bg-[#FFFDF7] rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717] space-y-3'
       }
     >
       {compact ? (
         <>
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#525855] dark:text-[#A6D6C9]">
+          <span className="text-[11px] font-bold neo:font-extrabold uppercase tracking-wider text-[#5C6358] neo:text-[#525855]">
             Jenis Koleksi:
           </span>
-          <div className="inline-flex p-0.5 bg-[#FAF7F0] dark:bg-[#09211B] border-2 border-[#171717] dark:border-[#D9AC45]/50 rounded-md gap-1">
+          <div className="inline-flex p-0.5 bg-[#FAF7F0] neo:bg-[#FAF7F0] border border-[#E6DEC8] neo:border-2 neo:border-[#171717] rounded-lg neo:rounded-md gap-1">
             <button
               type="button"
               data-testid="admin-library-type-single-quick"
               disabled={isCollectionTypeLocked}
               onClick={() => handleSwitchCollectionType('single')}
-              className={`px-2.5 py-1 rounded text-[11px] font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer disabled:opacity-50 ${
+              className={`px-2.5 py-1 rounded-md neo:rounded text-[11px] font-bold neo:font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer disabled:opacity-50 ${
                 !isFormMultiVolume
-                  ? 'bg-[#123D32] text-[#FAF7F0] dark:bg-[#D9AC45] dark:text-[#171717]'
-                  : 'text-[#525855] dark:text-[#A6D6C9] hover:text-[#171717]'
+                  ? 'bg-[#013E37] text-[#FFFDF7] neo:bg-[#123D32] neo:text-[#FAF7F0]'
+                  : 'text-[#5C6358] hover:text-[#182C25] neo:text-[#525855] neo:hover:text-[#171717]'
               }`}
             >
               <BookOpen className="w-3 h-3" />
@@ -500,10 +500,10 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
               data-testid="admin-library-type-multivolume-quick"
               disabled={isCollectionTypeLocked}
               onClick={() => handleSwitchCollectionType('multi_volume')}
-              className={`px-2.5 py-1 rounded text-[11px] font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer disabled:opacity-50 ${
+              className={`px-2.5 py-1 rounded-md neo:rounded text-[11px] font-bold neo:font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer disabled:opacity-50 ${
                 isFormMultiVolume
-                  ? 'bg-[#123D32] text-[#FAF7F0] dark:bg-[#D9AC45] dark:text-[#171717]'
-                  : 'text-[#525855] dark:text-[#A6D6C9] hover:text-[#171717]'
+                  ? 'bg-[#013E37] text-[#FFFDF7] neo:bg-[#123D32] neo:text-[#FAF7F0]'
+                  : 'text-[#5C6358] hover:text-[#182C25] neo:text-[#525855] neo:hover:text-[#171717]'
               }`}
             >
               <Layers className="w-3 h-3" />
@@ -514,11 +514,11 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
       ) : (
         <>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label className="text-sm font-extrabold text-[#171717] dark:text-[#F8F3E8] block">
+            <label className="text-sm font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block">
               Jenis Koleksi Buku *
             </label>
             {isCollectionTypeLocked && (
-              <span className="text-[11px] font-bold text-[#9A3412] dark:text-[#FCD34D]">
+              <span className="text-[11px] font-bold text-[#9A3412]">
                 Terkunci karena buku ini sudah memiliki jilid.
               </span>
             )}
@@ -529,19 +529,19 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
               data-testid="admin-library-type-single"
               disabled={isCollectionTypeLocked}
               onClick={() => handleSwitchCollectionType('single')}
-              className={`p-3.5 rounded-lg border-2 text-left transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+              className={`p-3.5 rounded-xl neo:rounded-lg border neo:border-2 text-left transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                 !isFormMultiVolume
-                  ? 'bg-[#123D32] text-[#FAF7F0] border-[#171717] shadow-[3px_3px_0px_#171717]'
-                  : 'bg-[#FAF7F0] dark:bg-[#0D2B36] text-[#171717] dark:text-[#CEFEF1] border-[#171717]/40 dark:border-[#4CA7A1]/50'
+                  ? 'bg-[#013E37] text-[#FFFDF7] border-[#123D32] shadow-sm neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717]'
+                  : 'bg-[#FAF7F0] text-[#182C25] border-[#E6DEC8] neo:bg-[#FAF7F0] neo:text-[#171717] neo:border-[#171717]/40'
               }`}
             >
-              <div className="flex items-center gap-2 font-extrabold text-xs">
+              <div className="flex items-center gap-2 font-bold neo:font-extrabold text-xs">
                 <BookOpen className="w-4 h-4 shrink-0" />
                 <span>Buku Biasa (Tunggal / Tidak Berjilid)</span>
               </div>
               <p
                 className={`text-[11px] mt-1 leading-snug ${
-                  !isFormMultiVolume ? 'text-[#FAF7F0]/85' : 'text-[#525855] dark:text-[#A6D6C9]'
+                  !isFormMultiVolume ? 'text-[#FFFDF7]/85 neo:text-[#FAF7F0]/85' : 'text-[#5C6358] neo:text-[#525855]'
                 }`}
               >
                 Satu kitab utuh dengan naskah editor internal atau satu tautan Google Drive.
@@ -553,19 +553,19 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
               data-testid="admin-library-type-multivolume"
               disabled={isCollectionTypeLocked}
               onClick={() => handleSwitchCollectionType('multi_volume')}
-              className={`p-3.5 rounded-lg border-2 text-left transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+              className={`p-3.5 rounded-xl neo:rounded-lg border neo:border-2 text-left transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                 isFormMultiVolume
-                  ? 'bg-[#123D32] text-[#FAF7F0] border-[#171717] shadow-[3px_3px_0px_#171717]'
-                  : 'bg-[#FAF7F0] dark:bg-[#0D2B36] text-[#171717] dark:text-[#CEFEF1] border-[#171717]/40 dark:border-[#4CA7A1]/50'
+                  ? 'bg-[#013E37] text-[#FFFDF7] border-[#123D32] shadow-sm neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717]'
+                  : 'bg-[#FAF7F0] text-[#182C25] border-[#E6DEC8] neo:bg-[#FAF7F0] neo:text-[#171717] neo:border-[#171717]/40'
               }`}
             >
-              <div className="flex items-center gap-2 font-extrabold text-xs">
+              <div className="flex items-center gap-2 font-bold neo:font-extrabold text-xs">
                 <Layers className="w-4 h-4 shrink-0" />
                 <span>Buku Berjilid (Multi-Jilid)</span>
               </div>
               <p
                 className={`text-[11px] mt-1 leading-snug ${
-                  isFormMultiVolume ? 'text-[#FAF7F0]/85' : 'text-[#525855] dark:text-[#A6D6C9]'
+                  isFormMultiVolume ? 'text-[#FFFDF7]/85 neo:text-[#FAF7F0]/85' : 'text-[#5C6358] neo:text-[#525855]'
                 }`}
               >
                 Satu sampul utama bersama untuk banyak jilid. Tiap jilid punya judul &amp; sumber sendiri (Internal atau Google Drive).
@@ -592,10 +592,10 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
       {/* FEEDBACK BANNER */}
       {feedback && (
         <div
-          className={`p-4 rounded-md border-2 border-[#171717] shadow-[4px_4px_0px_#171717] text-xs sm:text-sm font-bold flex items-center justify-between gap-3 animate-fade-in ${
+          className={`p-4 rounded-xl neo:rounded-md border neo:border-2 text-xs sm:text-sm font-semibold neo:font-bold flex items-center justify-between gap-3 animate-fade-in shadow-xs neo:shadow-[4px_4px_0px_#171717] ${
             feedback.type === 'success'
-              ? 'bg-[#D9AC45] text-[#171717]'
-              : 'bg-[#F04438] text-white'
+              ? 'bg-[#FFEFB3] text-[#013E37] border-[#D6AD52] neo:bg-[#D9AC45] neo:text-[#171717] neo:border-[#171717]'
+              : 'bg-[#F04438] text-white border-[#D92D20] neo:border-[#171717]'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -622,17 +622,17 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
         <div
           data-testid="admin-library-visit-stats"
           data-aos="fade-up"
-          className="nb-card bg-white dark:bg-[#0D2B36] p-5 flex items-center justify-between gap-3"
+          className="nb-card bg-[#FFFDF7] p-5 flex items-center justify-between gap-3"
         >
           <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#171717] dark:text-[#CEFEF1] flex items-center gap-1.5">
-              <BarChart2 className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1]" />
+            <p className="text-[11px] font-bold neo:font-extrabold uppercase tracking-wider text-[#182C25] neo:text-[#171717] flex items-center gap-1.5">
+              <BarChart2 className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" />
               <span>Total Kunjungan Library</span>
             </p>
-            <p className="text-3xl font-extrabold font-serif-brand mt-1.5 tabular-nums text-[#171717] dark:text-[#FFFFFF]">
+            <p className="text-3xl font-extrabold font-serif-brand mt-1.5 tabular-nums text-[#182C25] neo:text-[#171717]">
               {(visitStats?.totalVisits || 0).toLocaleString('id-ID')}
             </p>
-            <p className="text-[10px] font-semibold text-[#374151] dark:text-[#A6D6C9] mt-1">
+            <p className="text-[10px] font-semibold text-[#5C6358] neo:text-[#374151] mt-1">
               Statistik pengunjung publik (khusus admin)
             </p>
           </div>
@@ -641,47 +641,47 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
             onClick={handleRefreshStatsClick}
             disabled={refreshingStats}
             title="Segarkan statistik kunjungan Library"
-            className="p-2 rounded-md bg-[#FAF7F0] hover:bg-[#EFE5D2] dark:bg-[#1F5F63] dark:hover:bg-[#287A7F] border-2 border-[#171717] dark:border-[#4CA7A1] text-[#171717] dark:text-[#CEFEF1] cursor-pointer transition shrink-0"
+            className="p-2 rounded-lg neo:rounded-md bg-[#FAF7F0] hover:bg-[#FFEFB3] neo:bg-[#FAF7F0] neo:hover:bg-[#EFE5D2] border border-[#D9CEB4] neo:border-2 neo:border-[#171717] text-[#182C25] neo:text-[#171717] cursor-pointer transition shrink-0"
           >
             <RefreshCw className={`w-4 h-4 ${refreshingStats ? 'animate-spin' : ''}`} />
           </button>
         </div>
 
         {/* Koleksi Terbit */}
-        <div data-aos="fade-up" data-aos-delay="50" className="nb-card bg-white dark:bg-[#0D2B36] p-5">
-          <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#525855] dark:text-[#A6D6C9]">
+        <div data-aos="fade-up" data-aos-delay="50" className="nb-card bg-[#FFFDF7] p-5">
+          <p className="text-[11px] font-bold neo:font-extrabold uppercase tracking-wider text-[#5C6358] neo:text-[#525855]">
             Buku Terbit (Publik)
           </p>
-          <p className="text-3xl font-extrabold font-serif-brand mt-1.5 tabular-nums text-[#171717] dark:text-[#CEFEF1]">
+          <p className="text-3xl font-extrabold font-serif-brand mt-1.5 tabular-nums text-[#182C25] neo:text-[#171717]">
             {publishedCount}
           </p>
-          <p className="text-[10px] text-[#525855] dark:text-[#A6D6C9] mt-1 font-semibold">
+          <p className="text-[10px] text-[#5C6358] neo:text-[#525855] mt-1 font-semibold">
             Tampil pada halaman Library Digital
           </p>
         </div>
 
         {/* Draf */}
-        <div className="nb-card bg-white dark:bg-[#0D2B36] p-5">
-          <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#525855] dark:text-[#A6D6C9]">
+        <div className="nb-card bg-[#FFFDF7] p-5">
+          <p className="text-[11px] font-bold neo:font-extrabold uppercase tracking-wider text-[#5C6358] neo:text-[#525855]">
             Buku Draf (Privat Admin)
           </p>
-          <p className="text-3xl font-extrabold font-serif-brand mt-1.5 tabular-nums text-[#171717] dark:text-[#CEFEF1]">
+          <p className="text-3xl font-extrabold font-serif-brand mt-1.5 tabular-nums text-[#182C25] neo:text-[#171717]">
             {draftCount}
           </p>
-          <p className="text-[10px] text-[#525855] dark:text-[#A6D6C9] mt-1 font-semibold">
+          <p className="text-[10px] text-[#5C6358] neo:text-[#525855] mt-1 font-semibold">
             Tersembunyi dari pengunjung publik
           </p>
         </div>
       </div>
 
       {/* HEADER BAR */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 nb-card bg-white dark:bg-[#1F5F63] p-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 nb-card bg-[#FFFDF7] p-6">
         <div>
-          <h2 className="text-lg font-extrabold font-serif-brand text-charcoal dark:text-[#FFFFFF] flex items-center gap-2">
-            <Library className="w-5 h-5 text-[#123D32] dark:text-[#4CA7A1]" />
+          <h2 className="text-lg font-bold neo:font-extrabold font-serif-brand text-[#182C25] neo:text-charcoal flex items-center gap-2">
+            <Library className="w-5 h-5 text-[#013E37] neo:text-[#123D32]" />
             <span>Manajemen Library Digital ({books.length})</span>
           </h2>
-          <p className="text-xs text-slate-gray dark:text-[#A6D6C9] mt-1">
+          <p className="text-xs text-[#5C6358] neo:text-slate-gray mt-1">
             Kelola koleksi buku Google Drive maupun buku internal berbab dengan daftar isi otomatis.
           </p>
         </div>
@@ -692,15 +692,15 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
           onClick={handleOpenAddModal}
           className="nb-btn nb-btn-primary px-4 py-2.5 text-xs cursor-pointer"
         >
-          <Plus className="w-4 h-4 text-[#001722]" />
+          <Plus className="w-4 h-4" />
           <span>Tambah Buku Baru</span>
         </button>
       </div>
 
       {/* FILTER & SEARCH BAR */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 nb-card bg-white dark:bg-[#1F5F63] p-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 nb-card bg-[#FFFDF7] p-4">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-gray dark:text-[#A6D6C9]" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5C6358] neo:text-slate-gray" />
           <input
             type="text"
             value={searchQuery}
@@ -735,11 +735,11 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
       </div>
 
       {/* BOOKS TABLE */}
-      <div className="nb-card bg-white dark:bg-[#1F5F63] overflow-hidden">
+      <div className="nb-card bg-[#FFFDF7] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#123D32] dark:bg-[#001722] text-[#FAF7F0] dark:text-[#CEFEF1] border-b-2 border-[#171717] dark:border-[#4CA7A1] font-extrabold uppercase text-[11px]">
+              <tr className="bg-[#013E37] text-[#FFFDF7] border-b border-[#123D32] neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-b-2 neo:border-[#171717] font-bold neo:font-extrabold uppercase text-[11px]">
                 <th className="p-4">Cover &amp; Judul Buku</th>
                 <th className="p-4">Sumber Buku</th>
                 <th className="p-4">Rasio Cover</th>
@@ -748,10 +748,10 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                 <th className="p-4 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y-2 divide-slate-200 dark:divide-[#4CA7A1]/50 text-charcoal dark:text-[#CEFEF1]">
+            <tbody className="divide-y divide-[#E6DEC8] neo:divide-y-2 neo:divide-slate-200 text-[#182C25] neo:text-charcoal">
               {filteredBooks.length === 0 ? (
-                <tr className="bg-white dark:bg-[#0D2B36]">
-                  <td colSpan={6} className="p-8 text-center text-slate-gray dark:text-[#A6D6C9] font-semibold">
+                <tr className="bg-[#FFFDF7]">
+                  <td colSpan={6} className="p-8 text-center text-[#5C6358] neo:text-slate-gray font-semibold">
                     Belum ada buku di Library Digital. Klik &ldquo;Tambah Buku Baru&rdquo; untuk memulai.
                   </td>
                 </tr>
@@ -764,11 +764,11 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                   return (
                     <tr
                       key={book.id}
-                      className="bg-white dark:bg-[#0D2B36] even:dark:bg-[#1F5F63]/70 hover:bg-[#FAF7F0] dark:hover:bg-[#1F5F63] transition"
+                      className="bg-[#FFFDF7] hover:bg-[#FAF7F0] neo:hover:bg-[#FAF7F0] transition"
                     >
                       <td className="p-4">
                         <div className="flex items-center gap-3">
-                          <div className={`w-11 shrink-0 ${thumbAspect} rounded-sm bg-[#FAF7F0] dark:bg-[#001722] overflow-hidden border-2 border-[#171717] dark:border-[#4CA7A1] flex items-center justify-center`}>
+                          <div className={`w-11 shrink-0 ${thumbAspect} rounded-lg neo:rounded-sm bg-[#FAF7F0] neo:bg-[#FAF7F0] overflow-hidden border border-[#E6DEC8] neo:border-2 neo:border-[#171717] flex items-center justify-center`}>
                             {book.coverImageUrl ? (
                               <ResilientGoogleDriveImage
                                 src={book.coverImageUrl}
@@ -779,24 +779,24 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                                 imageClassName="w-full h-full object-contain"
                               />
                             ) : (
-                              <BookOpen className="w-4 h-4 text-[#123D32] dark:text-[#4CA7A1]" />
+                              <BookOpen className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                             )}
                           </div>
                           <div className="min-w-0 max-w-xs sm:max-w-sm">
-                            <p className="font-extrabold text-charcoal dark:text-[#CEFEF1] truncate text-xs sm:text-sm">
+                            <p className="font-bold neo:font-extrabold text-[#182C25] neo:text-charcoal truncate text-xs sm:text-sm">
                               {book.title}
                             </p>
                             {book.category && book.category.trim() && (
-                              <span className="inline-block mt-0.5 mb-0.5 px-1.5 py-0.5 rounded bg-[#F0BE49] text-[#0F3D3A] border border-[#171717] text-[10px] font-extrabold uppercase tracking-wider">
+                              <span className="inline-block mt-0.5 mb-0.5 px-1.5 py-0.5 rounded-full neo:rounded bg-[#FFEFB3] text-[#013E37] border border-[#D6AD52] neo:bg-[#F0BE49] neo:text-[#0F3D3A] neo:border-[#171717] text-[10px] font-bold neo:font-extrabold uppercase tracking-wider">
                                 {book.category}
                               </span>
                             )}
                             {book.author && (
-                              <p className="text-[11px] text-slate-gray dark:text-[#A6D6C9] truncate">
+                              <p className="text-[11px] text-[#5C6358] neo:text-slate-gray truncate">
                                 {book.author}
                               </p>
                             )}
-                            <p className="text-[10px] text-slate-gray dark:text-[#A6D6C9] font-mono truncate">
+                            <p className="text-[10px] text-[#5C6358] neo:text-slate-gray font-mono truncate">
                               /library/{book.slug}
                             </p>
                           </div>
@@ -806,21 +806,21 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                       <td className="p-4">
                         {isMultiVolume ? (
                           <div className="flex flex-col items-start gap-1">
-                            <span className="nb-badge bg-[#123D32] dark:bg-[#D9AC45] text-[#FAF7F0] dark:text-[#171717] border-[#171717] inline-flex items-center gap-1">
+                            <span className="nb-badge bg-[#013E37] text-[#FFFDF7] border-[#123D32] neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-[#171717] inline-flex items-center gap-1">
                               <Layers className="w-3 h-3" />
                               <span>Berjilid ({totalVols} Jilid)</span>
                             </span>
-                            <span className="text-[10px] font-semibold text-slate-gray dark:text-[#A6D6C9]">
+                            <span className="text-[10px] font-semibold text-[#5C6358] neo:text-slate-gray">
                               {publishedVols} terbit • {Math.max(0, totalVols - publishedVols)} draf
                             </span>
                           </div>
                         ) : book.sourceType === 'google_drive' ? (
-                          <span className="nb-badge bg-[#EFE5D2] dark:bg-[#001722] text-[#171717] dark:text-[#CEFEF1] border-[#171717] dark:border-[#4CA7A1] inline-flex items-center gap-1">
+                          <span className="nb-badge bg-[#FAF7F0] text-[#182C25] border-[#D9CEB4] neo:bg-[#EFE5D2] neo:text-[#171717] neo:border-[#171717] inline-flex items-center gap-1">
                             <ExternalLink className="w-3 h-3" />
                             <span>Google Drive</span>
                           </span>
                         ) : (
-                          <span className="nb-badge bg-[#FAF7F0] dark:bg-[#001722] text-[#123D32] dark:text-[#4CA7A1] border-[#171717] dark:border-[#4CA7A1] inline-flex items-center gap-1">
+                          <span className="nb-badge bg-[#FFEFB3] text-[#013E37] border-[#D6AD52] neo:bg-[#FAF7F0] neo:text-[#123D32] neo:border-[#171717] inline-flex items-center gap-1">
                             <BookOpen className="w-3 h-3" />
                             <span>Editor Internal</span>
                           </span>
@@ -837,15 +837,15 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                           onClick={() => handleToggleStatus(book)}
                           className={`nb-badge cursor-pointer ${
                             book.status === 'published'
-                              ? 'bg-[#123D32] dark:bg-[#4CA7A1] text-[#FAF7F0] dark:text-[#001722] border-[#171717] dark:border-[#001722]'
-                              : 'bg-[#FAF7F0] dark:bg-[#001722] text-charcoal dark:text-[#A6D6C9] border-[#171717] dark:border-[#4CA7A1]'
+                              ? 'bg-[#FFEFB3] text-[#013E37] border-[#D6AD52] neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-[#171717]'
+                              : 'bg-[#FAF7F0] text-[#5C6358] border-[#E6DEC8] neo:bg-[#FAF7F0] neo:text-charcoal neo:border-[#171717]'
                           }`}
                         >
                           {book.status === 'published' ? 'Terbit (Published)' : 'Draf (Draft)'}
                         </button>
                       </td>
 
-                      <td className="p-4 text-[11px] font-medium text-charcoal dark:text-[#A6D6C9]">
+                      <td className="p-4 text-[11px] font-medium text-[#5C6358] neo:text-charcoal">
                         {new Date(book.updatedAt || book.createdAt).toLocaleString('id-ID')}
                       </td>
 
@@ -938,9 +938,9 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
         subtitle={formData.title?.trim() || 'Dokumen kitab tanpa judul'}
         icon={
           isFormMultiVolume ? (
-            <Layers className="w-4 h-4 sm:w-5 sm:h-5 text-[#D9AC45]" />
+            <Layers className="w-4 h-4 sm:w-5 sm:h-5 text-[#FFFDF7] neo:text-[#D9AC45]" />
           ) : (
-            <Library className="w-4 h-4 sm:w-5 sm:h-5 text-[#D9AC45]" />
+            <Library className="w-4 h-4 sm:w-5 sm:h-5 text-[#FFFDF7] neo:text-[#D9AC45]" />
           )
         }
         hasUnsavedChanges={hasUnsavedChanges}
@@ -971,19 +971,19 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                     ),
                   content:
                     formData.sourceType === 'google_drive' ? (
-                      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white dark:bg-[#0D2520]">
+                      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FFFDF7]">
                         <div className="max-w-[74ch] mx-auto px-5 sm:px-10 lg:px-12 py-8 sm:py-12 space-y-6">
                           {!formData.id && renderCollectionTypeSelector(true)}
 
                           {/* Frameless Title & Arabic Title */}
-                          <div className="pb-5 border-b border-[#171717]/12 dark:border-white/12 space-y-2.5">
+                          <div className="pb-5 border-b border-[#E6DEC8] neo:border-[#171717]/12 space-y-2.5">
                             <input
                               type="text"
                               aria-label="Judul Buku"
                               value={formData.title || ''}
                               onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
                               placeholder="Judul Kitab / Buku..."
-                              className="w-full bg-transparent border-0 p-0 text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold font-serif-brand leading-tight tracking-tight text-[#171717] dark:text-[#F8F3E8] placeholder:text-[#171717]/25 dark:placeholder:text-[#F8F3E8]/25 focus:outline-hidden"
+                              className="w-full bg-transparent border-0 p-0 text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold font-serif-brand leading-tight tracking-tight text-[#182C25] neo:text-[#171717] placeholder:text-[#5C6358]/40 neo:placeholder:text-[#171717]/25 focus:outline-hidden"
                             />
                             <input
                               type="text"
@@ -992,26 +992,26 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                               onChange={(e) => setFormData(prev => ({ ...prev, titleAr: e.target.value }))}
                               placeholder="Judul Bahasa Arab (opsional) — آدَابُ طَالِبِ العِلْمِ..."
                               dir="rtl"
-                              className="w-full bg-transparent border-0 p-0 text-lg sm:text-xl font-amiri font-bold text-[#06251D]/85 dark:text-[#D9AC45]/90 placeholder:text-[#171717]/25 dark:placeholder:text-[#D9AC45]/30 focus:outline-hidden"
+                              className="w-full bg-transparent border-0 p-0 text-lg sm:text-xl font-amiri font-bold text-[#013E37]/90 neo:text-[#06251D]/85 placeholder:text-[#5C6358]/40 neo:placeholder:text-[#171717]/25 focus:outline-hidden"
                             />
                           </div>
 
                           {/* Google Drive Source Box */}
-                          <div className="p-5 sm:p-6 bg-[#FAF7F0] dark:bg-[#0B2D26] rounded-lg border-2 border-[#171717] dark:border-[#D9AC45]/50 space-y-3.5">
+                          <div className="p-5 sm:p-6 bg-[#FAF7F0] neo:bg-[#FAF7F0] rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717] space-y-3.5">
                             <div className="flex items-center justify-between gap-2 flex-wrap">
-                              <div className="flex items-center gap-2 text-sm font-extrabold text-[#171717] dark:text-[#F8F3E8]">
-                                <ExternalLink className="w-4 h-4 text-[#123D32] dark:text-[#D9AC45]" />
+                              <div className="flex items-center gap-2 text-sm font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717]">
+                                <ExternalLink className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                                 <span>Tautan Google Drive Buku *</span>
                               </div>
                               <button
                                 type="button"
                                 onClick={() => setFormData(prev => ({ ...prev, sourceType: 'internal' }))}
-                                className="text-[11px] font-extrabold text-[#123D32] dark:text-[#D9AC45] underline cursor-pointer"
+                                className="text-[11px] font-bold neo:font-extrabold text-[#013E37] neo:text-[#123D32] underline cursor-pointer"
                               >
                                 Beralih ke Editor Internal
                               </button>
                             </div>
-                            <p className="text-xs text-[#525855] dark:text-[#A6D6C9] leading-relaxed">
+                            <p className="text-xs text-[#5C6358] neo:text-[#525855] leading-relaxed">
                               Saat pengunjung membuka kitab ini di Library Digital, mereka dapat mengakses berkas PDF atau dokumen di Google Drive.
                             </p>
                             <input
@@ -1021,14 +1021,14 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                               placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing"
                               className="nb-input w-full px-3.5 py-2.5 text-xs sm:text-sm font-medium"
                             />
-                            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525855] dark:text-[#A6D6C9]">
+                            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5C6358] neo:text-[#525855]">
                               <span>Pastikan akses file disetel ke &ldquo;Siapa saja yang memiliki tautan&rdquo;.</span>
                               {formData.googleDriveUrl && validateLibraryExternalDriveUrl(formData.googleDriveUrl).isValid && (
                                 <a
                                   href={formData.googleDriveUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 font-extrabold text-[#123D32] dark:text-[#D9AC45] underline"
+                                  className="inline-flex items-center gap-1 font-bold neo:font-extrabold text-[#013E37] neo:text-[#123D32] underline"
                                 >
                                   <span>Uji Buka Tautan</span>
                                   <ExternalLink className="w-3 h-3" />
@@ -1046,7 +1046,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                         minHeight="52vh"
                         workspaceMode={true}
                         documentHeader={
-                          <div className="mb-6 pb-5 border-b border-[#171717]/12 dark:border-white/12 space-y-2.5">
+                          <div className="mb-6 pb-5 border-b border-[#E6DEC8] neo:border-[#171717]/12 space-y-2.5">
                             {!formData.id && renderCollectionTypeSelector(true)}
                             <input
                               type="text"
@@ -1054,7 +1054,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                               value={formData.title || ''}
                               onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
                               placeholder="Judul Kitab / Buku..."
-                              className="w-full bg-transparent border-0 p-0 text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold font-serif-brand leading-tight tracking-tight text-[#171717] dark:text-[#F8F3E8] placeholder:text-[#171717]/25 dark:placeholder:text-[#F8F3E8]/25 focus:outline-hidden"
+                              className="w-full bg-transparent border-0 p-0 text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold font-serif-brand leading-tight tracking-tight text-[#182C25] neo:text-[#171717] placeholder:text-[#5C6358]/40 neo:placeholder:text-[#171717]/25 focus:outline-hidden"
                             />
                             <input
                               type="text"
@@ -1063,15 +1063,15 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                               onChange={(e) => setFormData(prev => ({ ...prev, titleAr: e.target.value }))}
                               placeholder="Judul Bahasa Arab (opsional) — آدَابُ طَالِبِ العِلْمِ..."
                               dir="rtl"
-                              className="w-full bg-transparent border-0 p-0 text-lg sm:text-xl font-amiri font-bold text-[#06251D]/85 dark:text-[#D9AC45]/90 placeholder:text-[#171717]/25 dark:placeholder:text-[#D9AC45]/30 focus:outline-hidden"
+                              className="w-full bg-transparent border-0 p-0 text-lg sm:text-xl font-amiri font-bold text-[#013E37]/90 neo:text-[#06251D]/85 placeholder:text-[#5C6358]/40 neo:placeholder:text-[#171717]/25 focus:outline-hidden"
                             />
-                            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#525855] dark:text-[#A6D6C9]">
+                            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#5C6358] neo:text-[#525855]">
                               <span>Gunakan Heading 1 (H1) untuk Bab &amp; Heading 2 (H2) untuk Subbab</span>
                               <div className="flex flex-wrap items-center gap-3">
                                 <button
                                   type="button"
                                   onClick={() => setActiveEditorTab('metadata')}
-                                  className="inline-flex items-center gap-1 font-bold text-[#123D32] dark:text-[#D9AC45] hover:underline cursor-pointer"
+                                  className="inline-flex items-center gap-1 font-bold text-[#013E37] neo:text-[#123D32] hover:underline cursor-pointer"
                                 >
                                   <FileText className="w-3 h-3" />
                                   <span>
@@ -1084,7 +1084,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => setActiveEditorTab('daftar_isi')}
-                                    className="font-bold text-[#123D32] dark:text-[#D9AC45] hover:underline cursor-pointer"
+                                    className="font-bold text-[#013E37] neo:text-[#123D32] hover:underline cursor-pointer"
                                   >
                                     Lihat Daftar Isi ({liveTocPreview.chapters.length} Bab) →
                                   </button>
@@ -1104,16 +1104,16 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
             shortLabel: isFormMultiVolume ? 'Info Utama' : 'Detail',
             icon: isFormMultiVolume ? <Layers className="w-3.5 h-3.5" /> : <SlidersHorizontal className="w-3.5 h-3.5" />,
             content: (
-              <div ref={modalBodyRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FAF7F0]/55 dark:bg-[#0A1F1B]">
+              <div ref={modalBodyRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FAF7F0] neo:bg-[#FAF7F0]/55">
                 <div className="max-w-4xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6">
                   {/* COLLECTION TYPE SELECTOR: SINGLE vs MULTI-VOLUME */}
                   {renderCollectionTypeSelector(false)}
 
                   {/* MULTI-VOLUME TITLE & GUIDANCE */}
                   {isFormMultiVolume && (
-                    <div className="p-5 sm:p-6 bg-white dark:bg-[#0E2B24] rounded-lg border-2 border-[#171717] dark:border-[#D9AC45]/45 space-y-4">
-                      <div className="space-y-2.5 pb-4 border-b border-[#171717]/12 dark:border-white/12">
-                        <label className="text-[11px] font-extrabold uppercase tracking-wider text-[#123D32] dark:text-[#D9AC45] block">
+                    <div className="p-5 sm:p-6 bg-[#FFFDF7] rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717] space-y-4">
+                      <div className="space-y-2.5 pb-4 border-b border-[#E6DEC8] neo:border-[#171717]/12">
+                        <label className="text-[11px] font-bold neo:font-extrabold uppercase tracking-wider text-[#013E37] neo:text-[#123D32] block">
                           Judul Utama Kitab Berjilid *
                         </label>
                         <input
@@ -1123,7 +1123,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                           value={formData.title || ''}
                           onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
                           placeholder="Contoh: Shahih Al-Bukhari / Al-Majmu' Syarh Al-Muhadzdzab..."
-                          className="w-full bg-transparent border-0 p-0 text-xl sm:text-2xl lg:text-3xl font-extrabold font-serif-brand leading-tight tracking-tight text-[#171717] dark:text-[#F8F3E8] placeholder:text-[#171717]/25 dark:placeholder:text-[#F8F3E8]/25 focus:outline-hidden"
+                          className="w-full bg-transparent border-0 p-0 text-xl sm:text-2xl lg:text-3xl font-extrabold font-serif-brand leading-tight tracking-tight text-[#182C25] neo:text-[#171717] placeholder:text-[#5C6358]/40 neo:placeholder:text-[#171717]/25 focus:outline-hidden"
                         />
                         <input
                           type="text"
@@ -1132,14 +1132,14 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                           onChange={(e) => setFormData(prev => ({ ...prev, titleAr: e.target.value }))}
                           placeholder="Judul Bahasa Arab (opsional) — المجموع شرح المهذب..."
                           dir="rtl"
-                          className="w-full bg-transparent border-0 p-0 text-lg sm:text-xl font-amiri font-bold text-[#06251D]/85 dark:text-[#D9AC45]/90 placeholder:text-[#171717]/25 dark:placeholder:text-[#D9AC45]/30 focus:outline-hidden"
+                          className="w-full bg-transparent border-0 p-0 text-lg sm:text-xl font-amiri font-bold text-[#013E37]/90 neo:text-[#06251D]/85 placeholder:text-[#5C6358]/40 neo:placeholder:text-[#171717]/25 focus:outline-hidden"
                         />
                       </div>
 
-                      <div className="p-3.5 rounded-md bg-[#FAF7F0] dark:bg-[#09211B] border border-[#171717]/20 dark:border-[#D9AC45]/30 text-xs text-[#525855] dark:text-[#A6D6C9] flex items-start gap-2.5">
-                        <Layers className="w-4 h-4 shrink-0 text-[#123D32] dark:text-[#D9AC45] mt-0.5" />
+                      <div className="p-3.5 rounded-lg neo:rounded-md bg-[#FAF7F0] neo:bg-[#FAF7F0] border border-[#E6DEC8] neo:border-[#171717]/20 text-xs text-[#5C6358] neo:text-[#525855] flex items-start gap-2.5">
+                        <Layers className="w-4 h-4 shrink-0 text-[#013E37] neo:text-[#123D32] mt-0.5" />
                         <p className="leading-relaxed">
-                          <strong className="text-[#171717] dark:text-[#F8F3E8]">Satu Sampul Bersama:</strong> Sampul utama yang Anda unggah di bawah akan dipakai bersama seluruh jilid. Setelah menyimpan informasi utama ini, Anda akan langsung diarahkan ke <strong>Halaman Pengelolaan Jilid</strong> untuk menambah, menyunting, dan mengurutkan tiap jilid secara terpisah.
+                          <strong className="text-[#182C25] neo:text-[#171717]">Satu Sampul Bersama:</strong> Sampul utama yang Anda unggah di bawah akan dipakai bersama seluruh jilid. Setelah menyimpan informasi utama ini, Anda akan langsung diarahkan ke <strong>Halaman Pengelolaan Jilid</strong> untuk menambah, menyunting, dan mengurutkan tiap jilid secara terpisah.
                         </p>
                       </div>
                     </div>
@@ -1147,25 +1147,25 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
 
                   {/* SOURCE TYPE SELECTOR (SINGLE BOOK ONLY): INTERNAL vs GOOGLE DRIVE */}
                   {!isFormMultiVolume && (
-                    <div className="p-5 sm:p-6 bg-white dark:bg-[#0E2B24] rounded-lg border-2 border-[#171717] dark:border-[#D9AC45]/45 space-y-3">
-                      <label className="text-sm font-extrabold text-[#171717] dark:text-[#F8F3E8] block">
+                    <div className="p-5 sm:p-6 bg-[#FFFDF7] rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717] space-y-3">
+                      <label className="text-sm font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block">
                         Tipe Sumber Buku *
                       </label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <button
                           type="button"
                           onClick={() => setFormData(prev => ({ ...prev, sourceType: 'internal' }))}
-                          className={`p-3.5 rounded-lg border-2 text-left transition cursor-pointer ${
+                          className={`p-3.5 rounded-xl neo:rounded-lg border neo:border-2 text-left transition cursor-pointer ${
                             formData.sourceType === 'internal'
-                              ? 'bg-[#123D32] text-[#FAF7F0] border-[#171717] shadow-[3px_3px_0px_#171717]'
-                              : 'bg-[#FAF7F0] dark:bg-[#0D2B36] text-[#171717] dark:text-[#CEFEF1] border-[#171717]/40 dark:border-[#4CA7A1]/50'
+                              ? 'bg-[#013E37] text-[#FFFDF7] border-[#123D32] shadow-sm neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717]'
+                              : 'bg-[#FAF7F0] text-[#182C25] border-[#E6DEC8] neo:bg-[#FAF7F0] neo:text-[#171717] neo:border-[#171717]/40'
                           }`}
                         >
-                          <div className="flex items-center gap-2 font-extrabold text-xs">
+                          <div className="flex items-center gap-2 font-bold neo:font-extrabold text-xs">
                             <BookOpen className="w-4 h-4 shrink-0" />
                             <span>Buku Internal (Editor Dars with Osama)</span>
                           </div>
-                          <p className={`text-[11px] mt-1 leading-snug ${formData.sourceType === 'internal' ? 'text-[#FAF7F0]/85' : 'text-[#525855] dark:text-[#A6D6C9]'}`}>
+                          <p className={`text-[11px] mt-1 leading-snug ${formData.sourceType === 'internal' ? 'text-[#FFFDF7]/85 neo:text-[#FAF7F0]/85' : 'text-[#5C6358] neo:text-[#525855]'}`}>
                             Tulis naskah kitab lengkap dengan Daftar Isi otomatis dari H1 &amp; H2.
                           </p>
                         </button>
@@ -1173,17 +1173,17 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                         <button
                           type="button"
                           onClick={() => setFormData(prev => ({ ...prev, sourceType: 'google_drive' }))}
-                          className={`p-3.5 rounded-lg border-2 text-left transition cursor-pointer ${
+                          className={`p-3.5 rounded-xl neo:rounded-lg border neo:border-2 text-left transition cursor-pointer ${
                             formData.sourceType === 'google_drive'
-                              ? 'bg-[#123D32] text-[#FAF7F0] border-[#171717] shadow-[3px_3px_0px_#171717]'
-                              : 'bg-[#FAF7F0] dark:bg-[#0D2B36] text-[#171717] dark:text-[#CEFEF1] border-[#171717]/40 dark:border-[#4CA7A1]/50'
+                              ? 'bg-[#013E37] text-[#FFFDF7] border-[#123D32] shadow-sm neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717]'
+                              : 'bg-[#FAF7F0] text-[#182C25] border-[#E6DEC8] neo:bg-[#FAF7F0] neo:text-[#171717] neo:border-[#171717]/40'
                           }`}
                         >
-                          <div className="flex items-center gap-2 font-extrabold text-xs">
+                          <div className="flex items-center gap-2 font-bold neo:font-extrabold text-xs">
                             <ExternalLink className="w-4 h-4 shrink-0" />
                             <span>Buku Eksternal (Tautan Google Drive)</span>
                           </div>
-                          <p className={`text-[11px] mt-1 leading-snug ${formData.sourceType === 'google_drive' ? 'text-[#FAF7F0]/85' : 'text-[#525855] dark:text-[#A6D6C9]'}`}>
+                          <p className={`text-[11px] mt-1 leading-snug ${formData.sourceType === 'google_drive' ? 'text-[#FFFDF7]/85 neo:text-[#FAF7F0]/85' : 'text-[#5C6358] neo:text-[#525855]'}`}>
                             Pengunjung langsung menuju tautan PDF / dokumen di Google Drive.
                           </p>
                         </button>
@@ -1198,23 +1198,23 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                         return (
                           <div
                             data-testid="admin-library-pdf-drive-section"
-                            className="mt-4 pt-4 border-t border-[#171717]/15 dark:border-[#D9AC45]/25 space-y-2.5"
+                            className="mt-4 pt-4 border-t border-[#E6DEC8] neo:border-[#171717]/15 space-y-2.5"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <label
                                 htmlFor="admin-library-pdf-drive-input"
-                                className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] inline-flex items-center gap-1.5"
+                                className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] inline-flex items-center gap-1.5"
                               >
-                                <FileText className="w-3.5 h-3.5 text-[#123D32] dark:text-[#D9AC45]" />
+                                <FileText className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" />
                                 <span>Link PDF (Google Drive)</span>
-                                <span className="font-semibold text-[#525855] dark:text-[#A6D6C9]">(Opsional)</span>
+                                <span className="font-semibold text-[#5C6358] neo:text-[#525855]">(Opsional)</span>
                               </label>
                               {hasInput && (
                                 <button
                                   type="button"
                                   data-testid="admin-library-pdf-clear-btn"
                                   onClick={() => setFormData(prev => ({ ...prev, pdfDriveUrl: '' }))}
-                                  className="text-[11px] font-extrabold text-[#C94A4A] hover:underline cursor-pointer"
+                                  className="text-[11px] font-bold neo:font-extrabold text-[#C94A4A] hover:underline cursor-pointer"
                                 >
                                   Kosongkan
                                 </button>
@@ -1230,7 +1230,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                               placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing"
                               className="nb-input w-full px-3.5 py-2.5 text-xs font-medium"
                             />
-                            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525855] dark:text-[#A6D6C9]">
+                            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5C6358] neo:text-[#525855]">
                               <span>
                                 Jika diisi dengan tautan Google Drive yang valid, tombol <strong>Lihat PDF</strong> akan tampil di halaman pembaca internal (membuka di tab baru).
                               </span>
@@ -1239,7 +1239,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                                   href={validViewerUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 font-extrabold text-[#123D32] dark:text-[#D9AC45] underline shrink-0"
+                                  className="inline-flex items-center gap-1 font-bold neo:font-extrabold text-[#013E37] neo:text-[#123D32] underline shrink-0"
                                 >
                                   <span>Uji Buka PDF</span>
                                   <ExternalLink className="w-3 h-3" />
@@ -1247,7 +1247,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                               )}
                             </div>
                             {hasInput && !pdfCheck.isValid && (
-                              <p className="text-[11px] font-bold text-[#B42318] dark:text-[#FCA5A5] flex items-start gap-1.5">
+                              <p className="text-[11px] font-bold text-[#B42318] flex items-start gap-1.5">
                                 <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                                 <span>{pdfCheck.error}</span>
                               </p>
@@ -1259,16 +1259,16 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                   )}
 
                   {/* METADATA KITAB */}
-                  <div className="p-5 sm:p-6 bg-white dark:bg-[#0E2B24] rounded-lg border-2 border-[#171717] dark:border-[#D9AC45]/45 space-y-4">
-                    <div className="pb-2 border-b border-[#171717]/15 dark:border-[#D9AC45]/25">
-                      <h4 className="text-sm font-extrabold text-[#171717] dark:text-[#F8F3E8]">
+                  <div className="p-5 sm:p-6 bg-[#FFFDF7] rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717] space-y-4">
+                    <div className="pb-2 border-b border-[#E6DEC8] neo:border-[#171717]/15">
+                      <h4 className="text-sm font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717]">
                         Informasi Kitab
                       </h4>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                        <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                           Kategori Kitab (Opsional)
                         </label>
                         <input
@@ -1292,13 +1292,13 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                           <option value="Adab & Akhlak" />
                           <option value="Sirah Nabawiyah" />
                         </datalist>
-                        <p className="text-[11px] text-[#525855] dark:text-[#A6D6C9] mt-1">
+                        <p className="text-[11px] text-[#5C6358] neo:text-[#525855] mt-1">
                           Bebas menuliskan kategori sendiri. Kosongkan jika belum ingin menampilkan badge kategori.
                         </p>
                       </div>
 
                       <div>
-                        <label className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                        <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                           Penulis / Penyusun (Opsional)
                         </label>
                         <input
@@ -1312,7 +1312,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                     </div>
 
                     <div>
-                      <label className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                      <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                         Deskripsi Singkat (Opsional)
                       </label>
                       <textarea
@@ -1323,36 +1323,36 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                         placeholder="Jelaskan secara singkat isi, tema, atau cakupan kitab..."
                         className="nb-input w-full px-3.5 py-2.5 text-xs leading-relaxed resize-y"
                       />
-                      <p className="text-[11px] text-[#525855] dark:text-[#A6D6C9] mt-1">
+                      <p className="text-[11px] text-[#5C6358] neo:text-[#525855] mt-1">
                         Jika diisi, tampil pada halaman detail kitab dan halaman baca internal.
                       </p>
                     </div>
                   </div>
 
                   {/* COVER IMAGE MANAGEMENT (2 METHODS + 3:4 / 9:16 ASPECT RATIO) */}
-                  <div className="p-5 sm:p-6 bg-white dark:bg-[#0E2B24] rounded-lg border-2 border-[#171717] dark:border-[#D9AC45]/45 space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2.5 border-b border-[#171717]/15 dark:border-[#D9AC45]/25">
+                  <div className="p-5 sm:p-6 bg-[#FFFDF7] rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717] space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2.5 border-b border-[#E6DEC8] neo:border-[#171717]/15">
                       <div>
-                        <h4 className="text-sm font-extrabold text-[#171717] dark:text-[#F8F3E8] flex items-center gap-1.5">
-                          <ImageIcon className="w-4 h-4 text-[#123D32] dark:text-[#D9AC45]" />
+                        <h4 className="text-sm font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] flex items-center gap-1.5">
+                          <ImageIcon className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                           <span>Gambar Cover Buku</span>
                         </h4>
-                        <p className="text-xs text-[#525855] dark:text-[#A6D6C9] mt-0.5">
+                        <p className="text-xs text-[#5C6358] neo:text-[#525855] mt-0.5">
                           Mendukung upload drag &amp; drop atau tautan Google Drive dengan rasio 3:4 dan 9:16.
                         </p>
                       </div>
 
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="text-xs font-bold text-[#171717] dark:text-[#F8F3E8] mr-1">Rasio:</span>
+                        <span className="text-xs font-bold text-[#182C25] neo:text-[#171717] mr-1">Rasio:</span>
                         {(['3:4', '9:16'] as LibraryCoverAspectRatio[]).map(ratio => (
                           <button
                             key={ratio}
                             type="button"
                             onClick={() => setFormData(prev => ({ ...prev, coverAspectRatio: ratio }))}
-                            className={`px-3 py-1.5 rounded text-xs font-extrabold border-2 cursor-pointer transition ${
+                            className={`px-3 py-1.5 rounded-lg neo:rounded text-xs font-bold neo:font-extrabold border neo:border-2 cursor-pointer transition ${
                               (formData.coverAspectRatio || '3:4') === ratio
-                                ? 'bg-[#123D32] text-[#FAF7F0] border-[#171717] dark:bg-[#D9AC45] dark:text-[#171717]'
-                                : 'bg-white dark:bg-[#0D2B36] text-[#171717] dark:text-[#CEFEF1] border-[#171717]/40'
+                                ? 'bg-[#013E37] text-[#FFFDF7] border-[#123D32] neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-[#171717]'
+                                : 'bg-[#FFFDF7] text-[#182C25] border-[#D9CEB4] neo:text-[#171717] neo:border-[#171717]/40'
                             }`}
                           >
                             {ratio}
@@ -1361,17 +1361,17 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                       </div>
                     </div>
 
-                    <div className="inline-flex p-1 bg-[#FAF7F0] dark:bg-[#0D2B36] border-2 border-[#171717] rounded-md gap-1">
+                    <div className="inline-flex p-1 bg-[#FAF7F0] neo:bg-[#FAF7F0] border border-[#E6DEC8] neo:border-2 neo:border-[#171717] rounded-lg neo:rounded-md gap-1">
                       <button
                         type="button"
                         onClick={() => {
                           setCoverMethod('upload');
                           setCoverError(null);
                         }}
-                        className={`px-3 py-1.5 rounded text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition ${
+                        className={`px-3 py-1.5 rounded-md neo:rounded text-xs font-bold neo:font-extrabold flex items-center gap-1.5 cursor-pointer transition ${
                           coverMethod === 'upload'
-                            ? 'bg-[#D6AD52] text-[#171717]'
-                            : 'text-[#525855] dark:text-[#A6D6C9] hover:text-[#171717]'
+                            ? 'bg-[#013E37] text-[#FFFDF7] neo:bg-[#D6AD52] neo:text-[#171717]'
+                            : 'text-[#5C6358] hover:text-[#182C25] neo:text-[#525855] neo:hover:text-[#171717]'
                         }`}
                       >
                         <Upload className="w-3.5 h-3.5" />
@@ -1383,10 +1383,10 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                           setCoverMethod('google_drive');
                           setCoverError(null);
                         }}
-                        className={`px-3 py-1.5 rounded text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition ${
+                        className={`px-3 py-1.5 rounded-md neo:rounded text-xs font-bold neo:font-extrabold flex items-center gap-1.5 cursor-pointer transition ${
                           coverMethod === 'google_drive'
-                            ? 'bg-[#D6AD52] text-[#171717]'
-                            : 'text-[#525855] dark:text-[#A6D6C9] hover:text-[#171717]'
+                            ? 'bg-[#013E37] text-[#FFFDF7] neo:bg-[#D6AD52] neo:text-[#171717]'
+                            : 'text-[#5C6358] hover:text-[#182C25] neo:text-[#525855] neo:hover:text-[#171717]'
                         }`}
                       >
                         <LinkIcon className="w-3.5 h-3.5" />
@@ -1404,18 +1404,18 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                             }}
                             onDragLeave={() => setIsDraggingCover(false)}
                             onDrop={handleCoverDrop}
-                            className={`p-5 rounded-lg border-2 border-dashed text-center space-y-3 transition-colors ${
+                            className={`p-5 rounded-xl neo:rounded-lg border-2 border-dashed text-center space-y-3 transition-colors ${
                               isDraggingCover
-                                ? 'border-[#123D32] bg-[#E5EEE7] dark:bg-[#143331]'
-                                : 'border-[#171717]/40 dark:border-[#4CA7A1]/50 bg-[#FAF7F0] dark:bg-[#0D2B36]'
+                                ? 'border-[#013E37] bg-[#FFEFB3] neo:border-[#123D32] neo:bg-[#E5EEE7]'
+                                : 'border-[#D9CEB4] neo:border-[#171717]/40 bg-[#FAF7F0] neo:bg-[#FAF7F0]'
                             }`}
                           >
-                            <Upload className="w-6 h-6 mx-auto text-[#123D32] dark:text-[#D9AC45]" />
+                            <Upload className="w-6 h-6 mx-auto text-[#013E37] neo:text-[#123D32]" />
                             <div className="space-y-1">
-                              <p className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8]">
+                              <p className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717]">
                                 Seret &amp; lepas gambar cover ke area ini
                               </p>
-                              <p className="text-[11px] text-[#525855] dark:text-[#A6D6C9]">
+                              <p className="text-[11px] text-[#5C6358] neo:text-[#525855]">
                                 Format JPG, PNG, WebP, atau GIF • Maksimal 5 MB
                               </p>
                             </div>
@@ -1453,21 +1453,21 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
 
                             {uploadingCover && (
                               <div className="space-y-1 max-w-xs mx-auto pt-1">
-                                <div className="w-full h-2 bg-[#171717]/15 rounded-full overflow-hidden">
+                                <div className="w-full h-2 bg-[#D9CEB4] neo:bg-[#171717]/15 rounded-full overflow-hidden">
                                   <div
-                                    className="h-full bg-[#123D32] dark:bg-[#D9AC45] transition-all"
+                                    className="h-full bg-[#013E37] neo:bg-[#123D32] transition-all"
                                     style={{ width: `${coverProgress}%` }}
                                   />
                                 </div>
-                                <p className="text-[10px] font-bold text-[#123D32] dark:text-[#D9AC45]">
+                                <p className="text-[10px] font-bold text-[#013E37] neo:text-[#123D32]">
                                   Mengunggah cover... {coverProgress}%
                                 </p>
                               </div>
                             )}
                           </div>
                         ) : (
-                          <div className="space-y-2.5 bg-[#FAF7F0] dark:bg-[#0D2B36] p-4 rounded-lg border-2 border-[#171717]/30 dark:border-[#4CA7A1]/40">
-                            <label className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] block">
+                          <div className="space-y-2.5 bg-[#FAF7F0] neo:bg-[#FAF7F0] p-4 rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717]/30">
+                            <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block">
                               Tautan Gambar Google Drive
                             </label>
                             <input
@@ -1477,20 +1477,20 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                               placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing"
                               className="nb-input w-full px-3 py-2 text-xs font-medium"
                             />
-                            <p className="text-[11px] text-[#525855] dark:text-[#A6D6C9] leading-relaxed">
+                            <p className="text-[11px] text-[#5C6358] neo:text-[#525855] leading-relaxed">
                               Pastikan setelan berbagi di Google Drive diatur ke <strong>&ldquo;Siapa saja yang memiliki link&rdquo;</strong>.
                             </p>
 
                             {formData.coverImageUrl && isGoogleDriveUrl(formData.coverImageUrl) && extractGoogleDriveFileId(formData.coverImageUrl) && (
                               <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
-                                <span className="font-bold text-[#123D32] dark:text-[#D9AC45]">
+                                <span className="font-bold text-[#013E37] neo:text-[#123D32]">
                                   ✓ ID Drive: <code className="font-mono">{extractGoogleDriveFileId(formData.coverImageUrl)}</code>
                                 </span>
                                 <a
                                   href={getGoogleDriveViewerUrl(formData.coverImageUrl)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="underline font-bold text-[#123D32] dark:text-[#4CA7A1]"
+                                  className="underline font-bold text-[#013E37] neo:text-[#123D32]"
                                 >
                                   Buka di Google Drive ↗
                                 </a>
@@ -1501,7 +1501,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                               <button
                                 type="button"
                                 onClick={handleRemoveCover}
-                                className="text-[11px] font-extrabold text-[#C94A4A] hover:underline cursor-pointer"
+                                className="text-[11px] font-bold neo:font-extrabold text-[#C94A4A] hover:underline cursor-pointer"
                               >
                                 Hapus tautan cover
                               </button>
@@ -1510,7 +1510,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                         )}
 
                         {(coverError || coverLoadFailed) && (
-                          <div className="p-3 rounded-md bg-[#F04438]/15 border border-[#F04438] text-[#B42318] dark:text-[#FCA5A5] text-xs font-bold flex items-start gap-2">
+                          <div className="p-3 rounded-lg neo:rounded-md bg-[#F04438]/15 border border-[#F04438] text-[#B42318] text-xs font-bold flex items-start gap-2">
                             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                             <span>
                               {coverError ||
@@ -1521,11 +1521,11 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                       </div>
 
                       <div className="md:col-span-4 flex flex-col items-center">
-                        <span className="text-[11px] font-bold text-[#171717]/80 dark:text-[#F8F3E8]/80 mb-1.5 self-start md:self-center">
+                        <span className="text-[11px] font-bold text-[#5C6358] neo:text-[#171717]/80 mb-1.5 self-start md:self-center">
                           Pratinjau ({formData.coverAspectRatio || '3:4'}):
                         </span>
                         <div
-                          className={`w-36 sm:w-40 ${previewAspectClass} rounded-md bg-[#FAF7F0] dark:bg-[#0D2B36] overflow-hidden border-2 border-[#171717] dark:border-[#B8E8D8] flex items-center justify-center`}
+                          className={`w-36 sm:w-40 ${previewAspectClass} rounded-xl neo:rounded-md bg-[#FAF7F0] neo:bg-[#FAF7F0] overflow-hidden border border-[#E6DEC8] neo:border-2 neo:border-[#171717] flex items-center justify-center`}
                         >
                           {formData.coverImageUrl ? (
                             <ResilientGoogleDriveImage
@@ -1541,7 +1541,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                               onAllFailed={() => setCoverLoadFailed(true)}
                             />
                           ) : (
-                            <div className="p-3 text-center text-[#525855] dark:text-[#B9C9C5] text-[11px] font-bold space-y-1">
+                            <div className="p-3 text-center text-[#5C6358] neo:text-[#525855] text-[11px] font-bold space-y-1">
                               <BookOpen className="w-6 h-6 mx-auto opacity-50" />
                               <p>Belum ada cover</p>
                             </div>
@@ -1562,14 +1562,14 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                   icon: <ListOrdered className="w-3.5 h-3.5" />,
                   badge: liveTocPreview?.chapters.length || 0,
                   content: (
-                    <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white dark:bg-[#0D2520]">
+                    <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FFFDF7]">
                       <div className="max-w-3xl mx-auto px-5 sm:px-10 py-8 sm:py-10 space-y-6">
-                        <div className="pb-4 border-b border-[#171717]/12 dark:border-white/12 flex flex-wrap items-center justify-between gap-3">
+                        <div className="pb-4 border-b border-[#E6DEC8] neo:border-[#171717]/12 flex flex-wrap items-center justify-between gap-3">
                           <div>
-                            <h4 className="text-lg font-extrabold font-serif-brand text-[#171717] dark:text-[#F8F3E8]">
+                            <h4 className="text-lg font-bold neo:font-extrabold font-serif-brand text-[#182C25] neo:text-[#171717]">
                               Pratinjau Daftar Isi Otomatis
                             </h4>
-                            <p className="text-xs text-[#525855] dark:text-[#A6D6C9] mt-0.5">
+                            <p className="text-xs text-[#5C6358] neo:text-[#525855] mt-0.5">
                               Terbentuk otomatis dari Heading 1 (Bab) dan Heading 2 (Subbab) pada naskah kitab Anda.
                             </p>
                           </div>
@@ -1588,10 +1588,10 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                             {liveTocPreview.chapters.map(ch => (
                               <li
                                 key={ch.id}
-                                className="p-3.5 rounded-lg bg-[#FAF7F0] dark:bg-[#09211B] border border-[#171717]/15 dark:border-[#D9AC45]/25 space-y-1.5"
+                                className="p-3.5 rounded-xl neo:rounded-lg bg-[#FAF7F0] neo:bg-[#FAF7F0] border border-[#E6DEC8] neo:border-[#171717]/15 space-y-1.5"
                               >
-                                <div className="text-sm font-extrabold text-[#171717] dark:text-[#F8F3E8] flex items-baseline gap-2">
-                                  <span className="font-mono text-xs text-[#123D32] dark:text-[#D9AC45] shrink-0">
+                                <div className="text-sm font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] flex items-baseline gap-2">
+                                  <span className="font-mono text-xs text-[#013E37] neo:text-[#123D32] shrink-0">
                                     {String(ch.index).padStart(2, '0')}.
                                   </span>
                                   <span>{ch.title}</span>
@@ -1599,7 +1599,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                                 {ch.subchapters.length > 0 && (
                                   <ul className="pl-7 space-y-1 list-none m-0">
                                     {ch.subchapters.map((sub, idx) => (
-                                      <li key={idx} className="text-xs text-[#525855] dark:text-[#A6D6C9]">
+                                      <li key={idx} className="text-xs text-[#5C6358] neo:text-[#525855]">
                                         – {sub.title}
                                       </li>
                                     ))}
@@ -1610,12 +1610,12 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                           </ol>
                         ) : (
                           <div className="py-12 text-center space-y-3">
-                            <ListOrdered className="w-8 h-8 mx-auto text-[#525855]/50 dark:text-[#A6D6C9]/50" />
+                            <ListOrdered className="w-8 h-8 mx-auto text-[#5C6358]/50 neo:text-[#525855]/50" />
                             <div className="space-y-1">
-                              <p className="text-sm font-extrabold text-[#171717] dark:text-[#F8F3E8]">
+                              <p className="text-sm font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717]">
                                 Belum ada Bab (Heading 1) terdeteksi
                               </p>
-                              <p className="text-xs text-[#525855] dark:text-[#A6D6C9] max-w-md mx-auto leading-relaxed">
+                              <p className="text-xs text-[#5C6358] neo:text-[#525855] max-w-md mx-auto leading-relaxed">
                                 Tambahkan <strong>H1</strong> pada tab <strong>Naskah Kitab</strong> untuk membentuk judul bab yang bisa diklik pembaca, dan <strong>H2</strong> untuk subbab.
                               </p>
                             </div>
@@ -1644,7 +1644,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
               </button>
 
               {typeof bookWordCount === 'number' && (
-                <span className="md:hidden text-[11px] font-bold text-[#525855] dark:text-[#A6D6C9]">
+                <span className="md:hidden text-[11px] font-bold text-[#5C6358] neo:text-[#525855]">
                   {bookWordCount.toLocaleString('id-ID')} kata
                 </span>
               )}

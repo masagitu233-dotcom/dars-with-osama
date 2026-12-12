@@ -212,17 +212,17 @@ export const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
   }, [videoId, isGuest, isExpired]);
 
   const fallbackFrameClasses = seamlessMobile
-    ? 'rounded-none lg:rounded-2xl border-0 lg:border lg:border-stone-200 dark:lg:border-stone-800'
-    : 'rounded-2xl border border-stone-200 dark:border-stone-800';
+    ? 'rounded-none lg:rounded-2xl neo:lg:rounded-lg border-0 lg:border lg:border-[#E6DEC8] neo:lg:border-2 neo:lg:border-[#171717]'
+    : 'rounded-2xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717]';
 
   const playerFrameClasses = seamlessMobile
-    ? 'rounded-none lg:rounded-2xl shadow-none lg:shadow-lg border-0 lg:border-2 lg:border-[#171717] dark:lg:border-[#4CA7A1]'
-    : 'rounded-2xl shadow-lg border-2 border-[#171717] dark:border-[#4CA7A1]';
+    ? 'rounded-none lg:rounded-2xl neo:lg:rounded-lg shadow-none lg:shadow-md neo:lg:shadow-[4px_4px_0px_#171717] border-0 lg:border lg:border-[#E6DEC8] neo:lg:border-2 neo:lg:border-[#171717]'
+    : 'rounded-2xl neo:rounded-lg shadow-md neo:shadow-[4px_4px_0px_#171717] border border-[#E6DEC8] neo:border-2 neo:border-[#171717]';
 
   if (!url) {
     return (
-      <div className={`bg-stone-100 dark:bg-stone-900 aspect-video flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 p-6 ${fallbackFrameClasses} ${className}`}>
-        <Video className="w-12 h-12 mb-3 text-stone-400 dark:text-stone-600" />
+      <div className={`bg-[#FAF7F0] neo:bg-stone-100 aspect-video flex flex-col items-center justify-center text-[#5C6358] neo:text-stone-500 p-6 ${fallbackFrameClasses} ${className}`}>
+        <Video className="w-12 h-12 mb-3 text-[#D6AD52] neo:text-stone-400" />
         <p className="text-sm font-medium">Belum ada video rekaman untuk sesi ini</p>
       </div>
     );
@@ -230,14 +230,14 @@ export const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
 
   if (!videoId) {
     return (
-      <div className={`bg-stone-100 dark:bg-stone-900 aspect-video flex flex-col items-center justify-center text-stone-800 dark:text-stone-200 p-6 ${fallbackFrameClasses} ${className}`}>
-        <Video className="w-12 h-12 mb-3 text-emerald-600 dark:text-emerald-400" />
+      <div className={`bg-[#FAF7F0] neo:bg-stone-100 aspect-video flex flex-col items-center justify-center text-[#182C25] neo:text-stone-800 p-6 ${fallbackFrameClasses} ${className}`}>
+        <Video className="w-12 h-12 mb-3 text-[#013E37] neo:text-[#123D32]" />
         <p className="text-base font-semibold mb-2">Tautan Video Eksternal</p>
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-sm font-medium transition cursor-pointer shadow-md"
+          className="nb-btn nb-btn-primary px-4 py-2 text-sm"
         >
           <span>Buka Pemutar Video</span>
           <ExternalLink className="w-4 h-4" />
@@ -252,21 +252,21 @@ export const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
     <div className={`relative w-full aspect-video overflow-hidden bg-black ${playerFrameClasses} ${className}`}>
       {/* 60s Preview Expired Overlay */}
       {isGuest && isExpired ? (
-        <div className="absolute inset-0 z-30 bg-[#123D32] dark:bg-[#0D2B36] text-[#FAF7F0] dark:text-[#CEFEF1] flex flex-col items-center justify-center p-4 sm:p-8 text-center animate-fade-in select-none">
+        <div className="absolute inset-0 z-30 bg-gradient-to-br from-[#013E37] to-[#123D32] neo:bg-none neo:bg-[#123D32] text-[#FFFDF7] neo:text-[#FAF7F0] flex flex-col items-center justify-center p-4 sm:p-8 text-center animate-fade-in select-none">
           {/* Lock Icon */}
-          <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-[#D6AD52] border-2 border-[#171717] flex items-center justify-center text-[#123D32] shadow-[3px_3px_0px_#171717] mb-3 sm:mb-4">
+          <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl neo:rounded-xl bg-[#FFEFB3]/15 neo:bg-[#D6AD52] border border-[#D6AD52]/60 neo:border-2 neo:border-[#171717] flex items-center justify-center text-[#FFEFB3] neo:text-[#123D32] shadow-sm neo:shadow-[3px_3px_0px_#171717] mb-3 sm:mb-4">
             <Lock className="w-6 h-6 sm:w-8 sm:h-8" />
           </div>
 
           {/* Heading & Explicit User-Specified Message */}
           <div className="space-y-2 max-w-lg px-2">
-            <span className="nb-badge bg-[#FAF7F0] text-[#123D32] border-[#171717] text-[10px] sm:text-xs">
+            <span className="nb-badge bg-[#FFEFB3] neo:bg-[#FAF7F0] text-[#013E37] neo:text-[#123D32] border-[#D6AD52] neo:border-[#171717] text-[10px] sm:text-xs">
               Batas Pratinjau 60 Detik Tercapai
             </span>
-            <h3 className="text-base sm:text-xl md:text-2xl font-extrabold font-serif-brand text-white leading-snug">
+            <h3 className="text-base sm:text-xl md:text-2xl font-bold neo:font-extrabold font-serif-brand text-white leading-snug">
               Lanjutkan Pembelajaran Anda
             </h3>
-            <p className="text-xs sm:text-sm text-[#FAF7F0]/95 dark:text-[#A6D6C9] leading-relaxed pt-1 font-sans">
+            <p className="text-xs sm:text-sm text-[#FFF3D5] neo:text-[#FAF7F0]/95 leading-relaxed pt-1 font-sans">
               Anda telah mencapai batas pratinjau video. Daftar atau masuk ke akun Dars with Osama untuk melanjutkan pembelajaran.
             </p>
           </div>
@@ -277,9 +277,9 @@ export const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
               <button
                 type="button"
                 onClick={onOpenRegister}
-                className="nb-btn nb-btn-gold px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-extrabold flex items-center gap-2 cursor-pointer shadow-[3px_3px_0px_#171717]"
+                className="nb-btn nb-btn-gold px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold neo:font-extrabold flex items-center gap-2 cursor-pointer"
               >
-                <UserPlus className="w-4 h-4 text-[#123D32]" />
+                <UserPlus className="w-4 h-4" />
                 <span>Daftar Akun Baru</span>
               </button>
             )}
@@ -287,9 +287,9 @@ export const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
               <button
                 type="button"
                 onClick={onOpenLogin}
-                className="nb-btn nb-btn-secondary px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-extrabold flex items-center gap-2 cursor-pointer shadow-[3px_3px_0px_#171717]"
+                className="nb-btn nb-btn-secondary px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold neo:font-extrabold flex items-center gap-2 cursor-pointer"
               >
-                <LogIn className="w-4 h-4 text-[#123D32] dark:text-[#4CA7A1]" />
+                <LogIn className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                 <span>Masuk ke Akun</span>
               </button>
             )}
@@ -311,8 +311,8 @@ export const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
           {/* Guest Mode Indicator Badge */}
           {isGuest && (
             <div className="absolute top-3 left-3 z-10 pointer-events-none">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#123D32]/90 backdrop-blur-xs text-[#FAF7F0] border border-[#D6AD52] text-[11px] font-bold shadow-md">
-                <Clock className="w-3.5 h-3.5 text-[#D6AD52]" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg neo:rounded-md bg-[#013E37]/92 neo:bg-[#123D32]/90 backdrop-blur-xs text-[#FFFDF7] neo:text-[#FAF7F0] border border-[#D6AD52]/70 neo:border-[#D6AD52] text-[11px] font-bold shadow-md">
+                <Clock className="w-3.5 h-3.5 text-[#FFEFB3] neo:text-[#D6AD52]" />
                 <span>Pratinjau Tamu: {remainingSeconds}d tersisa</span>
               </div>
             </div>

@@ -113,24 +113,24 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
       {readingMode === 'toc' && (
         <div
           data-testid="article-toc-view"
-          className="space-y-5 sm:space-y-6 bg-white sm:bg-white sm:dark:bg-[#102C2B] border-0 sm:border-2 border-[#171717] dark:border-[#4CA7A1] shadow-none sm:shadow-[5px_5px_0px_#171717] dark:sm:shadow-[5px_5px_0px_#071918] rounded-none sm:rounded-lg p-0 sm:p-6 md:p-8 transition-all"
+          className="space-y-5 sm:space-y-6 bg-[#FFFDF7] border-0 sm:border sm:border-[#E6DEC8] shadow-none sm:shadow-[var(--dars-shadow)] rounded-none sm:rounded-xl neo:sm:border-2 neo:border-[#171717] neo:sm:shadow-[5px_5px_0px_#171717] neo:sm:rounded-lg p-0 sm:p-6 md:p-8 transition-all"
         >
           {/* Top Bar: Title, Count, "Baca Semua" button, and Font Controls */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#171717]/15 dark:border-[#4CA7A1]/30 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717]/15 pb-4">
             <div className="flex items-start sm:items-center gap-3">
-              <div className="p-2.5 rounded-md bg-[#123D32] dark:bg-[#4CA7A1] text-[#FAF7F0] dark:text-[#001722] border-2 border-[#171717] dark:border-[#001722] shadow-[2px_2px_0px_#171717] shrink-0">
+              <div className="p-2.5 rounded-lg neo:rounded-md bg-[#6C151E] text-[#FFFDF7] border border-[#6C151E] neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-2 neo:border-[#171717] neo:shadow-[2px_2px_0px_#171717] shrink-0">
                 <ListOrdered className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-base sm:text-lg font-extrabold font-serif-brand text-[#171717] dark:text-[#CEFEF1] leading-tight">
+                  <h3 className="text-base sm:text-lg font-extrabold font-serif-brand text-[#013E37] neo:text-[#171717] leading-tight">
                     Daftar Isi Pembahasan
                   </h3>
-                  <span className="nb-badge bg-[#123D32] text-[#CEFEF1] border-[#171717] text-[10px] font-bold">
+                  <span className="nb-badge bg-[#6C151E]/8 text-[#6C151E] border-[#6C151E]/25 neo:bg-[#123D32] neo:text-[#CEFEF1] neo:border-[#171717] text-[10px] font-bold">
                     {slides.length} {slides.length === 1 ? 'Poin' : 'Poin Pembahasan'}
                   </span>
                 </div>
-                <p className="text-xs text-[#525855] dark:text-[#A6D6C9] mt-0.5 leading-relaxed">
+                <p className="text-xs text-[#5C6358] neo:text-[#525855] mt-0.5 leading-relaxed">
                   Pilih salah satu poin pembahasan di bawah untuk membaca bagian tersebut, atau pilih <strong>Baca Semua</strong> untuk membaca naskah secara utuh.
                 </p>
               </div>
@@ -142,10 +142,10 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
                 type="button"
                 data-testid="read-all-articles-btn"
                 onClick={handleReadFullArticle}
-                className="px-4 py-2 rounded-md border-2 border-[#171717] dark:border-[#001722] bg-[#D6AD52] hover:bg-[#E5BE65] text-[#171923] text-xs font-black uppercase tracking-wider shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722] active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2 rounded-lg neo:rounded-md border border-[#013E37] bg-[#013E37] hover:bg-[#123D32] text-white neo:border-2 neo:border-[#171717] neo:bg-[#D6AD52] neo:hover:bg-[#E5BE65] neo:text-[#171923] text-xs font-black uppercase tracking-wider shadow-xs neo:shadow-[3px_3px_0px_#171717] active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
                 title="Baca seluruh isi artikel sekaligus dalam satu tampilan utuh"
               >
-                <BookOpen className="w-4 h-4 text-[#171923]" />
+                <BookOpen className="w-4 h-4" />
                 <span>Baca Semua</span>
               </button>
 
@@ -164,10 +164,10 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
 
           {/* Admin Guidance Notice (when article has no H1 and fallback is active) */}
           {fallbackUsed && isAdmin && (
-            <div className="p-3.5 rounded-md bg-[#FAF7F0] dark:bg-[#0D2B36] border-2 border-[#D6AD52] text-[#171717] dark:text-[#CEFEF1] text-xs flex items-start gap-2.5">
-              <Info className="w-4 h-4 text-[#D6AD52] shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-xl neo:rounded-md bg-[#FAF7F0] neo:bg-[#FAF7F0] border border-[#D6AD52] neo:border-2 neo:border-[#D6AD52] text-[#182C25] neo:text-[#171717] text-xs flex items-start gap-2.5">
+              <Info className="w-4 h-4 text-[#013E37] neo:text-[#D6AD52] shrink-0 mt-0.5" />
               <div>
-                <strong className="block text-[#123D32] dark:text-[#D6AD52]">Panduan Format Artikel Admin:</strong>
+                <strong className="block text-[#013E37] neo:text-[#123D32]">Panduan Format Artikel Admin:</strong>
                 Artikel ini saat ini disajikan dalam 1 pembahasan utuh. Anda dapat membaginya menjadi beberapa bagian dan memperbarui daftar isi secara otomatis dengan menandai judul pembahasan menggunakan format <strong>Heading 1 (H1)</strong> di editor.
               </div>
             </div>
@@ -180,25 +180,25 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
                 key={slide.id}
                 type="button"
                 onClick={() => handleSelectSlide(idx)}
-                className="w-full text-left p-4 sm:p-5 rounded-lg bg-[#FAF7F0] dark:bg-[#0D2B36] hover:bg-[#F5DABF] dark:hover:bg-[#1A4542] border-2 border-[#171717] dark:border-[#4CA7A1] shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722] hover:shadow-[4px_4px_0px_#171717] hover:-translate-y-0.5 transition-all duration-150 flex items-center justify-between gap-4 cursor-pointer group"
+                className="w-full text-left p-4 sm:p-5 rounded-xl neo:rounded-lg bg-[#FAF7F0] hover:bg-[#FFEFB3]/60 border border-[#E6DEC8] hover:border-[#D6AD52] shadow-xs hover:shadow-sm neo:bg-[#FAF7F0] neo:hover:bg-[#F5DABF] neo:border-2 neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717] neo:hover:shadow-[4px_4px_0px_#171717] hover:-translate-y-0.5 transition-all duration-150 flex items-center justify-between gap-4 cursor-pointer group"
                 data-testid={`article-toc-item-${idx}`}
               >
                 <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-[#6C151E] dark:bg-[#4CA7A1] text-[#FAF7F0] dark:text-[#001722] font-black text-sm sm:text-base flex items-center justify-center shrink-0 border-2 border-[#171717] group-hover:scale-105 transition-transform">
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg neo:rounded-md bg-[#6C151E] text-[#FFFDF7] neo:bg-[#6C151E] neo:text-[#FAF7F0] font-black text-sm sm:text-base flex items-center justify-center shrink-0 border border-[#6C151E] neo:border-2 neo:border-[#171717] group-hover:scale-105 transition-transform">
                     {idx + 1}
                   </div>
                   <div className="min-w-0">
                     <h4
-                      className="text-sm sm:text-base font-extrabold font-serif text-[#171717] dark:text-[#CEFEF1] group-hover:text-[#6C151E] dark:group-hover:text-white leading-snug"
+                      className="text-sm sm:text-base font-extrabold font-serif text-[#182C25] group-hover:text-[#6C151E] neo:text-[#171717] neo:group-hover:text-[#6C151E] leading-snug"
                       dangerouslySetInnerHTML={{ __html: autoWrapArabicText(slide.title) }}
                     />
-                    <span className="text-[11px] text-[#525855] dark:text-[#A6D6C9] font-medium block mt-0.5">
+                    <span className="text-[11px] text-[#5C6358] neo:text-[#525855] font-medium block mt-0.5">
                       Klik untuk membuka bagian pembahasan #{idx + 1}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 shrink-0 text-xs font-black text-[#6C151E] dark:text-[#4CA7A1] group-hover:translate-x-1 transition-transform">
+                <div className="flex items-center gap-1.5 shrink-0 text-xs font-black text-[#6C151E] neo:text-[#6C151E] group-hover:translate-x-1 transition-transform">
                   <span className="hidden sm:inline">Buka Bagian</span>
                   <ChevronRight className="w-4 h-4" />
                 </div>
@@ -207,14 +207,14 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
           </div>
 
           {/* Bottom Callout to Read Full Article */}
-          <div className="pt-4 border-t-2 border-[#171717]/10 dark:border-[#4CA7A1]/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#FAF7F0]/60 dark:bg-[#0D2B36]/60 p-3.5 rounded-lg">
-            <div className="text-xs text-[#525855] dark:text-[#A6D6C9]">
+          <div className="pt-4 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#FAF7F0] neo:bg-[#FAF7F0]/60 p-3.5 rounded-xl neo:rounded-lg">
+            <div className="text-xs text-[#5C6358] neo:text-[#525855]">
               Ingin membaca keseluruhan naskah secara berurutan dalam satu tampilan utuh tanpa jeda slide?
             </div>
             <button
               type="button"
               onClick={handleReadFullArticle}
-              className="px-3.5 py-1.5 rounded-md border border-[#171717] dark:border-[#4CA7A1] bg-[#123D32] text-[#FAF7F0] dark:bg-[#4CA7A1] dark:text-[#001722] text-xs font-bold hover:opacity-90 transition cursor-pointer flex items-center gap-1.5 shrink-0"
+              className="px-3.5 py-1.5 rounded-lg neo:rounded-md border border-[#013E37] neo:border-[#171717] bg-[#013E37] neo:bg-[#123D32] text-white neo:text-[#FAF7F0] text-xs font-bold hover:bg-[#123D32] transition cursor-pointer flex items-center gap-1.5 shrink-0"
             >
               <BookOpen className="w-3.5 h-3.5" />
               <span>Buka Mode Baca Semua</span>
@@ -225,18 +225,14 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
 
       {/* =========================================================================
           VIEW 2: TAMPILAN POIN PEMBAHASAN / SLIDE AKTIF
-          - Menampilkan pembahasan yang berkaitan dengan H1 yang dipilih
-          - Mempertahankan seluruh format (H2, H3, paragraf, teks Arab, tabel, gambar)
-          - Navigasi: Sebelumnya (dengan judul tujuan), Selanjutnya, Kembali ke Daftar Isi
-          - Judul H1 dapat diklik untuk kembali ke Daftar Isi
-         ========================================================================= */}
+          ========================================================================= */}
       {readingMode === 'slide' && currentSlide && navInfo && (
         <div
           data-testid="article-slide-view"
-          className="space-y-5 sm:space-y-6 bg-white sm:bg-white sm:dark:bg-[#102C2B] border-0 sm:border-2 border-[#171717] dark:border-[#4CA7A1] shadow-none sm:shadow-[5px_5px_0px_#171717] dark:sm:shadow-[5px_5px_0px_#071918] rounded-none sm:rounded-lg p-0 sm:p-6 md:p-8 transition-all"
+          className="space-y-5 sm:space-y-6 bg-[#FFFDF7] border-0 sm:border sm:border-[#E6DEC8] shadow-none sm:shadow-[var(--dars-shadow)] rounded-none sm:rounded-xl neo:sm:border-2 neo:border-[#171717] neo:sm:shadow-[5px_5px_0px_#171717] neo:sm:rounded-lg p-0 sm:p-6 md:p-8 transition-all"
         >
           {/* Top Control Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#171717] dark:border-[#4CA7A1] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] pb-4">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -248,14 +244,14 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
                 <span>Daftar Isi</span>
               </button>
 
-              <span className="nb-badge bg-[#6C151E] text-[#FFF5E9] border-[#171717] text-[11px] font-bold">
+              <span className="nb-badge bg-[#6C151E] text-[#FFFDF7] border-[#6C151E] neo:bg-[#6C151E] neo:text-[#FFF5E9] neo:border-[#171717] text-[11px] font-bold">
                 Pembahasan {currentSlide.index + 1} dari {slides.length}
               </span>
 
               <button
                 type="button"
                 onClick={handleReadFullArticle}
-                className="px-3 py-1 text-xs font-bold rounded border border-[#171717] dark:border-[#4CA7A1] bg-[#FAF7F0] dark:bg-[#0D2B36] text-[#171717] dark:text-[#CEFEF1] hover:bg-[#D6AD52] hover:text-[#171717] transition flex items-center gap-1.5 cursor-pointer ml-1"
+                className="px-3 py-1 text-xs font-bold rounded-lg neo:rounded border border-[#E6DEC8] neo:border-[#171717] bg-[#FAF7F0] neo:bg-[#FAF7F0] text-[#013E37] neo:text-[#171717] hover:bg-[#FFEFB3]/70 neo:hover:bg-[#D6AD52] transition flex items-center gap-1.5 cursor-pointer ml-1"
                 title="Beralih ke mode Baca Semua"
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -284,10 +280,10 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
               title="Klik judul untuk kembali ke daftar isi"
             >
               <h2
-                className="text-xl sm:text-2xl md:text-3xl font-bold font-serif text-[#6C151E] dark:text-[#CEFEF1] group-hover:text-[#123D32] dark:group-hover:text-[#F5DABF] transition-colors leading-snug"
+                className="text-xl sm:text-2xl md:text-3xl font-bold font-serif text-[#6C151E] group-hover:text-[#013E37] neo:text-[#6C151E] neo:group-hover:text-[#123D32] transition-colors leading-snug"
                 dangerouslySetInnerHTML={{ __html: autoWrapArabicText(currentSlide.title) }}
               />
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#6C151E] dark:text-[#4CA7A1] underline group-hover:text-[#171717] dark:group-hover:text-white mt-1 transition-colors">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#013E37] group-hover:text-[#6C151E] neo:text-[#6C151E] underline neo:group-hover:text-[#171717] mt-1 transition-colors">
                 <ListOrdered className="w-3 h-3" />
                 <span>Klik judul untuk kembali ke daftar isi</span>
               </span>
@@ -297,20 +293,20 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
           {/* Slide Body Content (H2, H3, paragraphs, Arabic verses, tables, etc.) */}
           {currentSlide.htmlContent ? (
             <div
-              className="prose dark:prose-invert max-w-none text-[#171717] dark:text-[#CEFEF1] leading-relaxed space-y-4 font-sans blog-content"
+              className="prose max-w-none text-[#182C25] neo:text-[#171717] leading-relaxed space-y-4 font-sans blog-content"
               onClick={onTextClick}
               dangerouslySetInnerHTML={{
                 __html: renderFormattedContentHtml(currentSlide.htmlContent)
               }}
             />
           ) : (
-            <p className="text-xs italic text-[#525855] dark:text-[#A6D6C9]">
+            <p className="text-xs italic text-[#5C6358] neo:text-[#525855]">
               Tidak ada catatan tambahan di bawah judul ini. Silakan lanjut ke pembahasan berikutnya.
             </p>
           )}
 
           {/* Bottom Slide Navigation Bar */}
-          <div className="pt-6 border-t-2 border-[#171717] dark:border-[#4CA7A1] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div className="pt-6 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             {/* Tombol Sebelumnya */}
             <div className="flex-1 min-w-0">
               {!navInfo.isFirst && navInfo.prevSlide ? (
@@ -373,9 +369,6 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
 
       {/* =========================================================================
           VIEW 3: MODE BACA SEMUA (Full Article Content)
-          - Menampilkan seluruh isi artikel secara berurutan dalam satu tampilan utuh
-          - Tidak memecah artikel menjadi slide terpisah
-          - Menyediakan tombol untuk kembali ke Daftar Isi
          ========================================================================= */}
       {readingMode === 'full' && (
         <div
@@ -383,7 +376,7 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
           className="space-y-6 animate-fade-in"
         >
           {/* Top Control Bar for Full Mode */}
-          <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 sm:p-3.5 bg-white sm:bg-[#FAF7F0] sm:dark:bg-[#102C2B] rounded-none sm:rounded-lg border-0 border-b-2 sm:border-2 border-[#171717] dark:border-[#4CA7A1] shadow-none sm:shadow-[3px_3px_0px_#171717]">
+          <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 sm:p-3.5 bg-[#FFFDF7] sm:bg-[#FAF7F0] neo:sm:bg-[#FAF7F0] rounded-none sm:rounded-xl neo:sm:rounded-lg border-0 border-b sm:border border-[#E6DEC8] neo:border-b-2 neo:sm:border-2 neo:border-[#171717] shadow-none neo:sm:shadow-[3px_3px_0px_#171717]">
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
@@ -395,7 +388,7 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
                 <span>Daftar Isi</span>
               </button>
 
-              <span className="nb-badge bg-[#123D32] text-[#CEFEF1] border-[#171717] text-[11px] font-extrabold flex items-center gap-1.5">
+              <span className="nb-badge bg-[#013E37] text-white border-[#013E37] neo:bg-[#123D32] neo:text-[#CEFEF1] neo:border-[#171717] text-[11px] font-extrabold flex items-center gap-1.5">
                 <BookOpen className="w-3 h-3" />
                 <span>Mode Baca Semua (Naskah Utuh)</span>
               </span>
@@ -417,7 +410,7 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
           <div
             ref={contentBodyRef}
             data-testid="article-body-content"
-            className="prose dark:prose-invert max-w-none sm:max-w-[68ch] mx-auto text-[#171717] dark:text-[#CEFEF1] leading-relaxed space-y-3.5 sm:space-y-4 font-sans blog-content"
+            className="prose max-w-none sm:max-w-[68ch] mx-auto text-[#182C25] neo:text-[#171717] leading-relaxed space-y-3.5 sm:space-y-4 font-sans blog-content"
             onClick={onTextClick}
             dangerouslySetInnerHTML={{
               __html: renderFormattedContentHtml(rawContent || '')
@@ -425,7 +418,7 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
           />
 
           {/* Bottom Bar: Back to TOC Button */}
-          <div className="pt-6 border-t-2 border-[#171717]/15 dark:border-[#4CA7A1]/30 flex items-center justify-between">
+          <div className="pt-6 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717]/15 flex items-center justify-between">
             <button
               type="button"
               onClick={handleBackToToc}
@@ -436,7 +429,7 @@ export const ArticleReadingViewer: React.FC<ArticleReadingViewerProps> = ({
               <span>Kembali ke Daftar Isi</span>
             </button>
 
-            <span className="text-xs text-[#525855] dark:text-[#A6D6C9] font-medium">
+            <span className="text-xs text-[#5C6358] neo:text-[#525855] font-medium">
               Selesai membaca seluruh naskah
             </span>
           </div>

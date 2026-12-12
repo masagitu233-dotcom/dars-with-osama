@@ -380,4 +380,14 @@ export interface LibraryVisitStats {
   updatedAt: string;
 }
 
+export type SiteThemeId = 'elegant-minimalist' | 'neo-brutalist';
+
+export interface SiteAppearanceSettings {
+  id: string;
+  theme: SiteThemeId;
+  updatedAt: string;
+  updatedBy?: string;
+  updatedByEmail?: string;
+}
+
 

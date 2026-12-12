@@ -313,19 +313,19 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
       {/* HEADER BANNER */}
       <div
         data-aos="fade-up"
-        className="relative overflow-hidden rounded-lg bg-[#0F3D3A] text-[#F5DABF] p-5 sm:p-6 border-2 border-[#171717] shadow-[5px_5px_0px_#171717]"
+        className="relative overflow-hidden rounded-xl neo:rounded-lg bg-[#013E37] text-white neo:bg-[#0F3D3A] neo:text-[#F5DABF] p-5 sm:p-6 border border-[#013E37] shadow-[0_6px_24px_rgba(1,62,55,0.14)] neo:border-2 neo:border-[#171717] neo:shadow-[5px_5px_0px_#171717]"
       >
         <div className="relative z-10 max-w-2xl space-y-2.5 sm:space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#D6AD52] border-2 border-[#171717] text-[#0F3D3A] text-[11px] font-extrabold uppercase tracking-wider">
-            <Sparkles className="w-3 h-3 text-[#0F3D3A]" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md neo:rounded bg-[#123D32] text-[#FFEFB3] border border-[#D6AD52]/40 neo:bg-[#D6AD52] neo:border-2 neo:border-[#171717] neo:text-[#0F3D3A] text-[11px] font-bold neo:font-extrabold uppercase tracking-wider">
+            <Sparkles className="w-3 h-3 text-[#D6AD52] neo:text-[#0F3D3A]" />
             <span>Ruang Bimbingan & Konsultasi Syar'i</span>
           </div>
 
-          <h1 className="dars-page-title font-bold font-serif text-[#F5DABF]">
+          <h1 className="dars-page-title font-bold font-serif text-white neo:text-[#F5DABF]">
             Konsultasi & Tanya Jawab Pembelajaran
           </h1>
 
-          <p className="text-xs sm:text-[13px] text-[#F5DABF]/90 leading-relaxed font-sans">
+          <p className="text-xs sm:text-[13px] text-white/85 neo:text-[#F5DABF]/90 leading-relaxed font-sans">
             Ajukan pertanyaan seputar materi pelajaran, pemahaman kitab, maupun pertanyaan pribadi secara tertutup dan aman bersama Ustaz & Pembimbing.
           </p>
 
@@ -347,29 +347,29 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
 
       {authLoading ? (
         <div className="max-w-2xl mx-auto px-4 py-12 text-center space-y-3">
-          <div className="w-9 h-9 border-3 border-[#123D32] dark:border-[#4CA7A1] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-sm text-[#171717] dark:text-[#CEFEF1] font-bold">
+          <div className="w-9 h-9 border-3 border-[#013E37] neo:border-[#123D32] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-sm text-[#182C25] neo:text-[#171717] font-bold">
             Memeriksa status akun siswa...
           </p>
         </div>
       ) : !user ? (
         /* NON-LOGGED IN STATE NOTICE */
         <div data-aos="fade-up" className="p-6 text-center nb-card space-y-3.5">
-          <div className="w-14 h-14 rounded-md bg-[#001722] border-2 border-[#171717] dark:border-[#4CA7A1] text-[#CEFEF1] flex items-center justify-center mx-auto shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722]">
+          <div className="w-14 h-14 rounded-xl neo:rounded-md bg-[#013E37] border border-[#013E37] text-[#FFEFB3] neo:bg-[#001722] neo:border-2 neo:border-[#171717] neo:text-[#CEFEF1] flex items-center justify-center mx-auto shadow-sm neo:shadow-[3px_3px_0px_#171717]">
             <Lock className="w-7 h-7" />
           </div>
           <div className="space-y-1.5 max-w-md mx-auto">
-            <h3 className="text-lg font-bold font-serif text-[#171717] dark:text-[#CEFEF1]">
+            <h3 className="text-lg font-bold font-serif text-[#013E37] neo:text-[#171717]">
               Silakan Masuk ke Akun Dars with Osama
             </h3>
-            <p className="text-xs text-[#525855] dark:text-[#A6D6C9] leading-relaxed">
+            <p className="text-xs text-[#5C6358] neo:text-[#525855] leading-relaxed">
               Silakan masuk ke akun Dars with Osama untuk mengajukan pertanyaan konsultasi baru dan menerima balasan resmi dari admin/ustaz.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <button
               onClick={() => openAuthModal('login')}
-              className="nb-btn nb-btn-gold px-6 py-2.5 text-xs sm:text-sm"
+              className="nb-btn nb-btn-primary px-6 py-2.5 text-xs sm:text-sm"
             >
               Masuk
             </button>
@@ -384,26 +384,26 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
       ) : readingLoading ? (
         /* LOADING READING VIEW */
         <div className="nb-card p-12 text-center space-y-4">
-          <div className="w-10 h-10 border-3 border-[#123D32] dark:border-[#4CA7A1] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs font-bold text-[#525855] dark:text-[#A6D6C9]">
+          <div className="w-10 h-10 border-3 border-[#013E37] neo:border-[#123D32] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-xs font-bold text-[#5C6358] neo:text-[#525855]">
             Memuat naskah konsultasi...
           </p>
         </div>
       ) : readingError ? (
         /* ERROR / ACCESS DENIED VIEW */
-        <div className="nb-card p-8 space-y-5 border-2 border-[#C94A4A] bg-[#FFF5E9] dark:bg-[#1C1618]">
-          <div className="flex items-center gap-3 text-[#B42318] dark:text-[#F04438]">
+        <div className="nb-card p-8 space-y-5 border border-red-200 bg-red-50 neo:border-2 neo:border-[#C94A4A] neo:bg-[#FFF5E9]">
+          <div className="flex items-center gap-3 text-[#B42318]">
             <ShieldAlert className="w-8 h-8 shrink-0" />
             <div>
-              <h3 className="font-extrabold text-base sm:text-lg font-serif text-[#171717] dark:text-[#CEFEF1]">
+              <h3 className="font-bold neo:font-extrabold text-base sm:text-lg font-serif text-[#182C25] neo:text-[#171717]">
                 Akses Konsultasi Terbatas
               </h3>
-              <p className="text-xs text-[#B42318] dark:text-[#F04438] font-bold">
+              <p className="text-xs text-[#B42318] font-bold">
                 {readingError}
               </p>
             </div>
           </div>
-          <p className="text-xs text-[#525855] dark:text-[#A6D6C9] leading-relaxed">
+          <p className="text-xs text-[#5C6358] neo:text-[#525855] leading-relaxed">
             Konsultasi pribadi dilindungi oleh sistem keamanan Firebase dan hanya dapat diakses oleh penanya asli atau admin berwenang.
           </p>
           <button
@@ -428,11 +428,11 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
           return (
             <div className="space-y-5 font-sans">
               {/* Top Navigation & Text Resizer Controls */}
-              <div data-aos="fade-up" className="flex flex-wrap items-center justify-between gap-3 nb-card p-3 sm:p-3.5 bg-white dark:bg-[#16263D]">
+              <div data-aos="fade-up" className="flex flex-wrap items-center justify-between gap-3 nb-card p-3 sm:p-3.5 bg-[#FFFDF7]">
                 <button
                   type="button"
                   onClick={handleCloseReadingView}
-                  className="nb-btn nb-btn-secondary px-3 py-1.5 text-xs flex items-center gap-2 font-extrabold"
+                  className="nb-btn nb-btn-secondary px-3 py-1.5 text-xs flex items-center gap-2 font-bold neo:font-extrabold"
                   title="Kembali ke formulir dan riwayat konsultasi saya"
                 >
                   <ArrowLeft className="w-4 h-4" />
@@ -440,7 +440,7 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                 </button>
 
                 <div className="flex items-center gap-2 ml-auto">
-                  <span className="text-[11px] font-bold text-slate-500 hidden sm:inline">
+                  <span className="text-[11px] font-bold text-[#5C6358] hidden sm:inline">
                     Ukuran Teks:
                   </span>
                   <ReadingFontControls
@@ -458,16 +458,16 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
               </div>
 
               {/* Main Reading Card */}
-              <article className="nb-card p-4 sm:p-6 bg-white dark:bg-[#16263D] space-y-5 border-2 border-charcoal dark:border-[#34465D]">
+              <article className="nb-card p-4 sm:p-6 bg-[#FFFDF7] space-y-5 border border-[#E6DEC8] neo:border-2 neo:border-charcoal">
                 {/* Header Information: Badges, Title, & Metadata */}
-                <header data-aos="fade-up" className="space-y-3 pb-4 border-b-2 border-charcoal dark:border-[#34465D]">
+                <header data-aos="fade-up" className="space-y-3 pb-4 border-b border-[#E6DEC8] neo:border-b-2 neo:border-charcoal">
                   <div className="flex flex-wrap items-center gap-2">
                     {/* Category Badge */}
                     <span
                       className={`nb-badge ${
                         item.category === 'private'
-                          ? 'bg-[#001722] text-[#CEFEF1] border-[#171717]'
-                          : 'bg-[#0D2B36] text-[#CEFEF1] border-[#171717]'
+                          ? 'bg-[#FAF7F0] text-[#013E37] border-[#D6AD52]/60 neo:bg-[#001722] neo:text-[#CEFEF1] neo:border-[#171717]'
+                          : 'bg-[#F5DABF]/75 text-[#4A2F17] border-[#E0B98E] neo:bg-[#0D2B36] neo:text-[#CEFEF1] neo:border-[#171717]'
                       }`}
                     >
                       {item.category === 'private' ? (
@@ -487,8 +487,8 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                     <span
                       className={`nb-badge ${
                         isAnswered
-                          ? 'bg-[#123D32] text-[#D6AD52] dark:bg-[#4CA7A1] dark:text-[#001722]'
-                          : 'bg-[#C94A4A] text-white'
+                          ? 'bg-[#013E37] text-[#FFEFB3] border-[#013E37] neo:bg-[#123D32] neo:text-[#D6AD52] neo:border-[#171717]'
+                          : 'bg-[#C94A4A] text-white border-[#C94A4A] neo:border-[#171717]'
                       }`}
                     >
                       {isAnswered ? (
@@ -506,26 +506,26 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
 
                     {/* Publication Status Badge */}
                     {item.isPublished && (
-                      <span className="nb-badge bg-[#3478F6] text-white">
+                      <span className="nb-badge bg-[#FFEFB3] text-[#013E37] border-[#D6AD52]/70 neo:bg-[#D6AD52] neo:text-[#171717]">
                         <span>👁 Terbit di Q&A Publik</span>
                       </span>
                     )}
                   </div>
 
                   {/* Title / Topic */}
-                  <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-serif-brand text-charcoal dark:text-offwhite leading-tight">
+                  <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold neo:font-extrabold font-serif-brand text-[#013E37] neo:text-charcoal leading-tight">
                     {item.title}
                   </h1>
 
                   {/* Metadata Row: Anonymous Identity & Question Date */}
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400 font-medium">
-                    <span className="flex items-center gap-1.5 font-bold text-charcoal dark:text-offwhite">
-                      <UserCheck className="w-4 h-4 text-[#123D32] dark:text-[#4CA7A1]" />
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-[#5C6358] font-medium">
+                    <span className="flex items-center gap-1.5 font-bold text-[#182C25] neo:text-charcoal">
+                      <UserCheck className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                       <span>Penanya: Penanya (Anonim)</span>
                     </span>
 
                     <span className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                      <Calendar className="w-3.5 h-3.5 text-[#7A7F78]" />
                       <span>
                         Diajukan pada{' '}
                         {new Date(item.createdAt).toLocaleDateString('id-ID', {
@@ -540,13 +540,13 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
 
                 {/* Section: Pertanyaan Lengkap */}
                 <section className="space-y-2">
-                  <div className="p-4 sm:p-5 rounded-md bg-[#FAF7F0] dark:bg-[#0D2B36] border-2 border-charcoal dark:border-[#4CA7A1] space-y-2">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#123D32] dark:text-[#A6D6C9] block border-b border-charcoal/15 dark:border-[#4CA7A1]/20 pb-1.5">
+                  <div className="p-4 sm:p-5 rounded-xl neo:rounded-md bg-[#FAF7F0] border border-[#E6DEC8] neo:bg-[#FAF7F0] neo:border-2 neo:border-charcoal space-y-2">
+                    <span className="text-[10px] font-bold neo:font-extrabold uppercase tracking-wider text-[#013E37] neo:text-[#123D32] block border-b border-[#E6DEC8] neo:border-charcoal/15 pb-1.5">
                       Pertanyaan Lengkap:
                     </span>
                     <div
                       style={fontControl.style}
-                      className="reading-scalable-text text-[#171717] dark:text-[#CEFEF1] leading-relaxed whitespace-pre-line font-sans text-xs sm:text-sm"
+                      className="reading-scalable-text text-[#182C25] neo:text-[#171717] leading-relaxed whitespace-pre-line font-sans text-xs sm:text-sm"
                       dangerouslySetInnerHTML={{ __html: autoWrapArabicText(item.content) }}
                     />
                   </div>
@@ -555,15 +555,15 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                 {/* Section: Jawaban Resmi Ustaz / Pembimbing */}
                 {hasReply ? (
                   <section className="space-y-4 pt-2">
-                    <div className="p-4 sm:p-6 rounded-md bg-white dark:bg-[#0D2B36] border-2 border-charcoal dark:border-[#4CA7A1] border-l-4 border-l-[#123D32] dark:border-l-[#4CA7A1] space-y-4">
+                    <div className="p-4 sm:p-6 rounded-xl neo:rounded-md bg-[#FFFDF7] border border-[#E6DEC8] border-l-4 border-l-[#013E37] neo:border-2 neo:border-charcoal neo:border-l-4 neo:border-l-[#123D32] space-y-4">
                       {/* Answer Header Bar */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-charcoal dark:border-[#4CA7A1]">
-                        <div className="flex items-center gap-2 text-xs sm:text-sm font-bold font-serif text-[#123D32] dark:text-[#CEFEF1]">
-                          <ShieldCheck className="w-4 h-4 text-[#123D32] dark:text-[#4CA7A1]" />
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#E6DEC8] neo:border-b-2 neo:border-charcoal">
+                        <div className="flex items-center gap-2 text-xs sm:text-sm font-bold font-serif text-[#013E37] neo:text-[#123D32]">
+                          <ShieldCheck className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                           <span>Jawaban Resmi Ustaz / Pembimbing Dars with Osama:</span>
                         </div>
                         {item.repliedAt && (
-                          <span className="text-[11px] font-bold text-slate-500 dark:text-[#A6D6C9]">
+                          <span className="text-[11px] font-bold text-[#5C6358]">
                             {new Date(item.repliedAt).toLocaleDateString('id-ID', {
                               day: 'numeric',
                               month: 'long',
@@ -585,26 +585,26 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                   </section>
                 ) : (
                   /* Answer Not Yet Available Notice */
-                  <section className="p-6 rounded-md bg-[#FAF7F0] dark:bg-[#0D2B36] border-2 border-charcoal dark:border-[#4CA7A1] border-l-4 border-l-amber-500 space-y-2.5">
-                    <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold font-serif text-amber-800 dark:text-amber-400">
+                  <section className="p-6 rounded-xl neo:rounded-md bg-[#FAF7F0] border border-[#E6DEC8] border-l-4 border-l-amber-500 neo:bg-[#FAF7F0] neo:border-2 neo:border-charcoal neo:border-l-4 neo:border-l-amber-500 space-y-2.5">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold neo:font-extrabold font-serif text-amber-800">
                       <Clock className="w-4 h-4 animate-pulse" />
                       <span>Jawaban Belum Tersedia</span>
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-[#A6D6C9] leading-relaxed font-sans">
+                    <p className="text-xs text-[#5C6358] neo:text-slate-600 leading-relaxed font-sans">
                       Pertanyaan Anda telah kami terima dan saat ini sedang dalam proses penelaahan oleh Ustaz & Pembimbing Dars with Osama. Silakan kembali ke halaman ini secara berkala untuk membaca jawaban resmi.
                     </p>
                   </section>
                 )}
 
                 {/* SECTION: RANGKAIAN DISKUSI LANJUTAN */}
-                <section className="p-4 sm:p-6 rounded-md bg-[#FAF7F0] dark:bg-[#0D2B36] border-2 border-charcoal dark:border-[#4CA7A1] space-y-4 font-sans">
-                  <div className="flex items-center justify-between border-b-2 border-charcoal/15 dark:border-[#4CA7A1]/30 pb-3">
-                    <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold font-serif text-[#123D32] dark:text-[#CEFEF1]">
-                      <CornerDownRight className="w-4.5 h-4.5 text-[#123D32] dark:text-[#4CA7A1]" />
+                <section className="p-4 sm:p-6 rounded-xl neo:rounded-md bg-[#FAF7F0] border border-[#E6DEC8] neo:bg-[#FAF7F0] neo:border-2 neo:border-charcoal space-y-4 font-sans">
+                  <div className="flex items-center justify-between border-b border-[#E6DEC8] neo:border-b-2 neo:border-charcoal/15 pb-3">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold neo:font-extrabold font-serif text-[#013E37] neo:text-[#123D32]">
+                      <CornerDownRight className="w-4.5 h-4.5 text-[#013E37] neo:text-[#123D32]" />
                       <span>Rangkaian Diskusi Lanjutan ({followups.length})</span>
                     </div>
                     {followupsLoading && (
-                      <span className="text-[11px] text-slate-500 dark:text-[#A6D6C9] font-bold animate-pulse">
+                      <span className="text-[11px] text-[#5C6358] font-bold animate-pulse">
                         Memuat diskusi...
                       </span>
                     )}
@@ -615,10 +615,10 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                       {followups.map((f, idx) => (
                         <div
                           key={f.id}
-                          className="p-4 rounded-md bg-white dark:bg-[#16263D] border-2 border-charcoal dark:border-[#34465D] space-y-3 shadow-2xs"
+                          className="p-4 rounded-xl neo:rounded-md bg-[#FFFDF7] border border-[#E6DEC8] neo:border-2 neo:border-charcoal space-y-3 shadow-2xs"
                         >
-                          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-[#A6D6C9] font-bold pb-2 border-b border-slate-200 dark:border-slate-700/60">
-                            <span className="text-[#123D32] dark:text-[#CEFEF1]">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5C6358] font-bold pb-2 border-b border-[#E6DEC8] neo:border-slate-200">
+                            <span className="text-[#013E37] neo:text-[#123D32]">
                               #{idx + 1} Pertanyaan Lanjutan ({f.studentName || 'Penanya'})
                             </span>
                             <span>
@@ -632,20 +632,20 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                             </span>
                           </div>
 
-                          <p className="text-xs sm:text-sm text-[#171717] dark:text-[#CEFEF1] leading-relaxed whitespace-pre-line font-sans">
+                          <p className="text-xs sm:text-sm text-[#182C25] neo:text-[#171717] leading-relaxed whitespace-pre-line font-sans">
                             {f.content}
                           </p>
 
                           {/* Admin Reply to Followup if present */}
                           {f.replyContent ? (
-                            <div className="p-3.5 rounded-md bg-[#FAF7F0] dark:bg-[#0D2B36] border-2 border-charcoal dark:border-[#4CA7A1] border-l-4 border-l-[#123D32] space-y-1.5 mt-2">
-                              <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold text-[#123D32] dark:text-[#4CA7A1]">
+                            <div className="p-3.5 rounded-lg neo:rounded-md bg-[#FAF7F0] border border-[#E6DEC8] border-l-4 border-l-[#013E37] neo:bg-[#FAF7F0] neo:border-2 neo:border-charcoal neo:border-l-4 neo:border-l-[#123D32] space-y-1.5 mt-2">
+                              <div className="flex items-center justify-between gap-2 text-[11px] font-bold neo:font-extrabold text-[#013E37] neo:text-[#123D32]">
                                 <span className="flex items-center gap-1.5">
                                   <ShieldCheck className="w-3.5 h-3.5" />
                                   <span>Jawaban Ustaz / Admin:</span>
                                 </span>
                                 {f.repliedAt && (
-                                  <span className="font-normal text-slate-500 dark:text-[#A6D6C9]">
+                                  <span className="font-normal text-[#5C6358]">
                                     {new Date(f.repliedAt).toLocaleDateString('id-ID', {
                                       day: 'numeric',
                                       month: 'short',
@@ -654,12 +654,12 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                                   </span>
                                 )}
                               </div>
-                              <p className="text-xs text-[#171717] dark:text-[#CEFEF1] leading-relaxed whitespace-pre-line font-sans">
+                              <p className="text-xs text-[#182C25] neo:text-[#171717] leading-relaxed whitespace-pre-line font-sans">
                                 {f.replyContent}
                               </p>
                             </div>
                           ) : (
-                            <div className="p-2.5 rounded bg-amber-50 dark:bg-[#0D2B36] border border-amber-300 dark:border-amber-600/50 text-amber-800 dark:text-amber-400 text-[11px] font-extrabold flex items-center gap-1.5">
+                            <div className="p-2.5 rounded-lg neo:rounded bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold neo:font-extrabold flex items-center gap-1.5">
                               <Clock className="w-3.5 h-3.5 animate-pulse shrink-0" />
                               <span>Menunggu Balasan Ustaz / Admin untuk pertanyaan lanjutan ini</span>
                             </div>
@@ -673,7 +673,7 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                   {user && (item.studentId === user.uid || userProfile?.role === 'admin') ? (
                     <form onSubmit={handleSendFollowup} className="pt-2 space-y-3">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-extrabold uppercase tracking-wider text-charcoal dark:text-offwhite block">
+                        <label className="text-xs font-bold neo:font-extrabold uppercase tracking-wider text-[#182C25] neo:text-charcoal block">
                           Ajukan Pertanyaan Lanjutan / Lanjutkan Diskusi:
                         </label>
                         <textarea
@@ -687,15 +687,15 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                       </div>
 
                       {followupError && (
-                        <div className="p-2.5 bg-[#C94A4A]/20 border border-[#C94A4A] text-[#171717] dark:text-[#CEFEF1] text-xs font-bold rounded-md flex items-center gap-2">
+                        <div className="p-2.5 bg-red-50 border border-red-200 neo:bg-[#C94A4A]/20 neo:border-[#C94A4A] text-red-700 neo:text-[#171717] text-xs font-bold rounded-lg neo:rounded-md flex items-center gap-2">
                           <AlertCircle className="w-4 h-4 shrink-0 text-[#C94A4A]" />
                           <span>{followupError}</span>
                         </div>
                       )}
 
                       {followupSuccess && (
-                        <div className="p-2.5 bg-[#0D2B36] border border-[#4CA7A1] text-[#CEFEF1] text-xs font-bold rounded-md flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#4CA7A1]" />
+                        <div className="p-2.5 bg-[#FFEFB3]/65 border border-[#D6AD52]/60 text-[#013E37] neo:bg-[#0D2B36] neo:border-[#4CA7A1] neo:text-[#CEFEF1] text-xs font-bold rounded-lg neo:rounded-md flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#013E37] neo:text-[#4CA7A1]" />
                           <span>{followupSuccess}</span>
                         </div>
                       )}
@@ -704,7 +704,7 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                         <button
                           type="submit"
                           disabled={submittingFollowup}
-                          className="nb-btn nb-btn-gold px-4 py-2.5 text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                          className="nb-btn nb-btn-primary neo:nb-btn-gold px-4 py-2.5 text-xs font-bold neo:font-extrabold inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
                         >
                           <Send className="w-3.5 h-3.5" />
                           <span>
@@ -717,11 +717,11 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                 </section>
 
                 {/* Bottom Action Footer */}
-                <footer className="pt-4 border-t-2 border-charcoal dark:border-[#34465D] flex flex-col sm:flex-row items-center justify-between gap-3">
+                <footer className="pt-4 border-t border-[#E6DEC8] neo:border-t-2 neo:border-charcoal flex flex-col sm:flex-row items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={handleCloseReadingView}
-                    className="nb-btn nb-btn-secondary px-4 py-2 text-xs flex items-center gap-2 w-full sm:w-auto justify-center font-extrabold"
+                    className="nb-btn nb-btn-secondary px-4 py-2 text-xs flex items-center gap-2 w-full sm:w-auto justify-center font-bold neo:font-extrabold"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     <span>Kembali ke Riwayat Konsultasi</span>
@@ -768,9 +768,9 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                       })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="nb-btn px-3.5 py-2 text-xs flex items-center gap-1.5 bg-[#25D366]/20 hover:bg-[#25D366]/30 text-charcoal dark:text-offwhite border-2 border-charcoal"
+                      className="nb-btn px-3.5 py-2 text-xs flex items-center gap-1.5 bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#182C25] border border-[#25D366]/40 neo:text-charcoal neo:border-2 neo:border-charcoal"
                     >
-                      <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
+                      <MessageCircle className="w-3.5 h-3.5 text-[#16A34A]" />
                       <span>Tanya via WhatsApp</span>
                     </a>
                   </div>
@@ -787,23 +787,23 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
         /* ======================================================== */
         <div className="space-y-6 font-sans">
           {/* 1. FORMULIR KIRIM PERTANYAAN BARU (TOP SECTION) */}
-          <section data-aos="fade-up" className="nb-card p-4 sm:p-6 space-y-4 bg-white dark:bg-[#16263D] border-2 border-charcoal dark:border-[#34465D]">
-            <div className="flex items-center gap-2.5 border-b-2 border-charcoal dark:border-[#4CA7A1] pb-3.5">
-              <MessageSquare className="w-5 h-5 text-[#123D32] dark:text-[#4CA7A1]" />
-              <h2 className="font-extrabold text-base sm:text-lg font-serif-brand text-charcoal dark:text-offwhite">
+          <section data-aos="fade-up" className="nb-card p-4 sm:p-6 space-y-4 bg-[#FFFDF7] border border-[#E6DEC8] neo:border-2 neo:border-charcoal">
+            <div className="flex items-center gap-2.5 border-b border-[#E6DEC8] neo:border-b-2 neo:border-charcoal pb-3.5">
+              <MessageSquare className="w-5 h-5 text-[#013E37] neo:text-[#123D32]" />
+              <h2 className="font-bold neo:font-extrabold text-base sm:text-lg font-serif-brand text-[#013E37] neo:text-charcoal">
                 Kirim Pertanyaan Baru
               </h2>
             </div>
 
             {successMsg && (
-              <div className="p-4 bg-[#0D2B36] border-2 border-[#4CA7A1] text-[#CEFEF1] text-xs font-bold rounded-md flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#4CA7A1] mt-0.5" />
+              <div className="p-4 bg-[#FFEFB3]/65 border border-[#D6AD52]/60 text-[#013E37] neo:bg-[#0D2B36] neo:border-2 neo:border-[#4CA7A1] neo:text-[#CEFEF1] text-xs font-bold rounded-lg neo:rounded-md flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#013E37] neo:text-[#4CA7A1] mt-0.5" />
                 <span>{successMsg}</span>
               </div>
             )}
 
             {errorMsg && (
-              <div className="p-4 bg-[#C94A4A]/20 border-2 border-[#C94A4A] text-[#171717] dark:text-[#CEFEF1] text-xs font-bold rounded-md flex items-start gap-2.5">
+              <div className="p-4 bg-red-50 border border-red-200 neo:bg-[#C94A4A]/20 neo:border-2 neo:border-[#C94A4A] text-red-700 neo:text-[#171717] text-xs font-bold rounded-lg neo:rounded-md flex items-start gap-2.5">
                 <AlertCircle className="w-4 h-4 shrink-0 text-[#C94A4A] mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
@@ -812,20 +812,20 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
             <form onSubmit={handleSubmit} className="space-y-5">
               {/* Category Radio Selector */}
               <div className="space-y-2">
-                <label className="text-xs font-extrabold uppercase tracking-wider text-charcoal dark:text-offwhite block">
+                <label className="text-xs font-bold neo:font-extrabold uppercase tracking-wider text-[#182C25] neo:text-charcoal block">
                   Kategori Konsultasi:
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button
                     type="button"
                     onClick={() => setCategory('learning')}
-                    className={`p-3.5 rounded-md border-2 text-xs font-bold flex flex-col items-start gap-1 transition cursor-pointer text-left ${
+                    className={`p-3.5 rounded-xl neo:rounded-md border neo:border-2 text-xs font-bold flex flex-col items-start gap-1 transition cursor-pointer text-left ${
                       category === 'learning'
-                        ? 'bg-[#4CA7A1] text-[#001722] border-[#171717] dark:border-[#001722] shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722]'
-                        : 'bg-[#FAF7F0] dark:bg-[#0D2B36] border-[#171717] dark:border-[#4CA7A1] text-charcoal dark:text-[#A6D6C9]'
+                        ? 'bg-[#013E37] text-[#FFEFB3] border-[#013E37] shadow-sm neo:bg-[#4CA7A1] neo:text-[#001722] neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717]'
+                        : 'bg-[#FAF7F0] border-[#E6DEC8] text-[#182C25] hover:border-[#D6AD52] neo:bg-[#FAF7F0] neo:border-[#171717] neo:text-charcoal'
                     }`}
                   >
-                    <span className="font-extrabold flex items-center gap-1.5 text-xs sm:text-sm">
+                    <span className="font-bold neo:font-extrabold flex items-center gap-1.5 text-xs sm:text-sm">
                       <BookOpen className="w-4 h-4" />
                       <span>Materi & Pelajaran</span>
                     </span>
@@ -837,13 +837,13 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                   <button
                     type="button"
                     onClick={() => setCategory('private')}
-                    className={`p-3.5 rounded-md border-2 text-xs font-bold flex flex-col items-start gap-1 transition cursor-pointer text-left ${
+                    className={`p-3.5 rounded-xl neo:rounded-md border neo:border-2 text-xs font-bold flex flex-col items-start gap-1 transition cursor-pointer text-left ${
                       category === 'private'
-                        ? 'bg-[#4CA7A1] text-[#001722] border-[#171717] dark:border-[#001722] shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722]'
-                        : 'bg-[#FAF7F0] dark:bg-[#0D2B36] border-[#171717] dark:border-[#4CA7A1] text-charcoal dark:text-[#A6D6C9]'
+                        ? 'bg-[#013E37] text-[#FFEFB3] border-[#013E37] shadow-sm neo:bg-[#4CA7A1] neo:text-[#001722] neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717]'
+                        : 'bg-[#FAF7F0] border-[#E6DEC8] text-[#182C25] hover:border-[#D6AD52] neo:bg-[#FAF7F0] neo:border-[#171717] neo:text-charcoal'
                     }`}
                   >
-                    <span className="font-extrabold flex items-center gap-1.5 text-xs sm:text-sm">
+                    <span className="font-bold neo:font-extrabold flex items-center gap-1.5 text-xs sm:text-sm">
                       <Lock className="w-4 h-4" />
                       <span>Konsultasi Pribadi</span>
                     </span>
@@ -856,7 +856,7 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
 
               {/* Title Input */}
               <div className="space-y-1.5">
-                <label className="text-xs font-extrabold uppercase tracking-wider text-charcoal dark:text-offwhite block">
+                <label className="text-xs font-bold neo:font-extrabold uppercase tracking-wider text-[#182C25] neo:text-charcoal block">
                   Judul Pertanyaan / Topik:
                 </label>
                 <input
@@ -872,7 +872,7 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
 
               {/* Content Input */}
               <div className="space-y-1.5">
-                <label className="text-xs font-extrabold uppercase tracking-wider text-charcoal dark:text-offwhite block">
+                <label className="text-xs font-bold neo:font-extrabold uppercase tracking-wider text-[#182C25] neo:text-charcoal block">
                   Isi Pertanyaan / Penjelasan Detail:
                 </label>
                 <textarea
@@ -889,11 +889,11 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
               {/* WhatsApp Number Input (Opsional) */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-extrabold uppercase tracking-wider text-charcoal dark:text-offwhite flex items-center gap-1.5">
-                    <MessageCircle className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1]" />
+                  <label className="text-xs font-bold neo:font-extrabold uppercase tracking-wider text-[#182C25] neo:text-charcoal flex items-center gap-1.5">
+                    <MessageCircle className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" />
                     <span>Nomor WhatsApp:</span>
                   </label>
-                  <span className="text-[10px] font-bold text-slate-500 dark:text-[#A6D6C9] bg-[#FAF7F0] dark:bg-[#0D2B36] px-2 py-0.5 rounded border border-[#171717]/20 dark:border-[#4CA7A1]/30">
+                  <span className="text-[10px] font-bold text-[#5C6358] bg-[#FAF7F0] px-2 py-0.5 rounded border border-[#E6DEC8] neo:bg-[#FAF7F0] neo:border-[#171717]/20">
                     Opsional
                   </span>
                 </div>
@@ -905,7 +905,7 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                   maxLength={25}
                   className="nb-input w-full px-3.5 py-2.5 text-xs"
                 />
-                <p className="text-[11px] text-[#525855] dark:text-[#A6D6C9] leading-relaxed bg-[#FAF7F0] dark:bg-[#0D2B36] p-2.5 rounded border border-[#171717]/15 dark:border-[#4CA7A1]/20">
+                <p className="text-[11px] text-[#5C6358] neo:text-[#525855] leading-relaxed bg-[#FAF7F0] neo:bg-[#FAF7F0] p-2.5 rounded-lg neo:rounded border border-[#E6DEC8] neo:border-[#171717]/15">
                   Nomor WhatsApp (opsional). Jika Anda mencantumkannya, admin dapat mengirimkan jawaban secara langsung melalui WhatsApp setelah konsultasi selesai.
                 </p>
               </div>
@@ -914,7 +914,7 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full px-4 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider rounded-md border-2 border-[#171717] dark:border-[#001722] bg-[#4CA7A1] hover:bg-[#5EBEB7] text-[#001722] shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="nb-btn nb-btn-primary w-full px-4 py-3 text-xs sm:text-sm uppercase tracking-wider neo:bg-[#4CA7A1] neo:hover:bg-[#5EBEB7] neo:text-[#001722] neo:border-[#171717] flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
                 <span>{submitting ? 'Mengirim Pertanyaan...' : 'Ajukan Pertanyaan'}</span>
@@ -923,27 +923,27 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
           </section>
 
           {/* 2. BAGIAN RIWAYAT KONSULTASI SAYA (UNDERNEATH FORM) */}
-          <section data-aos="fade-up" className="nb-card p-4 sm:p-6 space-y-4 bg-white dark:bg-[#16263D] border-2 border-charcoal dark:border-[#34465D]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-charcoal dark:border-[#4CA7A1] pb-3.5">
+          <section data-aos="fade-up" className="nb-card p-4 sm:p-6 space-y-4 bg-[#FFFDF7] border border-[#E6DEC8] neo:border-2 neo:border-charcoal">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6DEC8] neo:border-b-2 neo:border-charcoal pb-3.5">
               <div className="flex items-center gap-2.5">
-                <Clock className="w-5 h-5 text-[#123D32] dark:text-[#4CA7A1]" />
-                <h2 className="font-extrabold text-base sm:text-lg font-serif-brand text-charcoal dark:text-offwhite">
+                <Clock className="w-5 h-5 text-[#013E37] neo:text-[#123D32]" />
+                <h2 className="font-bold neo:font-extrabold text-base sm:text-lg font-serif-brand text-[#013E37] neo:text-charcoal">
                   Riwayat Konsultasi Saya ({consultations.length})
                 </h2>
               </div>
             </div>
 
             {loading ? (
-              <div className="py-12 text-center text-xs font-bold text-slate-500 dark:text-[#A6D6C9]">
+              <div className="py-12 text-center text-xs font-bold text-[#5C6358]">
                 Memuat riwayat konsultasi Anda...
               </div>
             ) : consultations.length === 0 ? (
-              <div className="py-12 text-center space-y-2 border-2 border-dashed border-charcoal dark:border-[#4CA7A1] rounded-md p-6 bg-[#FAF7F0] dark:bg-[#0D2B36]">
-                <MessageSquare className="w-8 h-8 text-[#123D32] dark:text-[#4CA7A1] mx-auto" />
-                <p className="text-xs font-bold font-serif text-charcoal dark:text-offwhite">
+              <div className="py-12 text-center space-y-2 border border-dashed border-[#D6AD52]/60 rounded-xl neo:border-2 neo:border-charcoal neo:rounded-md p-6 bg-[#FAF7F0] neo:bg-[#FAF7F0]">
+                <MessageSquare className="w-8 h-8 text-[#013E37] neo:text-[#123D32] mx-auto" />
+                <p className="text-xs font-bold font-serif text-[#182C25] neo:text-charcoal">
                   Belum Ada Pertanyaan Konsultasi
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-[#A6D6C9]">
+                <p className="text-[11px] text-[#5C6358]">
                   Gunakan formulir di atas untuk mengajukan pertanyaan pertama Anda.
                 </p>
               </div>
@@ -968,16 +968,16 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                           handleOpenReadingView(item);
                         }
                       }}
-                      className="nb-card p-4 sm:p-5 bg-white dark:bg-[#16263D] hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#171717] dark:hover:shadow-[5px_5px_0px_#001722] transition-all cursor-pointer flex flex-col justify-between gap-3 text-left border-2 border-charcoal dark:border-[#34465D]"
+                      className="nb-card-interactive p-4 sm:p-5 bg-[#FFFDF7] cursor-pointer flex flex-col justify-between gap-3 text-left"
                     >
                       <div className="space-y-2">
                         {/* Header: Status Badge & Date */}
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`nb-badge text-[10px] font-extrabold ${
+                            className={`nb-badge text-[10px] font-bold neo:font-extrabold ${
                               isAnswered
-                                ? 'bg-[#123D32] text-[#D6AD52] dark:bg-[#4CA7A1] dark:text-[#001722]'
-                                : 'bg-[#C94A4A] text-white'
+                                ? 'bg-[#013E37] text-[#FFEFB3] border-[#013E37] neo:bg-[#123D32] neo:text-[#D6AD52] neo:border-[#171717]'
+                                : 'bg-[#C94A4A] text-white border-[#C94A4A] neo:border-[#171717]'
                             }`}
                           >
                             {isAnswered ? (
@@ -994,7 +994,7 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                           </span>
 
                           <div className="flex items-center gap-2">
-                            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                            <span className="text-[11px] font-bold text-[#5C6358]">
                               {new Date(item.createdAt).toLocaleDateString('id-ID', {
                                 day: 'numeric',
                                 month: 'short',
@@ -1009,7 +1009,7 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                                   e.stopPropagation();
                                   setConsultationToDelete(item);
                                 }}
-                                className="p-1 rounded text-[#C94A4A] dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 border border-red-200 dark:border-red-900 transition cursor-pointer"
+                                className="p-1 rounded text-[#C94A4A] hover:bg-red-50 border border-red-200 transition cursor-pointer"
                                 title="Hapus pertanyaan ini dari riwayat saya"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -1019,13 +1019,13 @@ export const StudentConsultationView: React.FC<StudentConsultationViewProps> = (
                         </div>
 
                         {/* Original Question Content - Truncated with line-clamp */}
-                        <p className="font-medium text-xs sm:text-sm text-charcoal dark:text-offwhite line-clamp-3 leading-relaxed font-sans">
+                        <p className="font-medium text-xs sm:text-sm text-[#182C25] neo:text-charcoal line-clamp-3 leading-relaxed font-sans">
                           {item.content}
                         </p>
                       </div>
 
                       {/* Footer Cue: Click to open */}
-                      <div className="pt-2 border-t border-slate-200 dark:border-slate-700/60 flex items-center justify-between text-xs text-[#123D32] dark:text-[#4CA7A1] font-extrabold">
+                      <div className="pt-2 border-t border-[#E6DEC8] neo:border-slate-200 flex items-center justify-between text-xs text-[#013E37] neo:text-[#123D32] font-bold neo:font-extrabold">
                         <span>Buka Konsultasi</span>
                         <ChevronRight className="w-4 h-4" />
                       </div>

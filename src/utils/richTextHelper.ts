@@ -153,7 +153,7 @@ export function linkifyPlainTextSegment(line: string): string {
 
     const safeHref = normalizeHyperlinkUrl(rawUrl);
     if (safeHref) {
-      result += `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 underline font-medium hover:text-emerald-600">${escapeHtml(rawUrl)}</a>`;
+      result += `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="text-[#013E37] neo:text-[#123D32] underline font-medium hover:opacity-80">${escapeHtml(rawUrl)}</a>`;
     } else {
       result += escapeHtml(rawUrl);
     }
@@ -182,7 +182,7 @@ export function convertPastedPlainTextToHtml(pastedText: string, selectedText = 
     const singleUrl = normalizeHyperlinkUrl(trimmed);
     if (singleUrl) {
       const label = selectedText && selectedText.trim() ? selectedText.trim() : trimmed;
-      return `<a href="${escapeHtml(singleUrl)}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 underline font-medium hover:text-emerald-600">${escapeHtml(label)}</a>`;
+      return `<a href="${escapeHtml(singleUrl)}" target="_blank" rel="noopener noreferrer" class="text-[#013E37] neo:text-[#123D32] underline font-medium hover:opacity-80">${escapeHtml(label)}</a>`;
     }
   }
 
@@ -308,7 +308,7 @@ export function sanitizeRichTextHtml(rawHtml: string): string {
       return innerHtml;
     }
 
-    return `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 underline font-medium hover:text-emerald-600">${innerHtml}</a>`;
+    return `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="text-[#013E37] neo:text-[#123D32] underline font-medium hover:opacity-80">${innerHtml}</a>`;
   });
 
   // 7. Sanitize <img> tags: validate src, preserve alt/class/style
@@ -327,7 +327,7 @@ export function sanitizeRichTextHtml(rawHtml: string): string {
     const classMatch = String(rawAttrs).match(/class\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
     const classVal = classMatch
       ? (classMatch[1] ?? classMatch[2] ?? '')
-      : 'w-full h-auto rounded-2xl border border-stone-200 dark:border-stone-800 shadow-xs';
+      : 'w-full h-auto rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717] shadow-xs';
 
     return `<img src="${escapeHtml(decodedSrc)}" alt="${escapeHtml(altText)}" class="${escapeHtml(classVal)}" loading="lazy" />`;
   });
@@ -359,7 +359,7 @@ export function sanitizeRichTextHtml(rawHtml: string): string {
             );
             if (!isWrapped) {
               const wrapper = doc.createElement('div');
-              wrapper.className = 'table-responsive-wrapper w-full overflow-x-auto my-4 sm:my-6 max-w-full rounded-md border-2 border-[#171717] dark:border-[#454B5E] shadow-xs';
+              wrapper.className = 'table-responsive-wrapper w-full overflow-x-auto my-4 sm:my-6 max-w-full rounded-xl neo:rounded-md border border-[#E6DEC8] neo:border-2 neo:border-[#171717] shadow-xs';
               tableEl.parentNode?.insertBefore(wrapper, tableEl);
               wrapper.appendChild(tableEl);
             }
@@ -371,7 +371,7 @@ export function sanitizeRichTextHtml(rawHtml: string): string {
           if (fullMatch.includes('table-responsive-wrapper') || fullMatch.includes('overflow-x-auto')) {
             return fullMatch;
           }
-          return `<div class="table-responsive-wrapper w-full overflow-x-auto my-4 max-w-full rounded-md border-2 border-[#171717] dark:border-[#454B5E] shadow-xs"><table${rawAttrs} class="w-full min-w-[580px] border-collapse">${inner}</table></div>`;
+          return `<div class="table-responsive-wrapper w-full overflow-x-auto my-4 max-w-full rounded-xl neo:rounded-md border border-[#E6DEC8] neo:border-2 neo:border-[#171717] shadow-xs"><table${rawAttrs} class="w-full min-w-[580px] border-collapse">${inner}</table></div>`;
         });
       }
     } else {
@@ -379,7 +379,7 @@ export function sanitizeRichTextHtml(rawHtml: string): string {
         if (fullMatch.includes('table-responsive-wrapper') || fullMatch.includes('overflow-x-auto')) {
           return fullMatch;
         }
-        return `<div class="table-responsive-wrapper w-full overflow-x-auto my-4 max-w-full rounded-md border-2 border-[#171717] dark:border-[#454B5E] shadow-xs"><table${rawAttrs} class="w-full min-w-[580px] border-collapse">${inner}</table></div>`;
+        return `<div class="table-responsive-wrapper w-full overflow-x-auto my-4 max-w-full rounded-xl neo:rounded-md border border-[#E6DEC8] neo:border-2 neo:border-[#171717] shadow-xs"><table${rawAttrs} class="w-full min-w-[580px] border-collapse">${inner}</table></div>`;
       });
     }
   }

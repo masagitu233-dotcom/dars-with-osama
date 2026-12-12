@@ -239,7 +239,7 @@ export function validateArticleImageSource(rawUrl: string | null | undefined): A
  * - Converts them automatically to high-resolution direct image endpoints
  * - Stores the original URL in data-original-src for data preservation
  * - Injects data-drive-id for runtime fallback cascading
- * - Ensures responsive styling: w-full h-auto max-w-full rounded-lg border-2 border-[#171717] dark:border-[#4CA7A1]
+ * - Ensures responsive styling: w-full h-auto max-w-full rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717]
  * - Ensures lazy loading
  */
 export function normalizeArticleHtmlImages(rawHtml: string): string {
@@ -280,7 +280,7 @@ export function normalizeArticleHtmlImages(rawHtml: string): string {
     let classVal = classMatch ? (classMatch[1] ?? classMatch[2] ?? '') : '';
 
     if (!classVal) {
-      classVal = 'w-full h-auto max-w-full rounded-lg border-2 border-[#171717] dark:border-[#4CA7A1] my-2 shadow-xs';
+      classVal = 'w-full h-auto max-w-full rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717] my-2 shadow-xs';
     } else {
       // Ensure max-w-full and h-auto are present for mobile responsiveness
       if (!classVal.includes('max-w-full')) classVal += ' max-w-full';

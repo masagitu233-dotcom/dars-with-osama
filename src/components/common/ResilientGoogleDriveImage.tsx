@@ -107,27 +107,27 @@ export const ResilientGoogleDriveImage: React.FC<ResilientGoogleDriveImageProps>
       <div
         data-testid={dataTestId ? `${dataTestId}-fallback` : 'google-drive-image-fallback'}
         onClick={onClick}
-        className={`w-full ${aspectRatioClass} flex flex-col items-center justify-center p-3 text-center bg-[#FAF7F0] dark:bg-[#1A283C] border-2 border-dashed border-[#D6AD52]/80 text-[#292D2B] dark:text-[#F1F4F8] select-none ${className}`}
+        className={`w-full ${aspectRatioClass} flex flex-col items-center justify-center p-3 text-center bg-[#FAF7F0] border border-dashed border-[#D9CEB4] neo:border-2 neo:border-[#D6AD52]/80 text-[#182C25] neo:text-[#292D2B] select-none ${className}`}
       >
-        <div className="w-9 h-9 rounded-full bg-[#D6AD52]/20 border border-[#D6AD52] flex items-center justify-center text-[#D6AD52] mb-1.5 shrink-0">
-          {isDrive ? <AlertTriangle className="w-4 h-4 text-[#C6A75E]" /> : <ImageIcon className="w-4 h-4 text-[#626A66] dark:text-[#B4C0D0]" />}
+        <div className="w-9 h-9 rounded-full bg-[#FFEFB3] neo:bg-[#D6AD52]/20 border border-[#D6AD52]/60 neo:border-[#D6AD52] flex items-center justify-center text-[#013E37] neo:text-[#D6AD52] mb-1.5 shrink-0">
+          {isDrive ? <AlertTriangle className="w-4 h-4 text-[#013E37] neo:text-[#C6A75E]" /> : <ImageIcon className="w-4 h-4 text-[#5C6358] neo:text-[#626A66]" />}
         </div>
 
         {isDrive ? (
           <div className="space-y-1 max-w-[280px]">
-            <p className="text-[11px] font-extrabold text-[#292D2B] dark:text-[#FAF7F0] leading-tight">
+            <p className="text-[11px] font-bold neo:font-extrabold text-[#182C25] neo:text-[#292D2B] leading-tight">
               Gambar Google Drive Tidak Dapat Dimuat
             </p>
             {shouldShowAdminGuidance ? (
-              <p className="text-[10px] text-[#626A66] dark:text-[#B4C0D0] leading-tight">
+              <p className="text-[10px] text-[#5C6358] neo:text-[#626A66] leading-tight">
                 Pastikan setelan berbagi di Google Drive diatur ke:{' '}
-                <strong className="text-[#123D32] dark:text-[#D6AD52]">
+                <strong className="text-[#013E37] neo:text-[#123D32]">
                   &quot;Siapa saja yang memiliki link&quot;
                 </strong>{' '}
                 (Anyone with the link).
               </p>
             ) : (
-              <p className="text-[10px] text-[#626A66] dark:text-[#B4C0D0] leading-tight line-clamp-2">
+              <p className="text-[10px] text-[#5C6358] neo:text-[#626A66] leading-tight line-clamp-2">
                 Akses file dibatasi oleh pemilik di Google Drive.
               </p>
             )}
@@ -138,19 +138,19 @@ export const ResilientGoogleDriveImage: React.FC<ResilientGoogleDriveImageProps>
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#243A56] hover:bg-[#345275] text-[#FAF7F0] border border-[#D6AD52] text-[10px] font-bold transition shadow-xs"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg neo:rounded bg-[#013E37] hover:bg-[#123D32] neo:bg-[#243A56] neo:hover:bg-[#345275] text-white neo:text-[#FAF7F0] border border-[#013E37] neo:border-[#D6AD52] text-[10px] font-bold transition shadow-xs"
               >
-                <ExternalLink className="w-3 h-3 text-[#D6AD52]" />
+                <ExternalLink className="w-3 h-3 text-[#FFEFB3] neo:text-[#D6AD52]" />
                 <span>Buka di Google Drive</span>
               </a>
             </div>
           </div>
         ) : (
           <div className="space-y-1">
-            <p className="text-[11px] font-bold text-[#626A66] dark:text-[#B4C0D0]">
+            <p className="text-[11px] font-bold text-[#5C6358] neo:text-[#626A66]">
               Berkas gambar tidak dapat dimuat
             </p>
-            <p className="text-[10px] text-[#626A66]/80 dark:text-[#B4C0D0]/80">
+            <p className="text-[10px] text-[#5C6358]/80 neo:text-[#626A66]/80">
               Periksa kembali tautan berkas
             </p>
           </div>

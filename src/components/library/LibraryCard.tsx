@@ -94,13 +94,12 @@ export const LibraryCard: React.FC<LibraryCardProps> = ({
       data-testid={`${testIdPrefix}-${book.id}`}
       data-aos="fade-up"
       data-aos-delay={aosDelay > 0 ? String(aosDelay) : undefined}
-      className={`library-card card-library group nb-card-interactive overflow-hidden flex flex-col cursor-pointer h-full w-full border-2 border-[#171717] shadow-[4px_4px_0px_#171717] ${className}`}
-      style={{ backgroundColor: '#F0BE49', color: '#0F3D3A' }}
+      className={`library-card card-library group nb-card-interactive overflow-hidden flex flex-col cursor-pointer h-full w-full ${className}`}
     >
       {/* 1. Sampul kitab pada bagian atas (proporsional, rasio terjaga tanpa cropping) */}
-      <div className="relative w-full bg-[#FAF7F0] border-b-2 border-[#171717] px-3 py-2.5 flex items-center justify-center">
+      <div className="relative w-full bg-[#FAF7F0] border-b border-[#C4952C]/45 neo:border-b-2 neo:border-[#171717] px-3 py-3 flex items-center justify-center">
         <div
-          className={`w-full max-w-[148px] sm:max-w-[160px] ${aspectClass} rounded-sm overflow-hidden bg-[#EFE5D2]/70 border border-[#171717]/20 flex items-center justify-center`}
+          className={`w-full max-w-[148px] sm:max-w-[160px] ${aspectClass} rounded-md overflow-hidden bg-[#EFE5D2]/70 border border-[#C4952C]/35 neo:rounded-sm neo:border-[#171717]/20 flex items-center justify-center`}
         >
           {book.coverImageUrl ? (
             <ResilientGoogleDriveImage
@@ -122,11 +121,8 @@ export const LibraryCard: React.FC<LibraryCardProps> = ({
         </div>
       </div>
 
-      {/* Badan Card — Wheat Field Sunrise (#F0BE49) & Teks Hijau Gelap (#0F3D3A) */}
-      <div
-        className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5 sm:space-y-3 text-left"
-        style={{ backgroundColor: '#F0BE49', color: '#0F3D3A' }}
-      >
+      {/* Badan Card */}
+      <div className="p-4 flex-1 flex flex-col justify-between space-y-3 text-left bg-[#F0BE49] text-[#0F3D3A]">
         <div className="space-y-2">
           {/* 2. Header Row: Judul Kitab & 7. Tombol Bagikan */}
           <div className="flex items-start justify-between gap-2">
@@ -161,10 +157,10 @@ export const LibraryCard: React.FC<LibraryCardProps> = ({
               type="button"
               onClick={handleShare}
               data-testid={`${testIdPrefix}-share-${book.id}`}
-              className={`w-7 h-7 rounded-md border-2 border-[#171717] shadow-[1.5px_1.5px_0px_#171717] flex items-center justify-center transition cursor-pointer shrink-0 mt-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none ${
+              className={`w-7 h-7 rounded-lg border flex items-center justify-center transition cursor-pointer shrink-0 mt-0.5 neo:rounded-md neo:border-2 neo:border-[#171717] neo:shadow-[1.5px_1.5px_0px_#171717] neo:active:translate-x-0.5 neo:active:translate-y-0.5 neo:active:shadow-none ${
                 copied
-                  ? 'bg-[#0F3D3A] text-[#FAF7F0]'
-                  : 'bg-[#FAF7F0] text-[#0F3D3A] hover:bg-[#0F3D3A] hover:text-[#FAF7F0]'
+                  ? 'bg-[#0F3D3A] text-[#FAF7F0] border-[#0F3D3A]'
+                  : 'bg-[#FAF7F0] text-[#0F3D3A] border-[#C4952C]/50 hover:bg-[#0F3D3A] hover:text-[#FAF7F0]'
               }`}
               title={copied ? 'Tautan detail kitab berhasil disalin!' : 'Bagikan kitab ini'}
               aria-label={`Bagikan kitab ${book.title}`}
@@ -180,7 +176,7 @@ export const LibraryCard: React.FC<LibraryCardProps> = ({
                 <span
                   key={idx}
                   data-testid={`${testIdPrefix}-category-${book.id}-${idx}`}
-                  className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-[#0F3D3A] text-[#FAF7F0] border border-[#171717] shadow-[1.5px_1.5px_0px_#171717]"
+                  className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-[#0F3D3A] text-[#FAF7F0] border border-[#0F3D3A] neo:font-extrabold neo:border-[#171717] neo:shadow-[1.5px_1.5px_0px_#171717]"
                 >
                   {catName}
                 </span>
@@ -189,7 +185,7 @@ export const LibraryCard: React.FC<LibraryCardProps> = ({
               {publishedVolumesCount > 0 && (
                 <span
                   data-testid={`${testIdPrefix}-volumes-count-${book.id}`}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold bg-[#FAF7F0] text-[#0F3D3A] border border-[#171717] shadow-[1.5px_1.5px_0px_#171717] tabular-nums"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-[#FAF7F0] text-[#0F3D3A] border border-[#C4952C]/50 neo:font-extrabold neo:border-[#171717] neo:shadow-[1.5px_1.5px_0px_#171717] tabular-nums"
                 >
                   <Layers className="w-3 h-3 shrink-0 text-[#0F3D3A]" />
                   <span>{publishedVolumesCount} Jilid</span>
@@ -197,7 +193,7 @@ export const LibraryCard: React.FC<LibraryCardProps> = ({
               )}
 
               {hasReadingTime && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold bg-[#FAF7F0] text-[#0F3D3A] border border-[#171717] shadow-[1.5px_1.5px_0px_#171717]">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-[#FAF7F0] text-[#0F3D3A] border border-[#C4952C]/50 neo:font-extrabold neo:border-[#171717] neo:shadow-[1.5px_1.5px_0px_#171717]">
                   <Clock className="w-3 h-3 shrink-0 text-[#0F3D3A]" />
                   <span>{book.readingTimeMinutes} Menit</span>
                 </span>
@@ -214,14 +210,14 @@ export const LibraryCard: React.FC<LibraryCardProps> = ({
         </div>
 
         {/* Footer: 3. Nama penulis/penyusun (jika tersedia) & 6. Aksi membuka detail kitab */}
-        <div className="pt-2.5 border-t-2 border-[#0F3D3A]/20 space-y-1.5">
+        <div className="pt-2.5 border-t border-[#0F3D3A]/20 neo:border-t-2 space-y-1.5">
           {trimmedAuthor && (
-            <div className="flex items-center justify-between text-[11px] font-bold text-[#0F3D3A] gap-2">
+            <div className="flex items-center justify-between text-[11px] font-semibold neo:font-bold text-[#0F3D3A] gap-2">
               <span className="truncate" title={trimmedAuthor}>
                 {trimmedAuthor}
               </span>
               {copied && (
-                <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#0F3D3A] text-[#FAF7F0] shrink-0">
+                <span className="text-[10px] font-semibold neo:font-extrabold px-1.5 py-0.5 rounded bg-[#0F3D3A] text-[#FAF7F0] shrink-0">
                   Link disalin
                 </span>
               )}
@@ -230,13 +226,13 @@ export const LibraryCard: React.FC<LibraryCardProps> = ({
 
           {!trimmedAuthor && copied && (
             <div className="flex justify-end">
-              <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#0F3D3A] text-[#FAF7F0]">
+              <span className="text-[10px] font-semibold neo:font-extrabold px-1.5 py-0.5 rounded bg-[#0F3D3A] text-[#FAF7F0]">
                 Link disalin
               </span>
             </div>
           )}
 
-          <div className="flex items-center justify-between text-[11px] sm:text-xs font-extrabold text-[#0B2E2B] group-hover:text-[#071F1D]">
+          <div className="flex items-center justify-between text-[11px] sm:text-xs font-semibold neo:font-extrabold text-[#0B2E2B] group-hover:text-[#071F1D]">
             <span>Lihat Detail Kitab</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#0B2E2B] group-hover:text-[#071F1D] transform group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
           </div>

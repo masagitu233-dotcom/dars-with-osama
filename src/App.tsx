@@ -144,7 +144,7 @@ function MainApp() {
   // Certificate Modal State
   const [certModalOpen, setCertModalOpen] = useState(false);
   const [certCourse, setCertCourse] = useState<Course | null>(null);
-  const [adminInitialTab, setAdminInitialTab] = useState<'dashboard' | 'courses' | 'categories' | 'sessions' | 'quizzes' | 'users' | 'attempts' | 'firebase' | 'blog' | 'library' | 'consultation' | 'comments' | 'instructor-profile' | undefined>(undefined);
+  const [adminInitialTab, setAdminInitialTab] = useState<'dashboard' | 'courses' | 'categories' | 'sessions' | 'quizzes' | 'users' | 'attempts' | 'firebase' | 'blog' | 'library' | 'consultation' | 'comments' | 'instructor-profile' | 'theme-settings' | undefined>(undefined);
 
   // Welcome & Video Intro Modal State (First visit in session, skipped on direct deep links)
   const [welcomeModalOpen, setWelcomeModalOpen] = useState<boolean>(() => {
@@ -1156,17 +1156,17 @@ function MainApp() {
       case 'course-detail':
       case 'session-view':
       case 'quiz-view':
-        return 'bg-[#0F3D3A] text-[#FFF5E9]';
+        return 'bg-[#FFF3D5] text-[#182C25] neo:bg-[#0F3D3A] neo:text-[#FFF5E9]';
       case 'blog-detail':
-        return 'bg-white sm:bg-[#6C151E] text-[#171717] sm:text-[#FFF5E9]';
+        return 'bg-[#FFFDF7] sm:bg-[#FFF3D5] text-[#182C25] neo:bg-white neo:sm:bg-[#6C151E] neo:text-[#171717] neo:sm:text-[#FFF5E9]';
       case 'library-detail':
       case 'library-read':
-        return 'bg-white sm:bg-[#FAF7F0] dark:bg-[#0D2B36] text-[#171717] dark:text-[#CEFEF1]';
+        return 'bg-[#FFFDF7] sm:bg-[#FFF3D5] text-[#182C25] neo:bg-white neo:sm:bg-[#FAF7F0] neo:text-[#171717]';
       case 'public-qa':
       case 'consultation':
-        return 'bg-[#F5DABF] text-[#0F3D3A]';
+        return 'bg-[#FFF3D5] text-[#182C25] neo:bg-[#F5DABF] neo:text-[#0F3D3A]';
       default:
-        return 'bg-neo-grid text-[#171717] dark:text-[#CEFEF1]';
+        return 'bg-neo-grid text-[#182C25] neo:text-[#171717]';
     }
   };
 
@@ -1198,7 +1198,7 @@ function MainApp() {
 
   return (
     <SmoothScrollProvider currentView={routeScrollKey}>
-      <div className={`min-h-screen font-sans selection:bg-[#4CA7A1]/30 selection:text-[#171717] transition-colors duration-250 ${getPageBackgroundClass()}`}>
+      <div className={`min-h-screen font-sans selection:bg-[#D6AD52]/30 selection:text-[#013E37] neo:selection:bg-[#4CA7A1]/30 neo:selection:text-[#171717] transition-colors duration-250 ${getPageBackgroundClass()}`}>
         {currentView === 'admin-dashboard' && isAdmin ? (
           <AdminDashboard
             initialTab={adminInitialTab}
@@ -1408,10 +1408,10 @@ function MainApp() {
                       ) : (
                         <div className="max-w-4xl mx-auto px-4 py-12 text-center space-y-4">
                           <div className="nb-card p-8 space-y-3">
-                            <h3 className="text-lg font-bold font-serif text-[#171717] dark:text-[#CEFEF1]">
+                            <h3 className="text-lg font-bold font-serif text-[#182C25] neo:text-[#171717]">
                               Detail Kursus Tidak Tersedia
                             </h3>
-                            <p className="text-xs text-[#525855] dark:text-[#A6D6C9]">
+                            <p className="text-xs text-[#5C6358] neo:text-[#525855]">
                               Materi kursus yang Anda cari tidak ditemukan atau sedang diproses.
                             </p>
                             <button
@@ -1467,8 +1467,8 @@ function MainApp() {
                         </div>
                       ) : (
                         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center space-y-4">
-                          <div className="w-10 h-10 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
-                          <p className="text-sm text-stone-600 dark:text-stone-400 font-medium">
+                          <div className="w-10 h-10 border-3 border-[#013E37] neo:border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
+                          <p className="text-sm text-[#5C6358] neo:text-stone-600 font-medium">
                             Memuat sesi pembelajaran...
                           </p>
                         </div>
@@ -1566,8 +1566,8 @@ function MainApp() {
                         </div>
                       ) : (
                         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center space-y-4">
-                          <div className="w-10 h-10 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
-                          <p className="text-sm text-stone-600 dark:text-stone-400 font-medium">
+                          <div className="w-10 h-10 border-3 border-[#013E37] neo:border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
+                          <p className="text-sm text-[#5C6358] neo:text-stone-600 font-medium">
                             Memuat naskah artikel...
                           </p>
                         </div>
@@ -1612,14 +1612,14 @@ function MainApp() {
                         data-error-category={libraryBookError.category}
                         className="max-w-xl mx-auto px-4 py-14 text-center"
                       >
-                        <div className="nb-card bg-white dark:bg-[#0D2B36] p-8 space-y-4">
-                          <h2 className="text-lg font-bold font-serif text-[#171717] dark:text-[#CEFEF1]">
+                        <div className="nb-card bg-[#FFFDF7] neo:bg-white p-8 space-y-4">
+                          <h2 className="text-lg font-bold font-serif text-[#182C25] neo:text-[#171717]">
                             {libraryBookError.title}
                           </h2>
-                          <p className="text-xs sm:text-sm text-[#525855] dark:text-[#A6D6C9] leading-relaxed">
+                          <p className="text-xs sm:text-sm text-[#5C6358] neo:text-[#525855] leading-relaxed">
                             {libraryBookError.message}
                           </p>
-                          <p className="text-[11px] font-mono text-[#525855]/80 dark:text-[#A6D6C9]/80">
+                          <p className="text-[11px] font-mono text-[#5C6358]/80 neo:text-[#525855]/80">
                             Kode: {libraryBookError.code}
                           </p>
                           <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
@@ -1642,11 +1642,11 @@ function MainApp() {
                       </div>
                     ) : libraryBookNotFound && !libraryBookResolving ? (
                       <div className="max-w-xl mx-auto px-4 py-14 text-center">
-                        <div className="nb-card bg-white dark:bg-[#0D2B36] p-8 space-y-4">
-                          <h2 className="text-lg font-bold font-serif text-[#171717] dark:text-[#CEFEF1]">
+                        <div className="nb-card bg-[#FFFDF7] neo:bg-white p-8 space-y-4">
+                          <h2 className="text-lg font-bold font-serif text-[#182C25] neo:text-[#171717]">
                             Kitab Tidak Ditemukan
                           </h2>
-                          <p className="text-xs sm:text-sm text-[#525855] dark:text-[#A6D6C9] leading-relaxed">
+                          <p className="text-xs sm:text-sm text-[#5C6358] neo:text-[#525855] leading-relaxed">
                             Halaman detail kitab yang Anda cari tidak tersedia atau belum dipublikasikan.
                           </p>
                           <button
@@ -1660,8 +1660,8 @@ function MainApp() {
                       </div>
                     ) : (
                       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center space-y-4">
-                        <div className="w-10 h-10 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
-                        <p className="text-sm text-stone-600 dark:text-stone-400 font-medium">
+                        <div className="w-10 h-10 border-3 border-[#013E37] neo:border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
+                        <p className="text-sm text-[#5C6358] neo:text-stone-600 font-medium">
                           Memuat detail kitab...
                         </p>
                       </div>
@@ -1673,8 +1673,8 @@ function MainApp() {
                     selectedLibraryBook ? (
                       libraryVolumeResolving ? (
                         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center space-y-4">
-                          <div className="w-10 h-10 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
-                          <p className="text-sm text-stone-600 dark:text-stone-400 font-medium">
+                          <div className="w-10 h-10 border-3 border-[#013E37] neo:border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
+                          <p className="text-sm text-[#5C6358] neo:text-stone-600 font-medium">
                             Memuat naskah jilid kitab...
                           </p>
                         </div>
@@ -1684,14 +1684,14 @@ function MainApp() {
                           data-error-category={libraryVolumeError.category}
                           className="max-w-xl mx-auto px-4 py-14 text-center"
                         >
-                          <div className="nb-card bg-white dark:bg-[#0D2B36] p-8 space-y-4">
-                            <h2 className="text-lg font-bold font-serif text-[#171717] dark:text-[#CEFEF1]">
+                          <div className="nb-card bg-[#FFFDF7] neo:bg-white p-8 space-y-4">
+                            <h2 className="text-lg font-bold font-serif text-[#182C25] neo:text-[#171717]">
                               {libraryVolumeError.title}
                             </h2>
-                            <p className="text-xs sm:text-sm text-[#525855] dark:text-[#A6D6C9] leading-relaxed">
+                            <p className="text-xs sm:text-sm text-[#5C6358] neo:text-[#525855] leading-relaxed">
                               {libraryVolumeError.message}
                             </p>
-                            <p className="text-[11px] font-mono text-[#525855]/80 dark:text-[#A6D6C9]/80">
+                            <p className="text-[11px] font-mono text-[#5C6358]/80 neo:text-[#525855]/80">
                               Kode: {libraryVolumeError.code}
                             </p>
                             <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
@@ -1721,11 +1721,11 @@ function MainApp() {
                         </div>
                       ) : libraryVolumeNotFound ? (
                         <div className="max-w-xl mx-auto px-4 py-14 text-center">
-                          <div className="nb-card bg-white dark:bg-[#0D2B36] p-8 space-y-4">
-                            <h2 className="text-lg font-bold font-serif text-[#171717] dark:text-[#CEFEF1]">
+                          <div className="nb-card bg-[#FFFDF7] neo:bg-white p-8 space-y-4">
+                            <h2 className="text-lg font-bold font-serif text-[#182C25] neo:text-[#171717]">
                               Jilid Kitab Tidak Ditemukan
                             </h2>
-                            <p className="text-xs sm:text-sm text-[#525855] dark:text-[#A6D6C9] leading-relaxed">
+                            <p className="text-xs sm:text-sm text-[#5C6358] neo:text-[#525855] leading-relaxed">
                               Jilid yang Anda cari tidak tersedia atau belum dipublikasikan untuk umum.
                             </p>
                             <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
@@ -1774,14 +1774,14 @@ function MainApp() {
                         data-error-category={libraryBookError.category}
                         className="max-w-xl mx-auto px-4 py-14 text-center"
                       >
-                        <div className="nb-card bg-white dark:bg-[#0D2B36] p-8 space-y-4">
-                          <h2 className="text-lg font-bold font-serif text-[#171717] dark:text-[#CEFEF1]">
+                        <div className="nb-card bg-[#FFFDF7] neo:bg-white p-8 space-y-4">
+                          <h2 className="text-lg font-bold font-serif text-[#182C25] neo:text-[#171717]">
                             {libraryBookError.title}
                           </h2>
-                          <p className="text-xs sm:text-sm text-[#525855] dark:text-[#A6D6C9] leading-relaxed">
+                          <p className="text-xs sm:text-sm text-[#5C6358] neo:text-[#525855] leading-relaxed">
                             {libraryBookError.message}
                           </p>
-                          <p className="text-[11px] font-mono text-[#525855]/80 dark:text-[#A6D6C9]/80">
+                          <p className="text-[11px] font-mono text-[#5C6358]/80 neo:text-[#525855]/80">
                             Kode: {libraryBookError.code}
                           </p>
                           <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
@@ -1804,11 +1804,11 @@ function MainApp() {
                       </div>
                     ) : libraryBookNotFound && !libraryBookResolving ? (
                       <div className="max-w-xl mx-auto px-4 py-14 text-center">
-                        <div className="nb-card bg-white dark:bg-[#0D2B36] p-8 space-y-4">
-                          <h2 className="text-lg font-bold font-serif text-[#171717] dark:text-[#CEFEF1]">
+                        <div className="nb-card bg-[#FFFDF7] neo:bg-white p-8 space-y-4">
+                          <h2 className="text-lg font-bold font-serif text-[#182C25] neo:text-[#171717]">
                             Naskah Kitab Tidak Ditemukan
                           </h2>
-                          <p className="text-xs sm:text-sm text-[#525855] dark:text-[#A6D6C9] leading-relaxed">
+                          <p className="text-xs sm:text-sm text-[#5C6358] neo:text-[#525855] leading-relaxed">
                             Naskah baca internal yang Anda cari tidak tersedia atau belum dipublikasikan.
                           </p>
                           <button
@@ -1822,8 +1822,8 @@ function MainApp() {
                       </div>
                     ) : (
                       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center space-y-4">
-                        <div className="w-10 h-10 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
-                        <p className="text-sm text-stone-600 dark:text-stone-400 font-medium">
+                        <div className="w-10 h-10 border-3 border-[#013E37] neo:border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
+                        <p className="text-sm text-[#5C6358] neo:text-stone-600 font-medium">
                           Memuat naskah kitab...
                         </p>
                       </div>

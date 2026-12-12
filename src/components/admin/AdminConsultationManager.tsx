@@ -416,16 +416,16 @@ _Admin Dars with Osama_`;
   return (
     <div className="space-y-6 font-sans">
       {/* HEADER TITLE */}
-      <div data-aos="fade-up" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 nb-card bg-white dark:bg-[#16263D] p-6">
+      <div data-aos="fade-up" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 nb-card bg-[#FFFDF7] p-6">
         <div className="space-y-1.5">
-          <div className="nb-badge bg-[#D6AD52] text-charcoal">
+          <div className="nb-badge bg-[#013E37] text-[#FFFDF7] border-[#123D32] neo:bg-[#D6AD52] neo:text-charcoal neo:border-[#171717]">
             <ShieldAlert className="w-3.5 h-3.5" />
             <span>Panel Administrasi Konsultasi</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold font-serif-brand text-charcoal dark:text-offwhite">
+          <h2 className="text-xl sm:text-2xl font-extrabold font-serif-brand text-[#182C25] neo:text-charcoal">
             Kelola Konsultasi & Q&A Siswa
           </h2>
-          <p className="text-xs text-slate-gray dark:text-blue-gray">
+          <p className="text-xs text-[#5C6358] neo:text-slate-gray">
             Membaca pertanyaan masuk, memberikan balasan resmi, mengelola status, serta menyetujui publikasi Q&A.
           </p>
         </div>
@@ -439,22 +439,22 @@ _Admin Dars with Osama_`;
       </div>
 
       {toastMessage && (
-        <div className="p-4 bg-[#D6AD52] border-2 border-charcoal shadow-[4px_4px_0px_#292D2B] text-charcoal font-bold text-xs rounded-md flex items-center justify-between gap-2 animate-fade-in">
+        <div className="p-4 bg-[#FFEFB3] border border-[#D6AD52] text-[#013E37] shadow-xs rounded-xl neo:bg-[#D6AD52] neo:border-2 neo:border-charcoal neo:shadow-[4px_4px_0px_#292D2B] neo:text-charcoal neo:rounded-md font-bold text-xs flex items-center justify-between gap-2 animate-fade-in">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{toastMessage}</span>
           </div>
-          <button onClick={() => setToastMessage('')} className="p-1 hover:bg-black/10 rounded">
+          <button onClick={() => setToastMessage('')} className="p-1 hover:bg-black/10 rounded cursor-pointer">
             <X className="w-4 h-4" />
           </button>
         </div>
       )}
 
       {/* FILTER & SEARCH CONTROLS */}
-      <div data-aos="fade-up" data-aos-delay="50" className="grid grid-cols-1 md:grid-cols-12 gap-3 nb-card bg-white dark:bg-[#16263D] p-4">
+      <div data-aos="fade-up" data-aos-delay="50" className="grid grid-cols-1 md:grid-cols-12 gap-3 nb-card bg-[#FFFDF7] p-4">
         {/* Search Input (Col 4) */}
         <div className="md:col-span-4 relative">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-gray dark:text-blue-gray" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5C6358] neo:text-slate-gray" />
           <input
             type="text"
             value={searchQuery}
@@ -466,7 +466,7 @@ _Admin Dars with Osama_`;
 
         {/* Category Filter (Col 3) */}
         <div className="md:col-span-3 flex items-center gap-1.5">
-          <Filter className="w-4 h-4 text-[#123D32] dark:text-[#D6AD52] shrink-0" />
+          <Filter className="w-4 h-4 text-[#013E37] neo:text-[#123D32] shrink-0" />
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value as any)}
@@ -508,16 +508,16 @@ _Admin Dars with Osama_`;
 
       {/* TABLE / LIST OF CONSULTATIONS */}
       {loading ? (
-        <div className="py-16 text-center text-xs font-bold text-slate-gray dark:text-blue-gray">
+        <div className="py-16 text-center text-xs font-bold text-[#5C6358] neo:text-slate-gray">
           Memuat data konsultasi siswa...
         </div>
       ) : filteredList.length === 0 ? (
-        <div className="p-12 text-center nb-card bg-white dark:bg-[#16263D] space-y-2">
-          <MessageSquare className="w-8 h-8 text-[#D6AD52] mx-auto" />
-          <p className="text-sm font-extrabold text-charcoal dark:text-offwhite">
+        <div className="p-12 text-center nb-card bg-[#FFFDF7] space-y-2">
+          <MessageSquare className="w-8 h-8 text-[#013E37] neo:text-[#D6AD52] mx-auto" />
+          <p className="text-sm font-extrabold text-[#182C25] neo:text-charcoal">
             Tidak Ada Konsultasi Ditemukan
           </p>
-          <p className="text-xs text-slate-gray dark:text-blue-gray">
+          <p className="text-xs text-[#5C6358] neo:text-slate-gray">
             Coba ubah kata kunci pencarian atau filter status/kategori.
           </p>
         </div>
@@ -528,7 +528,7 @@ _Admin Dars with Osama_`;
             return (
               <div
                 key={item.id}
-                className="nb-card bg-white dark:bg-[#16263D] p-5 space-y-4"
+                className="nb-card bg-[#FFFDF7] p-5 space-y-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1.5 flex-1">
@@ -556,21 +556,21 @@ _Admin Dars with Osama_`;
 
                       {/* Explicit Consent Badge for Private Consultations */}
                       {item.publishedWithConsent && (
-                        <span className="nb-badge bg-[#D6AD52] text-charcoal border-charcoal font-bold text-[10px]">
+                        <span className="nb-badge bg-[#FFEFB3] text-[#013E37] border-[#D6AD52] neo:bg-[#D6AD52] neo:text-charcoal neo:border-charcoal font-bold text-[10px]">
                           <Check className="w-3 h-3 inline mr-0.5 shrink-0" />
                           <span>Izin Publikasi Diperoleh</span>
                         </span>
                       )}
                     </div>
 
-                    <h3 className="text-base font-extrabold font-serif-brand text-charcoal dark:text-offwhite">
+                    <h3 className="text-base font-extrabold font-serif-brand text-[#182C25] neo:text-charcoal">
                       {item.title}
                     </h3>
 
                     {/* Student Identity Information (Admin Only) */}
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-gray dark:text-blue-gray font-medium">
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-[#5C6358] neo:text-slate-gray font-medium">
                       <span className="flex items-center gap-1">
-                        <User className="w-3.5 h-3.5 text-[#123D32] dark:text-[#D6AD52]" />
+                        <User className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" />
                         <strong>{item.studentName}</strong>
                       </span>
                       {item.studentEmail && (
@@ -580,7 +580,7 @@ _Admin Dars with Osama_`;
                         </span>
                       )}
                       {item.whatsappNumber ? (
-                        <span className="flex items-center gap-1 text-[#25D366] font-bold">
+                        <span className="flex items-center gap-1 text-[#16A34A] neo:text-[#25D366] font-bold">
                           <Phone className="w-3.5 h-3.5" />
                           <span>{item.whatsappNumber}</span>
                         </span>
@@ -609,7 +609,7 @@ _Admin Dars with Osama_`;
                       onClick={() => openManageModal(item)}
                       className="nb-btn nb-btn-primary px-3.5 py-2 text-xs"
                     >
-                      <MessageSquare className="w-3.5 h-3.5 text-[#D6AD52]" />
+                      <MessageSquare className="w-3.5 h-3.5 text-[#FFFDF7] neo:text-[#D6AD52]" />
                       <span>{item.replyContent ? 'Edit Balasan' : 'Jawab Pertanyaan'}</span>
                     </button>
                     <button
@@ -625,14 +625,14 @@ _Admin Dars with Osama_`;
                 </div>
 
                 {/* Question Preview */}
-                <div className="p-3.5 bg-[#FAF7F0] dark:bg-[#243A56] border-2 border-charcoal dark:border-[#34465D] rounded-md text-xs text-charcoal dark:text-offwhite line-clamp-3 whitespace-pre-line font-sans">
+                <div className="p-3.5 bg-[#FAF7F0] border border-[#E6DEC8] rounded-lg neo:bg-[#FAF7F0] neo:border-2 neo:border-charcoal neo:rounded-md text-xs text-[#182C25] neo:text-charcoal line-clamp-3 whitespace-pre-line font-sans">
                   {item.content}
                 </div>
 
                 {/* Admin Reply Preview */}
                 {item.replyContent && (
-                  <div className="p-3.5 bg-white dark:bg-[#243A56] border-2 border-charcoal border-l-4 border-l-[#D6AD52] rounded-md text-xs text-charcoal dark:text-offwhite space-y-1 font-sans">
-                    <span className="font-extrabold text-[11px] text-[#123D32] dark:text-[#D6AD52] block">
+                  <div className="p-3.5 bg-[#FFFDF7] border border-[#E6DEC8] border-l-4 border-l-[#013E37] rounded-lg neo:border-2 neo:border-charcoal neo:border-l-4 neo:border-l-[#D6AD52] neo:rounded-md text-xs text-[#182C25] neo:text-charcoal space-y-1 font-sans">
+                    <span className="font-extrabold text-[11px] text-[#013E37] neo:text-[#123D32] block">
                       Balasan Admin Saat Ini:
                     </span>
                     <p className="line-clamp-2 whitespace-pre-line">{item.replyContent}</p>
@@ -640,7 +640,7 @@ _Admin Dars with Osama_`;
                 )}
 
                 {/* Publication Control & WhatsApp Action Bar */}
-                <div className="pt-3 border-t-2 border-slate-200 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="pt-3 border-t border-[#E6DEC8] neo:border-t-2 neo:border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="flex flex-wrap items-center gap-2">
                     {item.isPublished ? (
                       <button
@@ -659,7 +659,7 @@ _Admin Dars with Osama_`;
                         disabled={actionLoading === `publish-${item.id}`}
                         className={`nb-btn px-3 py-1.5 text-xs flex items-center gap-1.5 ${
                           item.category === 'private'
-                            ? 'bg-[#123D32] hover:bg-[#1a4f41] text-[#D6AD52] border-2 border-charcoal'
+                            ? 'bg-[#013E37] hover:bg-[#123D32] text-[#FFFDF7] border border-[#123D32] neo:bg-[#123D32] neo:hover:bg-[#1a4f41] neo:text-[#D6AD52] neo:border-2 neo:border-charcoal'
                             : 'nb-btn-gold'
                         }`}
                       >
@@ -680,7 +680,7 @@ _Admin Dars with Osama_`;
                           setShareTab('share');
                           setShareModalOpen(true);
                         }}
-                        className="nb-btn bg-[#3478F6] text-white border-2 border-charcoal px-3 py-1.5 text-xs"
+                        className="nb-btn bg-[#2563EB] hover:bg-[#1D4ED8] text-white border border-[#1D4ED8] neo:bg-[#3478F6] neo:border-2 neo:border-charcoal px-3 py-1.5 text-xs"
                         title="Bagikan Tautan / Buat Gambar Kartu Dakwah"
                       >
                         <Share2 className="w-3.5 h-3.5" />
@@ -694,7 +694,7 @@ _Admin Dars with Osama_`;
                     <button
                       type="button"
                       onClick={() => openWhatsAppModal(item)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#25D366]/10 hover:bg-[#25D366]/20 border border-[#25D366]/50 text-xs text-[#123D32] dark:text-[#CEFEF1] font-extrabold transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg neo:rounded-md bg-[#25D366]/10 hover:bg-[#25D366]/20 border border-[#25D366]/50 text-xs text-[#15803D] neo:text-[#123D32] font-extrabold transition cursor-pointer"
                       title="Buka dialog pengiriman balasan ke nomor WhatsApp siswa"
                     >
                       <MessageCircle className="w-4 h-4 text-[#25D366]" />
@@ -715,16 +715,16 @@ _Admin Dars with Osama_`;
 
       {/* MODAL EDIT BALASAN & STATUS */}
       {selectedConsultation && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-fade-in overflow-y-auto">
-          <div className="relative w-full max-w-2xl nb-card bg-white dark:bg-[#16263D] p-6 sm:p-8 space-y-6 my-auto">
-            <div className="flex items-center justify-between border-b-2 border-charcoal dark:border-[#D6AD52]/50 pb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B2E28]/65 neo:bg-black/75 backdrop-blur-xs animate-fade-in overflow-y-auto">
+          <div className="relative w-full max-w-2xl nb-card bg-[#FFFDF7] p-6 sm:p-8 space-y-6 my-auto">
+            <div className="flex items-center justify-between border-b border-[#E6DEC8] neo:border-b-2 neo:border-charcoal pb-4">
               <div className="flex items-center gap-2.5">
-                <ShieldCheck className="w-6 h-6 text-[#123D32] dark:text-[#D6AD52]" />
+                <ShieldCheck className="w-6 h-6 text-[#013E37] neo:text-[#123D32]" />
                 <div>
-                  <h3 className="font-extrabold text-lg font-serif-brand text-charcoal dark:text-offwhite">
+                  <h3 className="font-extrabold text-lg font-serif-brand text-[#182C25] neo:text-charcoal">
                     Respon & Kelola Konsultasi
                   </h3>
-                  <p className="text-xs text-slate-gray dark:text-blue-gray font-mono">
+                  <p className="text-xs text-[#5C6358] neo:text-slate-gray font-mono">
                     ID: {selectedConsultation.id}
                   </p>
                 </div>
@@ -739,33 +739,33 @@ _Admin Dars with Osama_`;
             </div>
 
             {errorMessage && (
-              <div className="p-3.5 bg-[#F04438] text-white border-2 border-charcoal text-xs font-bold rounded-md flex items-center gap-2">
+              <div className="p-3.5 bg-[#DC2626] text-white border border-[#B91C1C] rounded-lg neo:bg-[#F04438] neo:border-2 neo:border-charcoal neo:rounded-md text-xs font-bold flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
             {/* Student Info Card */}
-            <div className="p-4 rounded-md bg-[#FAF7F0] dark:bg-[#243A56] border-2 border-charcoal dark:border-[#34465D] space-y-2 text-xs">
+            <div className="p-4 rounded-xl bg-[#FAF7F0] border border-[#E6DEC8] neo:rounded-md neo:bg-[#FAF7F0] neo:border-2 neo:border-charcoal space-y-2 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-extrabold text-[#123D32] dark:text-[#D6AD52]">
+                <span className="font-extrabold text-[#013E37] neo:text-[#123D32]">
                   Informasi Penanya:
                 </span>
                 <span
                   className={`nb-badge ${
                     selectedConsultation.category === 'private'
-                      ? 'bg-[#F04438] text-white'
-                      : 'bg-[#123D32] text-[#D6AD52]'
+                      ? 'bg-[#DC2626] text-white border-[#B91C1C] neo:bg-[#F04438] neo:border-charcoal'
+                      : 'bg-[#013E37] text-[#FFFDF7] border-[#123D32] neo:bg-[#123D32] neo:text-[#D6AD52] neo:border-charcoal'
                   }`}
                 >
                   {selectedConsultation.category === 'private' ? '🔒 Konsultasi Pribadi' : '📖 Materi & Pembelajaran'}
                 </span>
               </div>
 
-              <p className="text-charcoal dark:text-offwhite">
+              <p className="text-[#182C25] neo:text-charcoal">
                 <strong>Nama:</strong> {selectedConsultation.studentName} ({selectedConsultation.studentEmail || 'Tanpa Email'})
                 {selectedConsultation.whatsappNumber && (
-                  <span className="ml-2 inline-flex items-center gap-1 font-bold text-[#25D366]">
+                  <span className="ml-2 inline-flex items-center gap-1 font-bold text-[#16A34A] neo:text-[#25D366]">
                     <Phone className="w-3.5 h-3.5" />
                     <span>WA: {selectedConsultation.whatsappNumber}</span>
                   </span>
@@ -773,15 +773,15 @@ _Admin Dars with Osama_`;
               </p>
 
               <div className="pt-1">
-                <strong className="block text-[#123D32] dark:text-[#D6AD52]">Judul:</strong>
-                <span className="font-serif-brand font-extrabold text-sm text-charcoal dark:text-offwhite">
+                <strong className="block text-[#013E37] neo:text-[#123D32]">Judul:</strong>
+                <span className="font-serif-brand font-extrabold text-sm text-[#182C25] neo:text-charcoal">
                   {selectedConsultation.title}
                 </span>
               </div>
 
               <div className="pt-1">
-                <strong className="block text-[#123D32] dark:text-[#D6AD52]">Isi Pertanyaan:</strong>
-                <p className="mt-1 p-3 rounded-md bg-white dark:bg-[#16263D] border-2 border-charcoal dark:border-[#34465D] text-xs text-charcoal dark:text-offwhite leading-relaxed whitespace-pre-line font-sans">
+                <strong className="block text-[#013E37] neo:text-[#123D32]">Isi Pertanyaan:</strong>
+                <p className="mt-1 p-3 rounded-lg bg-[#FFFDF7] border border-[#E6DEC8] neo:rounded-md neo:border-2 neo:border-charcoal text-xs text-[#182C25] neo:text-charcoal leading-relaxed whitespace-pre-line font-sans">
                   {selectedConsultation.content}
                 </p>
               </div>
@@ -789,7 +789,7 @@ _Admin Dars with Osama_`;
 
             {/* Status Change Selector */}
             <div className="space-y-1.5">
-              <label className="text-xs font-extrabold text-charcoal dark:text-offwhite">
+              <label className="text-xs font-extrabold text-[#182C25] neo:text-charcoal">
                 Ubah Status Konsultasi:
               </label>
               <div className="grid grid-cols-3 gap-2">
@@ -820,7 +820,7 @@ _Admin Dars with Osama_`;
                   onClick={() => handleStatusChange(selectedConsultation, 'closed')}
                   className={`nb-btn py-2 px-3 text-xs justify-center ${
                     selectedConsultation.status === 'closed'
-                      ? 'bg-charcoal text-white border-2 border-charcoal'
+                      ? 'bg-[#182C25] text-[#FFFDF7] border border-[#182C25] neo:bg-charcoal neo:border-2 neo:border-charcoal'
                       : 'nb-btn-secondary'
                   }`}
                 >
@@ -837,16 +837,16 @@ _Admin Dars with Osama_`;
               return (
                 <div className="space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <label className="text-xs font-extrabold text-charcoal dark:text-offwhite flex items-center gap-1.5">
-                      <FileText className="w-3.5 h-3.5 text-[#123D32] dark:text-[#D6AD52]" />
+                    <label className="text-xs font-extrabold text-[#182C25] neo:text-charcoal flex items-center gap-1.5">
+                      <FileText className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" />
                       <span>Tulis Balasan Resmi Ustaz / Admin:</span>
                     </label>
 
                     {/* Mode Status Pill */}
                     <div className="flex items-center gap-1.5 text-[11px] font-bold">
                       {stats.isExplicitlyMarked ? (
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#123D32]/10 dark:bg-[#4CA7A1]/20 text-[#123D32] dark:text-[#CEFEF1] border border-[#123D32]/30 flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-[#123D32] dark:bg-[#4CA7A1] animate-pulse" />
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#FFEFB3] text-[#013E37] border border-[#D6AD52] neo:bg-[#123D32]/10 neo:text-[#123D32] neo:border-[#123D32]/30 flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-[#013E37] neo:bg-[#123D32] animate-pulse" />
                           <span>
                             {stats.hasRingkas && stats.hasMendetail
                               ? 'Bagian Ringkas & Mendetail Ditandai'
@@ -856,14 +856,14 @@ _Admin Dars with Osama_`;
                           </span>
                         </span>
                       ) : (
-                        <span className="px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-[#16263D] text-[#8C6D1F] dark:text-[#D6AD52] border border-[#8C6D1F]/30 flex items-center gap-1.5 font-bold">
+                        <span className="px-2.5 py-0.5 rounded-full bg-amber-50 text-[#8C6D1F] border border-[#8C6D1F]/30 flex items-center gap-1.5 font-bold">
                           <span className="w-2 h-2 rounded-full bg-[#D6AD52]" />
                           <span>Belum Ditentukan (Jawaban Utuh)</span>
                         </span>
                       )}
 
                       {stats.totalH1Count > 0 && (
-                        <span className="px-2 py-0.5 rounded bg-[#D6AD52]/20 text-[#171717] dark:text-[#CEFEF1] border border-[#D6AD52]/40 font-mono text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded bg-[#FFEFB3] text-[#013E37] border border-[#D6AD52] neo:bg-[#D6AD52]/20 neo:text-[#171717] neo:border-[#D6AD52]/40 font-mono text-[10px] font-bold">
                           {stats.totalH1Count} H1 TOC
                         </span>
                       )}
@@ -871,28 +871,28 @@ _Admin Dars with Osama_`;
                   </div>
 
                   {/* Section Controls Toolbar */}
-                  <div className="p-3 sm:p-3.5 rounded-md bg-[#FAF7F0] dark:bg-[#102C2B] border-2 border-[#171717] dark:border-[#4CA7A1] shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#071918] space-y-2.5">
+                  <div className="p-3 sm:p-3.5 rounded-xl bg-[#FAF7F0] border border-[#E6DEC8] shadow-xs neo:rounded-md neo:bg-[#FAF7F0] neo:border-2 neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717] space-y-2.5">
                     {/* Guidance Prompt as requested by user */}
-                    <div className="flex items-start gap-2 text-xs text-[#171717] dark:text-[#CEFEF1]">
-                      <HelpCircle className="w-4 h-4 shrink-0 text-[#123D32] dark:text-[#D6AD52] mt-0.5" />
+                    <div className="flex items-start gap-2 text-xs text-[#182C25] neo:text-[#171717]">
+                      <HelpCircle className="w-4 h-4 shrink-0 text-[#013E37] neo:text-[#123D32] mt-0.5" />
                       <p className="leading-snug">
-                        <strong className="font-extrabold text-[#123D32] dark:text-[#D6AD52]">Petunjuk Penandaan: </strong>
+                        <strong className="font-extrabold text-[#013E37] neo:text-[#123D32]">Petunjuk Penandaan: </strong>
                         Seleksi teks yang ingin ditandai, lalu pilih jenis jawaban. Anda dapat mengubah penandaan kapan saja sebelum menerbitkan.
                       </p>
                     </div>
 
                     {/* Main Action Buttons */}
-                    <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[#171717]/15 dark:border-[#4CA7A1]/30">
+                    <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[#E6DEC8] neo:border-[#171717]/15">
                       {/* Button: Tandai sebagai Jawaban Ringkas */}
                       <button
                         type="button"
                         data-testid="mark-as-ringkas-btn"
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => handleMarkSelection('ringkas')}
-                        className="nb-btn px-3 py-2 text-xs flex items-center gap-1.5 bg-[#123D32] hover:bg-[#1a4f41] text-[#D6AD52] border-2 border-[#171717] shadow-2xs font-extrabold cursor-pointer transition active:translate-y-0.5"
+                        className="nb-btn px-3 py-2 text-xs flex items-center gap-1.5 bg-[#013E37] hover:bg-[#123D32] text-[#FFFDF7] border border-[#123D32] neo:bg-[#123D32] neo:hover:bg-[#1a4f41] neo:text-[#D6AD52] neo:border-2 neo:border-[#171717] shadow-2xs font-extrabold cursor-pointer transition active:translate-y-0.5"
                         title="Blok teks pada editor lalu klik tombol ini untuk menetapkannya sebagai Jawaban Ringkas"
                       >
-                        <BookmarkCheck className="w-4 h-4 text-[#D6AD52]" />
+                        <BookmarkCheck className="w-4 h-4 text-[#FFFDF7] neo:text-[#D6AD52]" />
                         <span>Tandai sebagai Jawaban Ringkas</span>
                       </button>
 
@@ -902,10 +902,10 @@ _Admin Dars with Osama_`;
                         data-testid="mark-as-mendetail-btn"
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => handleMarkSelection('mendetail')}
-                        className="nb-btn px-3 py-2 text-xs flex items-center gap-1.5 bg-[#D6AD52] hover:bg-[#e2bb63] text-[#171717] border-2 border-[#171717] shadow-2xs font-extrabold cursor-pointer transition active:translate-y-0.5"
+                        className="nb-btn px-3 py-2 text-xs flex items-center gap-1.5 bg-[#FFEFB3] hover:bg-[#FFE496] text-[#013E37] border border-[#D6AD52] neo:bg-[#D6AD52] neo:hover:bg-[#e2bb63] neo:text-[#171717] neo:border-2 neo:border-[#171717] shadow-2xs font-extrabold cursor-pointer transition active:translate-y-0.5"
                         title="Blok teks pada editor lalu klik tombol ini untuk menetapkannya sebagai Jawaban Mendetail"
                       >
-                        <BookmarkCheck className="w-4 h-4 text-[#171717]" />
+                        <BookmarkCheck className="w-4 h-4 text-[#013E37] neo:text-[#171717]" />
                         <span>Tandai sebagai Jawaban Mendetail</span>
                       </button>
 
@@ -925,10 +925,10 @@ _Admin Dars with Osama_`;
                     </div>
 
                     {/* Status & Unmark Controls Strip */}
-                    <div className="pt-2 border-t border-[#171717]/10 dark:border-[#4CA7A1]/20 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="pt-2 border-t border-[#E6DEC8] neo:border-[#171717]/10 flex flex-wrap items-center justify-between gap-2 text-xs">
                       {!stats.isExplicitlyMarked ? (
-                        <div className="p-2 rounded bg-amber-50 dark:bg-[#16263D] border border-amber-300 dark:border-amber-600 text-amber-900 dark:text-amber-200 text-[11px] font-semibold w-full flex items-center gap-1.5">
-                          <AlertCircle className="w-3.5 h-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                        <div className="p-2 rounded-lg neo:rounded bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-semibold w-full flex items-center gap-1.5">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0 text-amber-600" />
                           <span>
                             <strong>Pemberitahuan:</strong> Bagian jawaban belum ditentukan. Silakan seleksi teks dan pilih salah satu tombol di atas jika ingin membagi menjadi Jawaban Ringkas dan Mendetail.
                           </span>
@@ -937,9 +937,9 @@ _Admin Dars with Osama_`;
                         <div className="flex flex-wrap items-center justify-between gap-2 w-full">
                           <div className="flex flex-wrap items-center gap-2.5">
                             {stats.hasRingkas && (
-                              <div className="flex items-center gap-1.5 p-1.5 rounded bg-white dark:bg-[#163835] border border-[#123D32]/30 text-[11px]">
-                                <span className="w-2 h-2 rounded-full bg-[#123D32]" />
-                                <span className="font-bold text-[#123D32] dark:text-[#CEFEF1]">
+                              <div className="flex items-center gap-1.5 p-1.5 rounded-lg neo:rounded bg-[#FFFDF7] border border-[#D6AD52] neo:border-[#123D32]/30 text-[11px]">
+                                <span className="w-2 h-2 rounded-full bg-[#013E37] neo:bg-[#123D32]" />
+                                <span className="font-bold text-[#013E37] neo:text-[#123D32]">
                                   Jawaban Ringkas: {stats.ringkasWords} kata
                                   {stats.ringkasH1Count > 0 ? ` (${stats.ringkasH1Count} H1)` : ''}
                                 </span>
@@ -947,7 +947,7 @@ _Admin Dars with Osama_`;
                                   type="button"
                                   onMouseDown={(e) => e.preventDefault()}
                                   onClick={() => handleUnmarkSection('ringkas')}
-                                  className="text-red-600 dark:text-red-400 hover:underline font-bold text-[10px] ml-1 flex items-center gap-0.5 cursor-pointer"
+                                  className="text-red-600 hover:underline font-bold text-[10px] ml-1 flex items-center gap-0.5 cursor-pointer"
                                   title="Hapus penandaan Jawaban Ringkas (teks tetap tersimpan)"
                                 >
                                   <X className="w-3 h-3" />
@@ -957,9 +957,9 @@ _Admin Dars with Osama_`;
                             )}
 
                             {stats.hasMendetail && (
-                              <div className="flex items-center gap-1.5 p-1.5 rounded bg-white dark:bg-[#163835] border border-[#D6AD52]/40 text-[11px]">
-                                <span className="w-2 h-2 rounded-full bg-[#D6AD52]" />
-                                <span className="font-bold text-[#171717] dark:text-[#CEFEF1]">
+                              <div className="flex items-center gap-1.5 p-1.5 rounded-lg neo:rounded bg-[#FFFDF7] border border-[#D6AD52] neo:border-[#D6AD52]/40 text-[11px]">
+                                <span className="w-2 h-2 rounded-full bg-[#D6AD52] neo:bg-[#D6AD52]" />
+                                <span className="font-bold text-[#182C25] neo:text-[#171717]">
                                   Jawaban Mendetail: {stats.mendetailWords} kata
                                   {stats.mendetailH1Count > 0 ? ` (${stats.mendetailH1Count} H1)` : ''}
                                 </span>
@@ -967,7 +967,7 @@ _Admin Dars with Osama_`;
                                   type="button"
                                   onMouseDown={(e) => e.preventDefault()}
                                   onClick={() => handleUnmarkSection('mendetail')}
-                                  className="text-red-600 dark:text-red-400 hover:underline font-bold text-[10px] ml-1 flex items-center gap-0.5 cursor-pointer"
+                                  className="text-red-600 hover:underline font-bold text-[10px] ml-1 flex items-center gap-0.5 cursor-pointer"
                                   title="Hapus penandaan Jawaban Mendetail (teks tetap tersimpan)"
                                 >
                                   <X className="w-3 h-3" />
@@ -977,8 +977,8 @@ _Admin Dars with Osama_`;
                             )}
                           </div>
 
-                          <span className="text-[11px] text-[#525856] dark:text-[#A6D6C9] font-medium flex items-center gap-1 ml-auto">
-                            <Hash className="w-3 h-3 text-[#123D32] dark:text-[#D6AD52]" />
+                          <span className="text-[11px] text-[#5C6358] neo:text-[#525856] font-medium flex items-center gap-1 ml-auto">
+                            <Hash className="w-3 h-3 text-[#013E37] neo:text-[#123D32]" />
                             <span>Judul <strong>Heading 1 (H1)</strong> otomatis masuk TOC.</span>
                           </span>
                         </div>
@@ -998,13 +998,13 @@ _Admin Dars with Osama_`;
 
                   {/* Live Preview Panel when showPreview is active */}
                   {showPreview && (
-                    <div className="p-3.5 sm:p-4 rounded-md bg-[#FAF7F0] dark:bg-[#0D2B36] border-2 border-[#123D32] dark:border-[#4CA7A1] shadow-[3px_3px_0px_#123D32] dark:shadow-[3px_3px_0px_#071918] space-y-3 animate-fade-in">
-                      <div className="flex items-center justify-between pb-2 border-b border-[#171717]/15 dark:border-[#4CA7A1]/30">
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#123D32] dark:text-[#CEFEF1] font-serif">
-                          <Eye className="w-4 h-4 text-[#123D32] dark:text-[#4CA7A1]" />
+                    <div className="p-3.5 sm:p-4 rounded-xl bg-[#FAF7F0] border border-[#013E37] shadow-sm neo:rounded-md neo:bg-[#FAF7F0] neo:border-2 neo:border-[#123D32] neo:shadow-[3px_3px_0px_#123D32] space-y-3 animate-fade-in">
+                      <div className="flex items-center justify-between pb-2 border-b border-[#E6DEC8] neo:border-[#171717]/15">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#013E37] neo:text-[#123D32] font-serif">
+                          <Eye className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                           <span>Pratinjau Hasil Jawaban & Daftar Isi Otomatis:</span>
                         </div>
-                        <span className="text-[10px] font-mono font-bold text-[#525856] dark:text-[#A6D6C9]">
+                        <span className="text-[10px] font-mono font-bold text-[#5C6358] neo:text-[#525856]">
                           Live Real-time
                         </span>
                       </div>
@@ -1013,7 +1013,7 @@ _Admin Dars with Osama_`;
                       {previewSections.sections.length > 0 ? (
                         <QATableOfContents sections={previewSections.sections} />
                       ) : (
-                        <div className="p-2.5 rounded bg-white dark:bg-[#163835] border border-dashed border-[#171717]/30 text-xs text-[#525856] dark:text-[#A6D6C9] italic text-center">
+                        <div className="p-2.5 rounded-lg neo:rounded bg-[#FFFDF7] border border-dashed border-[#D9CEB4] neo:border-[#171717]/30 text-xs text-[#5C6358] neo:text-[#525856] italic text-center">
                           Daftar isi belum memiliki sub-bab. Tambahkan judul dengan format <strong>Heading 1</strong> di dalam editor untuk memunculkannya di sini.
                         </div>
                       )}
@@ -1022,24 +1022,24 @@ _Admin Dars with Osama_`;
                       {previewSections.isExplicitlyMarked ? (
                         <div className={`grid gap-3 pt-1 ${previewSections.hasRingkas && previewSections.hasMendetail ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'}`}>
                           {previewSections.hasRingkas && (
-                            <div className="p-3 rounded bg-white dark:bg-[#163835] border border-[#171717]/20 dark:border-[#4CA7A1]/30 space-y-1.5">
-                              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#123D32] dark:text-[#4CA7A1] block border-b pb-1">
+                            <div className="p-3 rounded-lg neo:rounded bg-[#FFFDF7] border border-[#E6DEC8] neo:border-[#171717]/20 space-y-1.5">
+                              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#013E37] neo:text-[#123D32] block border-b border-[#E6DEC8] pb-1">
                                 1. Jawaban Ringkas ({stats.ringkasWords} kata):
                               </span>
                               <div
-                                className="prose dark:prose-invert max-w-none text-xs leading-relaxed"
+                                className="prose max-w-none text-xs leading-relaxed"
                                 dangerouslySetInnerHTML={{ __html: previewSections.ringkasHtml }}
                               />
                             </div>
                           )}
 
                           {previewSections.hasMendetail && (
-                            <div className="p-3 rounded bg-white dark:bg-[#163835] border border-[#171717]/20 dark:border-[#4CA7A1]/30 space-y-1.5">
-                              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#D6AD52] block border-b pb-1">
+                            <div className="p-3 rounded-lg neo:rounded bg-[#FFFDF7] border border-[#E6DEC8] neo:border-[#171717]/20 space-y-1.5">
+                              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#123D32] neo:text-[#D6AD52] block border-b border-[#E6DEC8] pb-1">
                                 2. Jawaban Mendetail ({stats.mendetailWords} kata):
                               </span>
                               <div
-                                className="prose dark:prose-invert max-w-none text-xs leading-relaxed"
+                                className="prose max-w-none text-xs leading-relaxed"
                                 dangerouslySetInnerHTML={{ __html: previewSections.mendetailHtml }}
                               />
                             </div>
@@ -1047,12 +1047,12 @@ _Admin Dars with Osama_`;
                         </div>
                       ) : (
                         /* Unmarked / Legacy Answer Preview */
-                        <div className="p-3 rounded bg-white dark:bg-[#163835] border border-[#171717]/20 dark:border-[#4CA7A1]/30 space-y-1.5">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#525856] dark:text-[#A6D6C9] block border-b pb-1">
+                        <div className="p-3 rounded-lg neo:rounded bg-[#FFFDF7] border border-[#E6DEC8] neo:border-[#171717]/20 space-y-1.5">
+                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#5C6358] neo:text-[#525856] block border-b border-[#E6DEC8] pb-1">
                             Jawaban Lengkap (Belum Dibagi):
                           </span>
                           <div
-                            className="prose dark:prose-invert max-w-none text-xs leading-relaxed"
+                            className="prose max-w-none text-xs leading-relaxed"
                             dangerouslySetInnerHTML={{ __html: previewSections.unmarkedHtml || replyInput }}
                           />
                         </div>
@@ -1064,9 +1064,9 @@ _Admin Dars with Osama_`;
             })()}
 
             {/* Follow-up Discussion Thread (Rangkaian Diskusi Lanjutan) */}
-            <div className="p-4 rounded-md bg-[#FAF7F0] dark:bg-[#243A56] border-2 border-charcoal dark:border-[#34465D] space-y-4">
-              <div className="flex items-center justify-between border-b border-charcoal/15 dark:border-[#34465D] pb-2">
-                <div className="flex items-center gap-2 text-xs font-extrabold text-[#123D32] dark:text-[#D6AD52] font-serif">
+            <div className="p-4 rounded-xl bg-[#FAF7F0] border border-[#E6DEC8] neo:rounded-md neo:bg-[#FAF7F0] neo:border-2 neo:border-charcoal space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E6DEC8] neo:border-charcoal/15 pb-2">
+                <div className="flex items-center gap-2 text-xs font-extrabold text-[#013E37] neo:text-[#123D32] font-serif">
                   <CornerDownRight className="w-4 h-4" />
                   <span>Rangkaian Diskusi Lanjutan ({followups.length})</span>
                 </div>
@@ -1084,10 +1084,10 @@ _Admin Dars with Osama_`;
                   {followups.map((f, idx) => (
                     <div
                       key={f.id}
-                      className="p-3.5 bg-white dark:bg-[#16263D] border-2 border-charcoal dark:border-[#34465D] rounded-md space-y-3"
+                      className="p-3.5 bg-[#FFFDF7] border border-[#E6DEC8] rounded-lg neo:border-2 neo:border-charcoal neo:rounded-md space-y-3"
                     >
                       <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-500">
-                        <span className="text-[#123D32] dark:text-[#CEFEF1] font-extrabold">
+                        <span className="text-[#013E37] neo:text-[#123D32] font-extrabold">
                           #{idx + 1} Pertanyaan Lanjutan ({f.studentName || 'Siswa'})
                         </span>
                         <span>
@@ -1101,13 +1101,13 @@ _Admin Dars with Osama_`;
                         </span>
                       </div>
 
-                      <p className="text-xs text-charcoal dark:text-offwhite font-sans whitespace-pre-line leading-relaxed">
+                      <p className="text-xs text-[#182C25] neo:text-charcoal font-sans whitespace-pre-line leading-relaxed">
                         {f.content}
                       </p>
 
                       {/* Followup Admin Reply */}
-                      <div className="pt-2 border-t border-slate-200 dark:border-slate-700/60 space-y-2">
-                        <label className="text-[11px] font-extrabold text-[#123D32] dark:text-[#D6AD52] block">
+                      <div className="pt-2 border-t border-[#E6DEC8] neo:border-slate-200 space-y-2">
+                        <label className="text-[11px] font-extrabold text-[#013E37] neo:text-[#123D32] block">
                           Jawaban Admin / Ustaz untuk Diskusi Lanjutan Ini:
                         </label>
                         <textarea
@@ -1144,7 +1144,7 @@ _Admin Dars with Osama_`;
             </div>
 
             {/* Actions */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t-2 border-charcoal dark:border-[#D6AD52]/50">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-[#E6DEC8] neo:border-t-2 neo:border-charcoal">
               {selectedConsultation.isPublished ? (
                 <button
                   type="button"
@@ -1162,7 +1162,7 @@ _Admin Dars with Osama_`;
                   disabled={actionLoading === `publish-${selectedConsultation.id}`}
                   className={`nb-btn px-3.5 py-2 text-xs flex items-center gap-1.5 ${
                     selectedConsultation.category === 'private'
-                      ? 'bg-[#123D32] hover:bg-[#1a4f41] text-[#D6AD52] border-2 border-charcoal'
+                      ? 'bg-[#013E37] hover:bg-[#123D32] text-[#FFFDF7] border border-[#123D32] neo:bg-[#123D32] neo:hover:bg-[#1a4f41] neo:text-[#D6AD52] neo:border-2 neo:border-charcoal'
                       : 'nb-btn-gold'
                   }`}
                 >
@@ -1189,7 +1189,7 @@ _Admin Dars with Osama_`;
                   disabled={actionLoading === 'reply'}
                   className="nb-btn nb-btn-primary px-5 py-2 text-xs disabled:opacity-50"
                 >
-                  <Send className="w-3.5 h-3.5 text-[#D6AD52]" />
+                  <Send className="w-3.5 h-3.5 text-[#FFFDF7] neo:text-[#D6AD52]" />
                   <span>{actionLoading === 'reply' ? 'Menyimpan...' : 'Kirim Balasan'}</span>
                 </button>
               </div>
@@ -1200,12 +1200,12 @@ _Admin Dars with Osama_`;
 
       {/* DIALOG KONFIRMASI PUBLIKASI KONSULTASI PRIBADI */}
       {confirmPrivatePublishItem && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fade-in">
-          <div className="relative w-full max-w-lg nb-card bg-white dark:bg-[#16263D] p-6 space-y-5 border-3 border-charcoal shadow-[6px_6px_0px_#292D2B]">
-            <div className="flex items-center gap-3 text-[#B42318] dark:text-[#F04438] border-b-2 border-charcoal/20 pb-3">
+        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-[#0B2E28]/65 neo:bg-black/80 backdrop-blur-xs animate-fade-in">
+          <div className="relative w-full max-w-lg nb-card bg-[#FFFDF7] p-6 space-y-5 border border-[#E6DEC8] shadow-lg neo:border-3 neo:border-charcoal neo:shadow-[6px_6px_0px_#292D2B]">
+            <div className="flex items-center gap-3 text-[#B42318] border-b border-[#E6DEC8] neo:border-b-2 neo:border-charcoal/20 pb-3">
               <ShieldAlert className="w-6 h-6 shrink-0" />
               <div>
-                <h3 className="font-extrabold text-base font-serif-brand text-charcoal dark:text-offwhite">
+                <h3 className="font-extrabold text-base font-serif-brand text-[#182C25] neo:text-charcoal">
                   Konfirmasi Publikasi Konsultasi Pribadi
                 </h3>
                 <p className="text-[11px] text-slate-500 font-mono">
@@ -1215,11 +1215,11 @@ _Admin Dars with Osama_`;
             </div>
 
             {/* Exact Prompt Required by User Brief */}
-            <div className="p-4 rounded-md bg-[#FFF5E9] dark:bg-[#201515] border-2 border-[#D6AD52] text-xs text-charcoal dark:text-offwhite leading-relaxed space-y-2">
-              <p className="font-bold text-[#6C151E] dark:text-[#FFB3B8]">
+            <div className="p-4 rounded-xl bg-[#FEF3F2] border border-[#FECACA] neo:rounded-md neo:bg-[#FFF5E9] neo:border-2 neo:border-[#D6AD52] text-xs text-[#182C25] neo:text-charcoal leading-relaxed space-y-2">
+              <p className="font-bold text-[#6C151E]">
                 Pertanyaan ini merupakan konsultasi pribadi. Pastikan Anda telah menghubungi penanya dan memperoleh persetujuannya untuk menampilkan pertanyaan beserta jawaban kepada publik.
               </p>
-              <div className="pt-2 border-t border-charcoal/10 text-[11px] text-slate-600 dark:text-slate-300 space-y-1">
+              <div className="pt-2 border-t border-charcoal/10 text-[11px] text-[#5C6358] neo:text-slate-600 space-y-1">
                 <p>
                   <strong>Catatan Privasi:</strong> Ketika dipublikasikan, identitas penanya akan secara otomatis diubah menjadi <em>"Penanya (Anonim)"</em> pada tampilan publik, dan seluruh nomor WhatsApp serta email siswa tetap terlindungi (hanya dapat diakses oleh Admin).
                 </p>
@@ -1245,7 +1245,7 @@ _Admin Dars with Osama_`;
                 type="button"
                 onClick={() => handleExecutePublish(confirmPrivatePublishItem, true, true)}
                 disabled={actionLoading === `publish-${confirmPrivatePublishItem.id}`}
-                className="w-full sm:w-auto nb-btn px-4 py-2.5 text-xs font-extrabold bg-[#123D32] hover:bg-[#1a4f41] text-[#D6AD52] border-2 border-charcoal shadow-2xs"
+                className="w-full sm:w-auto nb-btn px-4 py-2.5 text-xs font-extrabold bg-[#013E37] hover:bg-[#123D32] text-[#FFFDF7] border border-[#123D32] neo:bg-[#123D32] neo:hover:bg-[#1a4f41] neo:text-[#D6AD52] neo:border-2 neo:border-charcoal shadow-2xs"
               >
                 Saya telah memperoleh persetujuan, lanjutkan publikasi
               </button>
@@ -1256,13 +1256,13 @@ _Admin Dars with Osama_`;
 
       {/* MODAL PENGIRIMAN BALASAN KE WHATSAPP SISWA */}
       {whatsappModalItem && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fade-in">
-          <div className="relative w-full max-w-lg nb-card bg-white dark:bg-[#16263D] p-6 space-y-5 border-3 border-charcoal shadow-[6px_6px_0px_#292D2B]">
-            <div className="flex items-center justify-between border-b-2 border-charcoal/20 pb-3">
-              <div className="flex items-center gap-2.5 text-[#123D32] dark:text-[#25D366]">
+        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-[#0B2E28]/65 neo:bg-black/80 backdrop-blur-xs animate-fade-in">
+          <div className="relative w-full max-w-lg nb-card bg-[#FFFDF7] p-6 space-y-5 border border-[#E6DEC8] shadow-lg neo:border-3 neo:border-charcoal neo:shadow-[6px_6px_0px_#292D2B]">
+            <div className="flex items-center justify-between border-b border-[#E6DEC8] neo:border-b-2 neo:border-charcoal/20 pb-3">
+              <div className="flex items-center gap-2.5 text-[#15803D] neo:text-[#123D32]">
                 <MessageCircle className="w-6 h-6 shrink-0" />
                 <div>
-                  <h3 className="font-extrabold text-base font-serif-brand text-charcoal dark:text-offwhite">
+                  <h3 className="font-extrabold text-base font-serif-brand text-[#182C25] neo:text-charcoal">
                     Hubungi Siswa di WhatsApp
                   </h3>
                   <p className="text-[11px] text-slate-500 font-mono">
@@ -1279,7 +1279,7 @@ _Admin Dars with Osama_`;
             </div>
 
             {/* Recipient Details Card */}
-            <div className="p-3 rounded-md bg-[#FAF7F0] dark:bg-[#243A56] border-2 border-charcoal text-xs space-y-1 text-charcoal dark:text-offwhite">
+            <div className="p-3 rounded-xl bg-[#FAF7F0] border border-[#E6DEC8] neo:rounded-md neo:bg-[#FAF7F0] neo:border-2 neo:border-charcoal text-xs space-y-1 text-[#182C25] neo:text-charcoal">
               <div className="flex items-center justify-between">
                 <span><strong>Penerima:</strong> {whatsappModalItem.studentName}</span>
                 <span className="nb-badge bg-[#25D366] text-charcoal font-bold text-[10px]">
@@ -1291,7 +1291,7 @@ _Admin Dars with Osama_`;
 
             {/* Draft Message Editor */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-extrabold text-charcoal dark:text-offwhite">
+              <div className="flex items-center justify-between text-xs font-extrabold text-[#182C25] neo:text-charcoal">
                 <span>Pratinjau / Sesuaikan Isi Pesan WhatsApp:</span>
                 <span className="text-[10px] text-slate-500 font-normal">Dapat diedit bebas</span>
               </div>
@@ -1308,7 +1308,7 @@ _Admin Dars with Osama_`;
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-charcoal/15">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E6DEC8] neo:border-charcoal/15">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -1346,7 +1346,7 @@ _Admin Dars with Osama_`;
                 <button
                   type="button"
                   onClick={handleOpenWhatsAppUrl}
-                  className="nb-btn px-4 py-1.5 text-xs flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-charcoal border-2 border-charcoal font-extrabold shadow-2xs"
+                  className="nb-btn px-4 py-1.5 text-xs flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-[#171717] border border-[#16A34A] neo:border-2 neo:border-charcoal font-extrabold shadow-2xs"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Buka WhatsApp</span>

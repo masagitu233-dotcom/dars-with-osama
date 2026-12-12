@@ -52,8 +52,19 @@ import {
   DataSyncStatus,
   LibraryBook,
   LibraryBookVolume,
-  LibraryVisitStats
+  LibraryVisitStats,
+  SiteThemeId,
+  SiteAppearanceSettings
 } from '../types';
+import {
+  DEFAULT_SITE_THEME,
+  SYSTEM_APPEARANCE_COLLECTION,
+  SYSTEM_APPEARANCE_DOC_ID,
+  normalizeSiteTheme,
+  buildSiteAppearancePayload,
+  validateSiteAppearancePayload,
+  writeCachedSiteTheme
+} from '../utils/themeConfig';
 import { SEED_CATEGORIES, SEED_COURSES, SEED_SESSIONS, SEED_QUIZZES } from '../data/seedData';
 import { matchesSessionIdentifier, canAccessSessionPublicly } from '../utils/sessionShareHelper';
 import { sanitizeRichTextHtml } from '../utils/richTextHelper';
@@ -4505,6 +4516,118 @@ export async function getLibraryVisitStats(): Promise<LibraryVisitStats> {
     };
   }
 }
+
+// ==========================================
+// GLOBAL SITE APPEARANCE (DUAL THEME SYSTEM)
+// ==========================================
+
+export async function getSiteAppearanceSettings(): Promise<SiteAppearanceSettings> {
+  const appearanceRef = doc(db, SYSTEM_APPEARANCE_COLLECTION, SYSTEM_APPEARANCE_DOC_ID);
+  try {
+    const snap = await getDoc(appearanceRef);
+    if (snap.exists()) {
+      const data = snap.data() as Record<string, any>;
+      const theme = normalizeSiteTheme(data.theme);
+      writeCachedSiteTheme(theme);
+      return {
+        id: snap.id,
+        theme,
+        updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : '',
+        updatedBy: typeof data.updatedBy === 'string' ? data.updatedBy : undefined,
+        updatedByEmail: typeof data.updatedByEmail === 'string' ? data.updatedByEmail : undefined
+      };
+    }
+    return {
+      id: SYSTEM_APPEARANCE_DOC_ID,
+      theme: DEFAULT_SITE_THEME,
+      updatedAt: ''
+    };
+  } catch (err) {
+    logFirestoreDiagnostic(
+      {
+        operation: 'getSiteAppearanceSettings',
+        path: `${SYSTEM_APPEARANCE_COLLECTION}/${SYSTEM_APPEARANCE_DOC_ID}`
+      },
+      err
+    );
+    return {
+      id: SYSTEM_APPEARANCE_DOC_ID,
+      theme: DEFAULT_SITE_THEME,
+      updatedAt: ''
+    };
+  }
+}
+
+export function subscribeToSiteAppearance(
+  onUpdate: (settings: SiteAppearanceSettings) => void,
+  onError?: (err: unknown) => void
+): () => void {
+  const appearanceRef = doc(db, SYSTEM_APPEARANCE_COLLECTION, SYSTEM_APPEARANCE_DOC_ID);
+  return onSnapshot(
+    appearanceRef,
+    (snap) => {
+      if (snap.exists()) {
+        const data = snap.data() as Record<string, any>;
+        const theme = normalizeSiteTheme(data.theme);
+        writeCachedSiteTheme(theme);
+        onUpdate({
+          id: snap.id,
+          theme,
+          updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : '',
+          updatedBy: typeof data.updatedBy === 'string' ? data.updatedBy : undefined,
+          updatedByEmail: typeof data.updatedByEmail === 'string' ? data.updatedByEmail : undefined
+        });
+      } else {
+        writeCachedSiteTheme(DEFAULT_SITE_THEME);
+        onUpdate({
+          id: SYSTEM_APPEARANCE_DOC_ID,
+          theme: DEFAULT_SITE_THEME,
+          updatedAt: ''
+        });
+      }
+    },
+    (err) => {
+      logFirestoreDiagnostic(
+        {
+          operation: 'subscribeToSiteAppearance',
+          path: `${SYSTEM_APPEARANCE_COLLECTION}/${SYSTEM_APPEARANCE_DOC_ID}`
+        },
+        err
+      );
+      if (onError) onError(err);
+    }
+  );
+}
+
+export async function saveSiteAppearanceSettings(
+  theme: SiteThemeId,
+  adminMeta?: { uid?: string | null; email?: string | null }
+): Promise<SiteAppearanceSettings> {
+  const path = `${SYSTEM_APPEARANCE_COLLECTION}/${SYSTEM_APPEARANCE_DOC_ID}`;
+  const appearanceRef = doc(db, SYSTEM_APPEARANCE_COLLECTION, SYSTEM_APPEARANCE_DOC_ID);
+  const currentUser = auth.currentUser;
+  const payload = buildSiteAppearancePayload(theme, {
+    uid: adminMeta?.uid ?? currentUser?.uid ?? '',
+    email: adminMeta?.email ?? currentUser?.email ?? ''
+  });
+
+  const validation = validateSiteAppearancePayload(payload);
+  if (!validation.isValid) {
+    throw new Error(validation.error || 'Pengaturan tema tidak valid.');
+  }
+
+  try {
+    await executeWithFreshAuthRetry(() => setDoc(appearanceRef, payload));
+    writeCachedSiteTheme(payload.theme);
+    logCrudDiagnostic('saveSiteAppearanceSettings', path, 'success');
+    return payload;
+  } catch (error) {
+    logCrudDiagnostic('saveSiteAppearanceSettings', path, 'failed', error);
+    handleFirestoreError(error, OperationType.WRITE, path);
+    throw error;
+  }
+}
+
 
 
 

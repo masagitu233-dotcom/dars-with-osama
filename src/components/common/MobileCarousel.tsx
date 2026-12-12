@@ -316,7 +316,7 @@ export const MobileCarousel: React.FC<MobileCarouselProps> = ({
 
       {/* Mobile Carousel Pagination Dots & Swipe Indicator (Hidden on Desktop) */}
       {itemCount > 1 && (
-        <div className="flex sm:hidden items-center justify-between mt-2.5 px-1 pt-1 border-t border-[#171717]/10 dark:border-[#4CA7A1]/20">
+        <div className="flex sm:hidden items-center justify-between mt-2.5 px-1 pt-1 border-t border-[#E6DEC8] neo:border-[#171717]/10">
           {/* Quick arrow controls for accessibility / ease of use */}
           <div className="flex items-center gap-1.5">
             <button
@@ -324,10 +324,10 @@ export const MobileCarousel: React.FC<MobileCarouselProps> = ({
               onClick={handleScrollPrev}
               disabled={!canScrollLeft}
               aria-label="Geser ke kiri"
-              className={`w-7 h-7 rounded flex items-center justify-center border-2 border-[#171717] dark:border-[#4CA7A1] transition-all ${
+              className={`w-7 h-7 rounded-lg neo:rounded flex items-center justify-center border neo:border-2 transition-all ${
                 canScrollLeft
-                  ? 'bg-white dark:bg-[#1F5F63] text-[#171717] dark:text-[#CEFEF1] shadow-[2px_2px_0px_#171717] dark:shadow-[2px_2px_0px_#001722] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer'
-                  : 'bg-transparent text-[#171717]/30 dark:text-[#CEFEF1]/30 border-[#171717]/30 dark:border-[#4CA7A1]/30 cursor-not-allowed'
+                  ? 'bg-[#FFFDF7] text-[#013E37] neo:text-[#171717] border-[#E6DEC8] neo:border-[#171717] shadow-xs neo:shadow-[2px_2px_0px_#171717] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer'
+                  : 'bg-transparent text-[#5C6358]/40 neo:text-[#171717]/30 border-[#E6DEC8] neo:border-[#171717]/30 cursor-not-allowed'
               }`}
             >
               <ChevronLeft className="w-4 h-4" />
@@ -337,15 +337,15 @@ export const MobileCarousel: React.FC<MobileCarouselProps> = ({
               onClick={handleScrollNext}
               disabled={!canScrollRight}
               aria-label="Geser ke kanan"
-              className={`w-7 h-7 rounded flex items-center justify-center border-2 border-[#171717] dark:border-[#4CA7A1] transition-all ${
+              className={`w-7 h-7 rounded-lg neo:rounded flex items-center justify-center border neo:border-2 transition-all ${
                 canScrollRight
-                  ? 'bg-white dark:bg-[#1F5F63] text-[#171717] dark:text-[#CEFEF1] shadow-[2px_2px_0px_#171717] dark:shadow-[2px_2px_0px_#001722] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer'
-                  : 'bg-transparent text-[#171717]/30 dark:text-[#CEFEF1]/30 border-[#171717]/30 dark:border-[#4CA7A1]/30 cursor-not-allowed'
+                  ? 'bg-[#FFFDF7] text-[#013E37] neo:text-[#171717] border-[#E6DEC8] neo:border-[#171717] shadow-xs neo:shadow-[2px_2px_0px_#171717] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer'
+                  : 'bg-transparent text-[#5C6358]/40 neo:text-[#171717]/30 border-[#E6DEC8] neo:border-[#171717]/30 cursor-not-allowed'
               }`}
             >
               <ChevronRight className="w-4 h-4" />
             </button>
-            <span className="text-[11px] font-bold text-[#525855] dark:text-[#A6D6C9] ml-1">
+            <span className="text-[11px] font-semibold neo:font-bold text-[#5C6358] neo:text-[#525855] ml-1">
               Geser card ({activeIndex + 1}/{itemCount})
             </span>
           </div>
@@ -360,8 +360,8 @@ export const MobileCarousel: React.FC<MobileCarouselProps> = ({
                 aria-label={`Lihat card ${dotIdx + 1}`}
                 className={`h-2 transition-all rounded-full cursor-pointer ${
                   dotIdx === activeIndex
-                    ? 'w-5 bg-[#123D32] dark:bg-[#4CA7A1]'
-                    : 'w-2 bg-[#171717]/25 dark:bg-[#4CA7A1]/30 hover:bg-[#171717]/50'
+                    ? 'w-5 bg-[#013E37] neo:bg-[#123D32]'
+                    : 'w-2 bg-[#D9CEB4] neo:bg-[#171717]/25 hover:bg-[#123D32] neo:hover:bg-[#171717]/50'
                 }`}
               />
             ))}

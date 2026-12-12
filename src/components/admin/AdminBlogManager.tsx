@@ -509,10 +509,10 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
     <div className="space-y-6 animate-fade-in font-sans">
       {/* FEEDBACK STATUS BANNER */}
       {feedback && (
-        <div className={`p-4 rounded-md border-2 border-[#171717] shadow-[4px_4px_0px_#171717] text-xs sm:text-sm font-bold flex items-center justify-between gap-3 animate-fade-in ${
+        <div className={`p-4 rounded-xl neo:rounded-md border neo:border-2 shadow-xs neo:shadow-[4px_4px_0px_#171717] text-xs sm:text-sm font-semibold neo:font-bold flex items-center justify-between gap-3 animate-fade-in ${
           feedback.type === 'success'
-            ? 'bg-[#D9AC45] text-[#171717]'
-            : 'bg-[#F04438] text-white'
+            ? 'bg-[#FFEFB3]/45 text-[#013E37] border-[#D6AD52] neo:bg-[#D9AC45] neo:text-[#171717] neo:border-[#171717]'
+            : 'bg-[#F04438] text-white border-[#D92D20] neo:border-[#171717]'
         }`}>
           <div className="flex items-center gap-2">
             {feedback.type === 'success' ? (
@@ -532,13 +532,13 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
       )}
 
       {/* HEADER BAR */}
-      <div data-aos="fade-up" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 nb-card bg-white dark:bg-[#1F5F63] p-6">
+      <div data-aos="fade-up" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 nb-card bg-[#FFFDF7] p-6">
         <div>
-          <h2 className="text-lg font-extrabold font-serif-brand text-charcoal dark:text-[#FFFFFF] flex items-center gap-2">
-            <FileText className="w-5 h-5 text-[#123D32] dark:text-[#4CA7A1]" />
+          <h2 className="text-lg font-bold neo:font-extrabold font-serif-brand text-[#182C25] neo:text-charcoal flex items-center gap-2">
+            <FileText className="w-5 h-5 text-[#013E37] neo:text-[#123D32]" />
             <span>Manajemen Blog & Artikel ({posts.length})</span>
           </h2>
-          <p className="text-xs text-slate-gray dark:text-[#A6D6C9] mt-1">
+          <p className="text-xs text-[#5C6358] neo:text-slate-gray mt-1">
             Kelola publikasi naskah ilmu, catatan kajian, artikel tazkiyah, serta faedah Islam.
           </p>
         </div>
@@ -557,16 +557,16 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
             onClick={handleOpenAddModal}
             className="nb-btn nb-btn-primary px-4 py-2.5 text-xs"
           >
-            <Plus className="w-4 h-4 text-[#001722]" />
+            <Plus className="w-4 h-4" />
             <span>+ Buat Artikel Baru</span>
           </button>
         </div>
       </div>
 
       {/* FILTER & SEARCH BAR */}
-      <div data-aos="fade-up" data-aos-delay="50" className="flex flex-col md:flex-row md:items-center justify-between gap-3 nb-card bg-white dark:bg-[#1F5F63] p-4">
+      <div data-aos="fade-up" data-aos-delay="50" className="flex flex-col md:flex-row md:items-center justify-between gap-3 nb-card bg-[#FFFDF7] p-4">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-gray dark:text-[#A6D6C9]" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5C6358] neo:text-slate-gray" />
           <input
             type="text"
             value={searchQuery}
@@ -601,11 +601,11 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
       </div>
 
       {/* ARTICLES TABLE */}
-      <div className="nb-card bg-white dark:bg-[#1F5F63] overflow-hidden">
+      <div className="nb-card bg-[#FFFDF7] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#123D32] dark:bg-[#001722] text-[#FAF7F0] dark:text-[#CEFEF1] border-b-2 border-[#171717] dark:border-[#4CA7A1] font-extrabold uppercase text-[11px]">
+              <tr className="bg-[#013E37] text-[#FFFDF7] border-b border-[#123D32] neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-b-2 neo:border-[#171717] font-bold neo:font-extrabold uppercase text-[11px]">
                 <th className="p-4">Sampul & Judul Artikel</th>
                 <th className="p-4">Kategori</th>
                 <th className="p-4">Status</th>
@@ -614,19 +614,19 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                 <th className="p-4 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y-2 divide-slate-200 dark:divide-[#4CA7A1]/50 text-charcoal dark:text-[#CEFEF1]">
+            <tbody className="divide-y divide-[#E6DEC8] neo:divide-y-2 neo:divide-slate-200 text-[#182C25] neo:text-charcoal">
               {filteredPosts.length === 0 ? (
-                <tr className="bg-white dark:bg-[#0D2B36]">
-                  <td colSpan={6} className="p-8 text-center text-slate-gray dark:text-[#A6D6C9] font-semibold">
+                <tr className="bg-[#FFFDF7]">
+                  <td colSpan={6} className="p-8 text-center text-[#5C6358] neo:text-slate-gray font-semibold">
                     Belum ada artikel yang sesuai. Klik "+ Buat Artikel Baru" untuk memublikasikan tulisan.
                   </td>
                 </tr>
               ) : (
                 filteredPosts.map(post => (
-                  <tr key={post.id} className="bg-white dark:bg-[#0D2B36] even:dark:bg-[#1F5F63]/70 hover:bg-[#FAF7F0] dark:hover:bg-[#1F5F63] transition">
+                  <tr key={post.id} className="bg-[#FFFDF7] hover:bg-[#FAF7F0] transition">
                     <td className="p-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-14 h-10 rounded-md bg-[#FAF7F0] dark:bg-[#001722] overflow-hidden shrink-0 border-2 border-[#171717] dark:border-[#4CA7A1]">
+                        <div className="w-14 h-10 rounded-lg neo:rounded-md bg-[#FAF7F0] overflow-hidden shrink-0 border border-[#E6DEC8] neo:border-2 neo:border-[#171717]">
                           {post.coverImageUrl ? (
                             <ResilientGoogleDriveImage
                               src={post.coverImageUrl}
@@ -636,21 +636,21 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                               imageClassName="w-full h-full object-cover"
                             />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-[#123D32] dark:text-[#4CA7A1]">
+                            <div className="w-full h-full flex items-center justify-center text-[#013E37] neo:text-[#123D32]">
                               <FileText className="w-4 h-4" />
                             </div>
                           )}
                         </div>
                         <div className="min-w-0 max-w-xs sm:max-w-md">
-                          <p className="font-extrabold text-charcoal dark:text-[#CEFEF1] truncate text-xs sm:text-sm">
+                          <p className="font-bold neo:font-extrabold text-[#182C25] neo:text-charcoal truncate text-xs sm:text-sm">
                             {post.title}
                           </p>
                           {post.titleAr && (
-                            <p className="font-amiri text-xs text-[#123D32] dark:text-[#A6D6C9] font-bold truncate">
+                            <p className="font-amiri text-xs text-[#013E37] neo:text-[#123D32] font-bold truncate">
                               {post.titleAr}
                             </p>
                           )}
-                          <p className="text-[10px] text-slate-gray dark:text-[#A6D6C9] font-mono truncate">
+                          <p className="text-[10px] text-[#5C6358] neo:text-slate-gray font-mono truncate">
                             /{post.slug}
                           </p>
                         </div>
@@ -658,7 +658,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                     </td>
 
                     <td className="p-4">
-                      <span className="nb-badge bg-[#FAF7F0] dark:bg-[#001722] text-charcoal dark:text-[#CEFEF1] border-[#171717] dark:border-[#4CA7A1]">
+                      <span className="nb-badge bg-[#FAF7F0] text-[#182C25] border-[#D9CEB4] neo:bg-[#FAF7F0] neo:text-charcoal neo:border-[#171717]">
                         {post.category}
                       </span>
                     </td>
@@ -668,8 +668,8 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                         onClick={() => handleToggleStatus(post)}
                         className={`nb-badge cursor-pointer ${
                           post.status === 'published'
-                            ? 'bg-[#123D32] dark:bg-[#4CA7A1] text-[#FAF7F0] dark:text-[#001722] border-[#171717] dark:border-[#001722]'
-                            : 'bg-[#FAF7F0] dark:bg-[#001722] text-charcoal dark:text-[#A6D6C9] border-[#171717] dark:border-[#4CA7A1]'
+                            ? 'bg-[#013E37] text-[#FFEFB3] border-[#123D32] neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-[#171717]'
+                            : 'bg-[#FAF7F0] text-[#5C6358] border-[#E6DEC8] neo:bg-[#FAF7F0] neo:text-charcoal neo:border-[#171717]'
                         }`}
                       >
                         {post.status === 'published' ? 'Terbit (Published)' : 'Draf (Draft)'}
@@ -677,20 +677,20 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                     </td>
 
                     <td className="p-4">
-                      <p className="font-bold text-charcoal dark:text-[#CEFEF1]">{post.readingTimeMinutes} min baca</p>
-                      <p className="text-[10px] text-slate-gray dark:text-[#A6D6C9]">{post.viewsCount || 0} pembaca</p>
+                      <p className="font-bold text-[#182C25] neo:text-charcoal">{post.readingTimeMinutes} min baca</p>
+                      <p className="text-[10px] text-[#5C6358] neo:text-slate-gray">{post.viewsCount || 0} pembaca</p>
                       {post.audioConfig?.mode === 'custom' && post.audioConfig.customAudioUrl ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#123D32] dark:text-[#4CA7A1] mt-1">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold neo:font-extrabold text-[#013E37] neo:text-[#123D32] mt-1">
                           <Mic className="w-3 h-3" /> Audio Rekaman
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-slate-gray dark:text-[#A6D6C9] mt-1 font-semibold">
-                          <Volume2 className="w-3 h-3 text-[#123D32] dark:text-[#4CA7A1]" /> TTS {post.audioConfig?.speechRate ? `${post.audioConfig.speechRate}×` : '1×'}
+                        <span className="inline-flex items-center gap-1 text-[10px] text-[#5C6358] neo:text-slate-gray mt-1 font-semibold">
+                          <Volume2 className="w-3 h-3 text-[#013E37] neo:text-[#123D32]" /> TTS {post.audioConfig?.speechRate ? `${post.audioConfig.speechRate}×` : '1×'}
                         </span>
                       )}
                     </td>
 
-                    <td className="p-4 text-[11px] font-medium text-charcoal dark:text-[#A6D6C9]">
+                    <td className="p-4 text-[11px] font-medium text-[#5C6358] neo:text-charcoal">
                       {new Date(post.updatedAt || post.createdAt).toLocaleString('id-ID')}
                     </td>
 
@@ -753,7 +753,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
         }}
         title={formData.id ? 'Edit Artikel' : 'Artikel Baru'}
         subtitle={formData.title?.trim() || 'Dokumen tanpa judul'}
-        icon={<FileText className="w-4 h-4 sm:w-5 sm:h-5 text-[#D9AC45]" />}
+        icon={<FileText className="w-4 h-4 sm:w-5 sm:h-5 text-[#FFEFB3] neo:text-[#D9AC45]" />}
         hasUnsavedChanges={hasUnsavedChanges}
         wordCount={articleWordCount}
         feedback={feedback}
@@ -774,14 +774,14 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                 minHeight="52vh"
                 workspaceMode={true}
                 documentHeader={
-                  <div className="mb-6 pb-5 border-b border-[#171717]/12 dark:border-white/12 space-y-2.5">
+                  <div className="mb-6 pb-5 border-b border-[#E6DEC8] neo:border-[#171717]/12 space-y-2.5">
                     <input
                       type="text"
                       aria-label="Judul Artikel (Indonesia)"
                       value={formData.title || ''}
                       onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
                       placeholder="Judul Artikel..."
-                      className="w-full bg-transparent border-0 p-0 text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold font-serif-brand leading-tight tracking-tight text-[#171717] dark:text-[#F8F3E8] placeholder:text-[#171717]/25 dark:placeholder:text-[#F8F3E8]/25 focus:outline-hidden"
+                      className="w-full bg-transparent border-0 p-0 text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold font-serif-brand leading-tight tracking-tight text-[#182C25] neo:text-[#171717] placeholder:text-[#5C6358]/40 neo:placeholder:text-[#171717]/25 focus:outline-hidden"
                     />
                     <input
                       type="text"
@@ -790,7 +790,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                       onChange={(e) => setFormData(prev => ({ ...prev, titleAr: e.target.value }))}
                       placeholder="Judul Bahasa Arab (opsional) — طَلَبُ العِلْمِ الشَّرْعِيِّ..."
                       dir="rtl"
-                      className="w-full bg-transparent border-0 p-0 text-lg sm:text-xl font-amiri font-bold text-[#06251D]/85 dark:text-[#D9AC45]/90 placeholder:text-[#171717]/25 dark:placeholder:text-[#D9AC45]/30 focus:outline-hidden"
+                      className="w-full bg-transparent border-0 p-0 text-lg sm:text-xl font-amiri font-bold text-[#013E37]/90 neo:text-[#06251D]/85 placeholder:text-[#5C6358]/40 neo:placeholder:text-[#171717]/25 focus:outline-hidden"
                     />
                   </div>
                 }
@@ -803,22 +803,22 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
             shortLabel: 'Info',
             icon: <SlidersHorizontal className="w-3.5 h-3.5" />,
             content: (
-              <div ref={modalBodyRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FAF7F0]/55 dark:bg-[#0A1F1B]">
+              <div ref={modalBodyRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FAF7F0] neo:bg-[#FAF7F0]/55">
                 <div className="max-w-4xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6">
                   {/* Klasifikasi & Ringkasan */}
-                  <div className="p-5 sm:p-6 bg-white dark:bg-[#0E2B24] rounded-lg border-2 border-[#171717] dark:border-[#D9AC45]/45 space-y-4">
-                    <div className="pb-2.5 border-b border-[#171717]/15 dark:border-[#D9AC45]/25">
-                      <h4 className="text-sm font-extrabold text-[#171717] dark:text-[#F8F3E8]">
+                  <div className="p-5 sm:p-6 bg-[#FFFDF7] rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717] space-y-4">
+                    <div className="pb-2.5 border-b border-[#E6DEC8] neo:border-[#171717]/15">
+                      <h4 className="text-sm font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717]">
                         Identitas &amp; Klasifikasi Artikel
                       </h4>
-                      <p className="text-xs text-[#525855] dark:text-[#A6D6C9] mt-0.5">
+                      <p className="text-xs text-[#5C6358] neo:text-[#525855] mt-0.5">
                         Atur kategori, tag, ringkasan kartu, serta status unggulan artikel.
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                        <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                           Kategori Artikel *
                         </label>
                         <input
@@ -831,7 +831,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                       </div>
 
                       <div>
-                        <label className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                        <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                           Tag Artikel (Pisahkan dengan Koma)
                         </label>
                         <input
@@ -845,7 +845,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                     </div>
 
                     <div>
-                      <label className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                      <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                         Ringkasan / Teaser Singkat (Excerpt) *
                       </label>
                       <textarea
@@ -862,26 +862,26 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                         type="checkbox"
                         checked={formData.isFeatured || false}
                         onChange={(e) => setFormData(prev => ({ ...prev, isFeatured: e.target.checked }))}
-                        className="w-4 h-4 accent-[#06251D] rounded shrink-0"
+                        className="w-4 h-4 accent-[#013E37] neo:accent-[#06251D] rounded shrink-0"
                       />
-                      <span className="text-xs font-extrabold text-[#171717] dark:text-[#F8F3E8] flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-[#D9AC45]" /> Jadikan Artikel Unggulan
+                      <span className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-[#D6AD52] neo:text-[#D9AC45]" /> Jadikan Artikel Unggulan
                       </span>
                     </label>
                   </div>
 
                   {/* Gambar Sampul */}
-                  <div className="p-5 sm:p-6 bg-white dark:bg-[#0E2B24] rounded-lg border-2 border-[#171717] dark:border-[#D9AC45]/45 space-y-4">
-                    <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#171717]/15 dark:border-[#D9AC45]/25">
+                  <div className="p-5 sm:p-6 bg-[#FFFDF7] rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717] space-y-4">
+                    <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E6DEC8] neo:border-[#171717]/15">
                       <div>
-                        <h4 className="text-sm font-extrabold text-[#171717] dark:text-[#F8F3E8]">
+                        <h4 className="text-sm font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717]">
                           Gambar Sampul Artikel (Cover Image)
                         </h4>
-                        <p className="text-xs text-[#525855] dark:text-[#A6D6C9] mt-0.5">
+                        <p className="text-xs text-[#5C6358] neo:text-[#525855] mt-0.5">
                           Mendukung unggah langsung (Firebase Storage), Google Drive publik, atau URL gambar langsung.
                         </p>
                       </div>
-                      <span className="text-[11px] text-[#525855] dark:text-[#A6D6C9] font-bold shrink-0">
+                      <span className="text-[11px] text-[#5C6358] neo:text-[#525855] font-bold shrink-0">
                         Rasio 16:9
                       </span>
                     </div>
@@ -889,24 +889,24 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
                       <div className="space-y-3">
                         <div className="space-y-1.5">
-                          <label className="text-[11px] font-bold text-[#171717]/80 dark:text-[#F8F3E8]/80 block">
+                          <label className="text-[11px] font-bold text-[#5C6358] neo:text-[#171717]/80 block">
                             1. Unggah Berkas Gambar Sampul (Direkomendasikan):
                           </label>
                           <input
                             type="file"
                             accept="image/*"
                             onChange={handleCoverFileUpload}
-                            className="w-full text-xs text-[#171717] dark:text-[#F8F3E8] file:mr-3 file:py-2 file:px-3.5 file:rounded-md file:border-2 file:border-[#171717] file:text-xs file:font-extrabold file:bg-[#D9AC45] file:text-[#171717] cursor-pointer"
+                            className="w-full text-xs text-[#182C25] neo:text-[#171717] file:mr-3 file:py-2 file:px-3.5 file:rounded-lg neo:file:rounded-md file:border file:border-[#123D32] neo:file:border-2 neo:file:border-[#171717] file:text-xs file:font-bold neo:file:font-extrabold file:bg-[#013E37] file:text-[#FFEFB3] neo:file:bg-[#D9AC45] neo:file:text-[#171717] cursor-pointer"
                           />
                           {uploadingCover && (
-                            <p className="text-[11px] font-bold text-[#06251D] dark:text-[#D9AC45]">
+                            <p className="text-[11px] font-bold text-[#013E37] neo:text-[#06251D]">
                               Mengunggah sampul... {coverProgress}%
                             </p>
                           )}
                         </div>
 
                         <div className="space-y-1.5">
-                          <label className="text-[11px] font-bold text-[#171717]/80 dark:text-[#F8F3E8]/80 block">
+                          <label className="text-[11px] font-bold text-[#5C6358] neo:text-[#171717]/80 block">
                             2. Atau Masukkan Tautan / URL Sampul:
                           </label>
                           <input
@@ -919,16 +919,16 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                         </div>
 
                         {formData.coverImageUrl && isGoogleDriveUrl(formData.coverImageUrl) && (
-                          <div className="p-2.5 rounded bg-amber-50 dark:bg-[#16263D] border border-[#D6AD52] text-[11px] space-y-1 animate-fade-in">
-                            <div className="flex items-center flex-wrap gap-1.5 font-bold text-[#123D32] dark:text-[#D6AD52]">
+                          <div className="p-2.5 rounded-lg neo:rounded bg-[#FAF7F0] neo:bg-amber-50 border border-[#D6AD52] text-[11px] space-y-1 animate-fade-in">
+                            <div className="flex items-center flex-wrap gap-1.5 font-bold text-[#013E37] neo:text-[#123D32]">
                               <span>✓ Tautan Google Drive Terdeteksi</span>
                               {extractGoogleDriveFileId(formData.coverImageUrl) && (
-                                <span className="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-white dark:bg-[#102C2B] border border-[#171717]">
+                                <span className="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-[#FFFDF7] border border-[#D9CEB4] neo:border-[#171717]">
                                   ID: {extractGoogleDriveFileId(formData.coverImageUrl)}
                                 </span>
                               )}
                             </div>
-                            <p className="text-[10.5px] text-[#525855] dark:text-[#A6D6C9]">
+                            <p className="text-[10.5px] text-[#5C6358] neo:text-[#525855]">
                               Pastikan izin file disetel ke <strong>&quot;Siapa saja yang memiliki link&quot;</strong>.
                             </p>
                             {extractGoogleDriveFileId(formData.coverImageUrl) && (
@@ -936,7 +936,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                                 href={getGoogleDriveViewerUrl(formData.coverImageUrl)}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#123D32] dark:text-[#D6AD52] underline hover:opacity-80 pt-0.5"
+                                className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#013E37] neo:text-[#123D32] underline hover:opacity-80 pt-0.5"
                               >
                                 Buka di Google Drive ↗
                               </a>
@@ -946,10 +946,10 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                       </div>
 
                       <div className="space-y-1.5">
-                        <span className="text-[11px] font-bold text-[#171717]/80 dark:text-[#F8F3E8]/80 block">
+                        <span className="text-[11px] font-bold text-[#5C6358] neo:text-[#171717]/80 block">
                           Pratinjau Sampul:
                         </span>
-                        <div className="aspect-video w-full rounded-md bg-[#FAF7F0] dark:bg-[#214743] overflow-hidden relative border-2 border-[#171717] dark:border-[#B8E8D8]">
+                        <div className="aspect-video w-full rounded-xl neo:rounded-md bg-[#FAF7F0] overflow-hidden relative border border-[#E6DEC8] neo:border-2 neo:border-[#171717]">
                           {formData.coverImageUrl ? (
                             <ResilientGoogleDriveImage
                               src={formData.coverImageUrl}
@@ -960,7 +960,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                               showAdminDiagnostic={true}
                             />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-[#525855] dark:text-[#B9C9C5] text-xs font-bold">
+                            <div className="w-full h-full flex items-center justify-center text-[#5C6358] neo:text-[#525855] text-xs font-bold">
                               Belum ada sampul
                             </div>
                           )}
@@ -979,10 +979,10 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
             icon: <Headphones className="w-3.5 h-3.5" />,
             badge: formData.audioConfig?.enabled ? 'Aktif' : null,
             content: (
-              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FAF7F0]/55 dark:bg-[#0A1F1B]">
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FAF7F0] neo:bg-[#FAF7F0]/55">
                 <div className="max-w-3xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-5">
-                  <div className="p-5 sm:p-6 bg-white dark:bg-[#0E2B24] rounded-lg border-2 border-[#171717] dark:border-[#B8E8D8] space-y-5">
-                    <div className="p-4 bg-[#FAF7F0] dark:bg-[#193A37] rounded-md border-2 border-[#171717] dark:border-[#B8E8D8]">
+                  <div className="p-5 sm:p-6 bg-[#FFFDF7] rounded-xl neo:rounded-lg border border-[#E6DEC8] neo:border-2 neo:border-[#171717] space-y-5">
+                    <div className="p-4 bg-[#FAF7F0] rounded-xl neo:rounded-md border border-[#E6DEC8] neo:border-2 neo:border-[#171717]">
                       <div className="flex items-start gap-3">
                         <input
                           type="checkbox"
@@ -1001,25 +1001,25 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                               }
                             }))
                           }
-                          className="w-5 h-5 mt-0.5 accent-[#123D32] rounded cursor-pointer shrink-0"
+                          className="w-5 h-5 mt-0.5 accent-[#013E37] neo:accent-[#123D32] rounded cursor-pointer shrink-0"
                         />
                         <label htmlFor="checkbox-audio-enabled" className="cursor-pointer min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-xs sm:text-sm font-extrabold text-[#171717] dark:text-[#F0F7F5] flex items-center gap-1.5">
-                              <Headphones className="w-4 h-4 text-[#123D32] dark:text-[#F2D98A]" />
+                            <span className="text-xs sm:text-sm font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] flex items-center gap-1.5">
+                              <Headphones className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                               <span>Aktifkan Audio Reading pada Artikel Ini</span>
                             </span>
                             {formData.audioConfig?.enabled ? (
-                              <span className="nb-badge bg-[#123D32] text-[#F2D98A]">
+                              <span className="nb-badge bg-[#013E37] text-[#FFEFB3] border-[#123D32] neo:bg-[#123D32] neo:text-[#F2D98A] neo:border-[#171717]">
                                 Aktif (Tampil di Publik)
                               </span>
                             ) : (
-                              <span className="nb-badge bg-white dark:bg-[#214743] text-[#525856] dark:text-[#B9C9C5]">
+                              <span className="nb-badge bg-[#FFFDF7] text-[#5C6358] border-[#E6DEC8] neo:text-[#525856] neo:border-[#171717]">
                                 Nonaktif
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-[#525856] dark:text-[#B9C9C5] mt-1 leading-relaxed">
+                          <p className="text-[11px] text-[#5C6358] neo:text-[#525856] mt-1 leading-relaxed">
                             {formData.audioConfig?.enabled
                               ? 'Tombol Audio Reading akan ditampilkan di halaman publik artikel ini sehingga pembaca dapat menyimak audio.'
                               : 'Tombol Audio Reading tidak ditampilkan pada artikel publik ini.'}
@@ -1030,7 +1030,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
 
                     {formData.audioConfig?.enabled ? (
                       <div className="space-y-5 animate-fade-in">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 p-1 bg-[#FAF7F0] dark:bg-[#0B3026] border-2 border-[#171717] rounded-md gap-1">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 p-1 bg-[#FAF7F0] border border-[#E6DEC8] neo:border-2 neo:border-[#171717] rounded-xl neo:rounded-md gap-1">
                           <button
                             type="button"
                             onClick={() =>
@@ -1045,10 +1045,10 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                                 }
                               }))
                             }
-                            className={`px-3 py-2 rounded-sm text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5 ${
+                            className={`px-3 py-2 rounded-lg neo:rounded-sm text-xs font-bold neo:font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5 ${
                               formData.audioConfig?.mode !== 'custom'
-                                ? 'bg-[#06251D] text-[#D9AC45]'
-                                : 'text-[#171717] dark:text-[#F8F3E8]'
+                                ? 'bg-[#013E37] text-[#FFEFB3] neo:bg-[#06251D] neo:text-[#D9AC45]'
+                                : 'text-[#5C6358] hover:text-[#182C25] neo:text-[#171717]'
                             }`}
                           >
                             <Volume2 className="w-4 h-4 shrink-0" />
@@ -1069,10 +1069,10 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                                 }
                               }))
                             }
-                            className={`px-3 py-2 rounded-sm text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5 ${
+                            className={`px-3 py-2 rounded-lg neo:rounded-sm text-xs font-bold neo:font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5 ${
                               formData.audioConfig?.mode === 'custom'
-                                ? 'bg-[#06251D] text-[#D9AC45]'
-                                : 'text-[#171717] dark:text-[#F8F3E8]'
+                                ? 'bg-[#013E37] text-[#FFEFB3] neo:bg-[#06251D] neo:text-[#D9AC45]'
+                                : 'text-[#5C6358] hover:text-[#182C25] neo:text-[#171717]'
                             }`}
                           >
                             <Mic className="w-4 h-4 shrink-0" />
@@ -1082,16 +1082,16 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
 
                         {formData.audioConfig?.mode !== 'custom' && (
                           <div className="space-y-4 animate-fade-in text-xs">
-                            <div className="p-3 bg-[#FAF7F0] dark:bg-[#0B3026] border border-[#171717]/30 rounded-md flex items-start gap-2.5 text-[#171717] dark:text-[#F8F3E8]">
-                              <Info className="w-4 h-4 text-[#06251D] dark:text-[#D9AC45] shrink-0 mt-0.5" />
+                            <div className="p-3 bg-[#FAF7F0] border border-[#E6DEC8] neo:border-[#171717]/30 rounded-lg neo:rounded-md flex items-start gap-2.5 text-[#182C25] neo:text-[#171717]">
+                              <Info className="w-4 h-4 text-[#013E37] neo:text-[#06251D] shrink-0 mt-0.5" />
                               <div className="text-[11px] leading-relaxed">
-                                <strong className="text-[#06251D] dark:text-[#D9AC45]">Pilihan Tanpa Biaya Penyimpanan:</strong> Artikel dibacakan langsung oleh sintesis suara peramban pengunjung.
+                                <strong className="text-[#013E37] neo:text-[#06251D]">Pilihan Tanpa Biaya Penyimpanan:</strong> Artikel dibacakan langsung oleh sintesis suara peramban pengunjung.
                               </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                               <div>
-                                <label className="text-[11px] font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                                <label className="text-[11px] font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                                   Pilihan Suara Pembaca (Browser Voice):
                                 </label>
                                 <select
@@ -1128,7 +1128,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                               </div>
 
                               <div>
-                                <label className="text-[11px] font-extrabold text-[#171717] dark:text-[#F8F3E8] block mb-1">
+                                <label className="text-[11px] font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block mb-1">
                                   Kecepatan Bicara Awal (Speech Rate):
                                 </label>
                                 <div className="flex items-center gap-2">
@@ -1185,16 +1185,16 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                           const resolvedAdminAudio = resolveAudioSourceCandidates(formData.audioConfig?.customAudioUrl);
                           return (
                             <div className="space-y-4 animate-fade-in text-xs">
-                              <div className="p-3 bg-[#FAF7F0] dark:bg-[#0B3026] border border-[#171717]/30 rounded-md flex items-start gap-2.5 text-[#171717] dark:text-[#F8F3E8]">
-                                <Music className="w-4 h-4 text-[#D9AC45] shrink-0 mt-0.5" />
+                              <div className="p-3 bg-[#FAF7F0] border border-[#E6DEC8] neo:border-[#171717]/30 rounded-lg neo:rounded-md flex items-start gap-2.5 text-[#182C25] neo:text-[#171717]">
+                                <Music className="w-4 h-4 text-[#013E37] neo:text-[#D9AC45] shrink-0 mt-0.5" />
                                 <div className="text-[11px] leading-relaxed">
-                                  <strong className="text-[#06251D] dark:text-[#D9AC45]">Mode Rekaman Suara Asli (Google Drive / MP3 / WAV):</strong> Unggah berkas rekaman (.mp3, .wav, .m4a) atau tempel tautan berbagi Google Drive publik.
+                                  <strong className="text-[#013E37] neo:text-[#06251D]">Mode Rekaman Suara Asli (Google Drive / MP3 / WAV):</strong> Unggah berkas rekaman (.mp3, .wav, .m4a) atau tempel tautan berbagi Google Drive publik.
                                 </div>
                               </div>
 
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
                                 <div className="space-y-1.5">
-                                  <label className="text-[11px] font-extrabold text-[#171717] dark:text-[#F8F3E8] block">
+                                  <label className="text-[11px] font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block">
                                     Unggah Berkas Audio (.mp3, .wav, .m4a):
                                   </label>
                                   <input
@@ -1202,16 +1202,16 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                                     accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac"
                                     onChange={handleAudioFileUpload}
                                     disabled={uploadingAudio}
-                                    className="w-full text-xs text-[#171717] dark:text-[#F8F3E8] file:mr-3 file:py-2 file:px-3.5 file:rounded-md file:border-2 file:border-[#171717] file:text-xs file:font-extrabold file:bg-[#D9AC45] file:text-[#171717] cursor-pointer disabled:opacity-50"
+                                    className="w-full text-xs text-[#182C25] neo:text-[#171717] file:mr-3 file:py-2 file:px-3.5 file:rounded-lg neo:file:rounded-md file:border file:border-[#123D32] neo:file:border-2 neo:file:border-[#171717] file:text-xs file:font-bold neo:file:font-extrabold file:bg-[#013E37] file:text-[#FFEFB3] neo:file:bg-[#D9AC45] neo:file:text-[#171717] cursor-pointer disabled:opacity-50"
                                   />
                                   {uploadingAudio && (
                                     <div className="space-y-1">
-                                      <p className="text-[10px] text-[#06251D] dark:text-[#D9AC45] font-extrabold">
+                                      <p className="text-[10px] text-[#013E37] neo:text-[#06251D] font-bold neo:font-extrabold">
                                         Mengunggah berkas audio... {audioProgress}%
                                       </p>
-                                      <div className="w-full bg-white h-2 rounded-sm border border-[#171717] overflow-hidden">
+                                      <div className="w-full bg-[#FAF7F0] neo:bg-white h-2 rounded-sm border border-[#D9CEB4] neo:border-[#171717] overflow-hidden">
                                         <div
-                                          className="bg-[#D9AC45] h-full transition-all duration-300"
+                                          className="bg-[#013E37] neo:bg-[#D9AC45] h-full transition-all duration-300"
                                           style={{ width: `${audioProgress}%` }}
                                         />
                                       </div>
@@ -1220,7 +1220,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                                 </div>
 
                                 <div className="space-y-1.5">
-                                  <label className="text-[11px] font-extrabold text-[#171717] dark:text-[#F8F3E8] block">
+                                  <label className="text-[11px] font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] block">
                                     Tautan Google Drive / URL Audio:
                                   </label>
                                   <input
@@ -1245,10 +1245,10 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                               </div>
 
                               {formData.audioConfig?.customAudioUrl && (
-                                <div className="p-3.5 bg-[#FAF7F0] dark:bg-[#0B3026] rounded-md border-2 border-[#171717] space-y-3">
+                                <div className="p-3.5 bg-[#FAF7F0] rounded-xl neo:rounded-md border border-[#E6DEC8] neo:border-2 neo:border-[#171717] space-y-3">
                                   <div className="flex flex-wrap items-center justify-between gap-2">
                                     <div className="flex items-center gap-2 flex-wrap">
-                                      <span className="text-[11px] font-extrabold text-[#171717] dark:text-[#F8F3E8] flex items-center gap-1.5">
+                                      <span className="text-[11px] font-bold neo:font-extrabold text-[#182C25] neo:text-[#171717] flex items-center gap-1.5">
                                         {resolvedAdminAudio.isGoogleDrive && !resolvedAdminAudio.fileId ? (
                                           <>
                                             <AlertCircle className="w-3.5 h-3.5 text-[#F04438]" />
@@ -1256,7 +1256,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                                           </>
                                         ) : (
                                           <>
-                                            <CheckCircle className="w-3.5 h-3.5 text-[#06251D] dark:text-[#D9AC45]" />
+                                            <CheckCircle className="w-3.5 h-3.5 text-[#013E37] neo:text-[#06251D]" />
                                             <span>
                                               {resolvedAdminAudio.isGoogleDrive
                                                 ? `Google Drive Audio (ID: ${resolvedAdminAudio.fileId})`
@@ -1265,7 +1265,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                                           </>
                                         )}
                                       </span>
-                                      <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-[#D9AC45] text-[#06251D] border border-[#171717]">
+                                      <span className="px-2 py-0.5 rounded-full neo:rounded text-[10px] font-bold neo:font-extrabold uppercase bg-[#FFEFB3]/55 text-[#013E37] border border-[#D6AD52] neo:bg-[#D9AC45] neo:text-[#06251D] neo:border-[#171717]">
                                         Format: {resolvedAdminAudio.detectedFormat.toUpperCase()}
                                       </span>
                                     </div>
@@ -1275,7 +1275,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                                         type="button"
                                         onClick={() => handleVerifyAdminAudio(formData.audioConfig?.customAudioUrl || '')}
                                         disabled={isCheckingAudio || (resolvedAdminAudio.isGoogleDrive && !resolvedAdminAudio.fileId)}
-                                        className="px-2.5 py-1 rounded text-[11px] font-extrabold bg-white dark:bg-[#102C2B] text-[#171717] dark:text-[#F8F3E8] border-2 border-[#171717] hover:bg-[#D9AC45] hover:text-[#06251D] transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                                        className="px-2.5 py-1 rounded-lg neo:rounded text-[11px] font-bold neo:font-extrabold bg-[#FFFDF7] text-[#182C25] border border-[#D9CEB4] hover:bg-[#FFEFB3]/45 neo:text-[#171717] neo:border-2 neo:border-[#171717] neo:hover:bg-[#D9AC45] neo:hover:text-[#06251D] transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                                         title="Uji kelayakan akses Google Drive dan kompatibilitas format audio"
                                       >
                                         {isCheckingAudio ? (
@@ -1314,10 +1314,10 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
 
                                   {audioCheckResult && (
                                     <div
-                                      className={`p-2.5 rounded-md border-2 text-[11px] space-y-1.5 ${
+                                      className={`p-2.5 rounded-lg neo:rounded-md border neo:border-2 text-[11px] space-y-1.5 ${
                                         audioCheckResult.accessible
-                                          ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-600 text-emerald-950 dark:text-emerald-200'
-                                          : 'bg-rose-50 dark:bg-rose-950/40 border-rose-600 text-rose-950 dark:text-rose-200'
+                                          ? 'bg-emerald-50 border-emerald-600 text-emerald-950'
+                                          : 'bg-rose-50 border-rose-600 text-rose-950'
                                       }`}
                                     >
                                       <div className="flex items-start gap-1.5 font-bold">
@@ -1333,7 +1333,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                                         </span>
                                       </div>
 
-                                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[10px] font-mono border-t border-black/10 dark:border-white/10">
+                                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[10px] font-mono border-t border-black/10">
                                         <div>
                                           <span className="opacity-75 block">Format:</span>
                                           <strong className="uppercase">{audioCheckResult.detectedFormat}</strong>
@@ -1361,8 +1361,8 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                                       </div>
 
                                       {audioCheckResult.wavInfo && (
-                                        <div className="mt-1.5 p-2 rounded bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[9.5px] font-mono space-y-1">
-                                          <div className="font-sans font-bold text-[10px] text-[#06251D] dark:text-[#D9AC45]">
+                                        <div className="mt-1.5 p-2 rounded bg-black/5 border border-black/10 text-[9.5px] font-mono space-y-1">
+                                          <div className="font-sans font-bold text-[10px] text-[#013E37] neo:text-[#06251D]">
                                             Audit Header WAV (RIFF):
                                           </div>
                                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
@@ -1412,8 +1412,8 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                         })()}
                       </div>
                     ) : (
-                      <div className="p-4 bg-[#FAF7F0] dark:bg-[#0B3026] rounded-md border border-dashed border-[#171717]/30 text-center">
-                        <p className="text-xs text-[#525855] dark:text-[#A6D6C9]">
+                      <div className="p-4 bg-[#FAF7F0] rounded-xl neo:rounded-md border border-dashed border-[#D9CEB4] neo:border-[#171717]/30 text-center">
+                        <p className="text-xs text-[#5C6358] neo:text-[#525855]">
                           Centang kotak di atas untuk mengaktifkan Audio Reading pada artikel ini.
                         </p>
                       </div>
@@ -1431,28 +1431,28 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
             content: (
               <div
                 data-testid="blog-modal-preview-content"
-                className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white dark:bg-[#0D2520]"
+                className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FFFDF7]"
               >
                 <div className="max-w-[74ch] mx-auto px-5 sm:px-10 lg:px-12 py-8 sm:py-10 space-y-5">
-                  <div className="pb-3 border-b border-[#171717]/15 dark:border-[#D9AC45]/25 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#06251D] dark:text-[#D9AC45] font-extrabold uppercase tracking-wider">
+                  <div className="pb-3 border-b border-[#E6DEC8] neo:border-[#171717]/15 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#013E37] neo:text-[#06251D] font-bold neo:font-extrabold uppercase tracking-wider">
                     <span>Pratinjau Tampilan Publik</span>
                     <span>{formData.category || 'Tanpa Kategori'} • {articleWordCount.toLocaleString('id-ID')} kata</span>
                   </div>
 
                   {formData.title && (
-                    <h2 className="text-2xl sm:text-3xl font-extrabold font-serif-brand text-[#171717] dark:text-[#F8F3E8] leading-tight">
+                    <h2 className="text-2xl sm:text-3xl font-extrabold font-serif-brand text-[#182C25] neo:text-[#171717] leading-tight">
                       {formData.title}
                     </h2>
                   )}
 
                   {formData.titleAr && (
-                    <p dir="rtl" className="text-xl font-amiri font-bold text-[#06251D] dark:text-[#D9AC45]">
+                    <p dir="rtl" className="text-xl font-amiri font-bold text-[#013E37] neo:text-[#06251D]">
                       {formData.titleAr}
                     </p>
                   )}
 
                   <div
-                    className="prose dark:prose-invert max-w-none text-[#1C1E1D] dark:text-[#EDF4F1] text-[15.5px] sm:text-[17px] leading-[1.82] space-y-4 font-sans blog-content"
+                    className="prose max-w-none text-[#182C25] neo:text-[#1C1E1D] text-[15.5px] sm:text-[17px] leading-[1.82] space-y-4 font-sans blog-content"
                     dangerouslySetInnerHTML={{
                       __html: autoWrapArabicText(sanitizeRichTextHtml(formData.content || '<p class="text-stone-400 italic">Belum ada isi konten...</p>'))
                     }}
@@ -1476,7 +1476,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                 Batal
               </button>
 
-              <span className="md:hidden text-[11px] font-bold text-[#525855] dark:text-[#A6D6C9]">
+              <span className="md:hidden text-[11px] font-bold text-[#5C6358] neo:text-[#525855]">
                 {articleWordCount.toLocaleString('id-ID')} kata
               </span>
             </div>
@@ -1503,7 +1503,7 @@ export const AdminBlogManager: React.FC<AdminBlogManagerProps> = ({
                 {saving ? (
                   <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <Globe className="w-3.5 h-3.5 text-[#D9AC45]" />
+                  <Globe className="w-3.5 h-3.5 text-[#FFEFB3] neo:text-[#D9AC45]" />
                 )}
                 <span>{saving ? 'Menyimpan...' : (formData.id ? 'Perbarui & Terbitkan' : 'Terbitkan Sekarang')}</span>
               </button>

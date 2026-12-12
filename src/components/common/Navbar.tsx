@@ -45,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F7F6EF]/95 dark:bg-[#071B16]/95 backdrop-blur-md border-b border-[#073B2E]/10 dark:border-[#C9A34E]/20 text-[#073B2E] dark:text-[#F7F6EF] transition-colors">
+    <header className="sticky top-0 z-40 bg-[#FFFDF7]/95 neo:bg-[#F7F6EF]/95 backdrop-blur-md border-b border-[#E6DEC8] neo:border-[#073B2E]/10 text-[#182C25] neo:text-[#073B2E] transition-colors">
 
       {/* Main Navbar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -69,13 +69,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
               onClick={() => navigate('home')}
               className={`relative px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer ${
                 currentView === 'home'
-                  ? 'bg-[#073B2E]/10 dark:bg-[#C9A34E]/20 text-[#073B2E] dark:text-[#C9A34E] font-semibold shadow-xs ring-1 ring-[#073B2E]/20 dark:ring-[#C9A34E]/40'
-                  : 'text-[#073B2E]/80 hover:text-[#073B2E] hover:bg-[#073B2E]/5 dark:text-[#F7F6EF]/80 dark:hover:text-white dark:hover:bg-[#C9A34E]/10 active:scale-95'
+                  ? 'bg-[#FFEFB3]/80 text-[#013E37] neo:bg-[#073B2E]/10 neo:text-[#073B2E] font-semibold shadow-xs ring-1 ring-[#D6AD52]/60 neo:ring-[#073B2E]/20'
+                  : 'text-[#5C6358] hover:text-[#013E37] hover:bg-[#FAF7F0] neo:text-[#073B2E]/80 neo:hover:text-[#073B2E] neo:hover:bg-[#073B2E]/5 active:scale-95'
               }`}
             >
               {t('home')}
               {currentView === 'home' && (
-                <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-[#C9A34E] rounded-full" />
+                <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-[#013E37] neo:bg-[#C9A34E] rounded-full" />
               )}
             </button>
 
@@ -83,13 +83,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
               onClick={() => navigate('courses')}
               className={`relative px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer ${
                 currentView === 'courses' || currentView === 'course-detail' || currentView === 'session-view'
-                  ? 'bg-[#073B2E]/10 dark:bg-[#C9A34E]/20 text-[#073B2E] dark:text-[#C9A34E] font-semibold shadow-xs ring-1 ring-[#073B2E]/20 dark:ring-[#C9A34E]/40'
-                  : 'text-[#073B2E]/80 hover:text-[#073B2E] hover:bg-[#073B2E]/5 dark:text-[#F7F6EF]/80 dark:hover:text-white dark:hover:bg-[#C9A34E]/10 active:scale-95'
+                  ? 'bg-[#FFEFB3]/80 text-[#013E37] neo:bg-[#073B2E]/10 neo:text-[#073B2E] font-semibold shadow-xs ring-1 ring-[#D6AD52]/60 neo:ring-[#073B2E]/20'
+                  : 'text-[#5C6358] hover:text-[#013E37] hover:bg-[#FAF7F0] neo:text-[#073B2E]/80 neo:hover:text-[#073B2E] neo:hover:bg-[#073B2E]/5 active:scale-95'
               }`}
             >
               {t('courses')}
               {(currentView === 'courses' || currentView === 'course-detail' || currentView === 'session-view') && (
-                <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-[#C9A34E] rounded-full" />
+                <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-[#013E37] neo:bg-[#C9A34E] rounded-full" />
               )}
             </button>
 
@@ -98,14 +98,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
                 onClick={() => navigate('student-dashboard')}
                 className={`relative px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${
                   currentView === 'student-dashboard'
-                    ? 'bg-emerald-100/70 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-300 font-semibold shadow-xs ring-1 ring-emerald-500/30'
-                    : 'text-stone-700 hover:text-stone-900 hover:bg-stone-100 dark:text-stone-300 dark:hover:text-white dark:hover:bg-stone-800/60 active:scale-95'
+                    ? 'bg-[#FFEFB3]/80 text-[#013E37] neo:bg-emerald-100/70 neo:text-emerald-900 font-semibold shadow-xs ring-1 ring-[#D6AD52]/60'
+                    : 'text-[#5C6358] hover:text-[#013E37] hover:bg-[#FAF7F0] active:scale-95'
                 }`}
               >
-                <GraduationCap className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <GraduationCap className="w-4 h-4 text-[#013E37] neo:text-emerald-600" />
                 <span>{t('myLearning')}</span>
                 {currentView === 'student-dashboard' && (
-                  <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-emerald-500 dark:bg-emerald-400 rounded-full" />
+                  <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-[#013E37] neo:bg-emerald-500 rounded-full" />
                 )}
               </button>
             )}
@@ -115,11 +115,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
                 onClick={() => navigate('admin-dashboard')}
                 className={`relative px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${
                   currentView.startsWith('admin')
-                    ? 'bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-600/50 font-semibold shadow-xs'
-                    : 'text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/30 active:scale-95'
+                    ? 'bg-[#FFEFB3]/80 text-[#013E37] border border-[#D6AD52]/60 neo:bg-amber-100 neo:text-amber-900 neo:border-amber-300 font-semibold shadow-xs'
+                    : 'text-[#013E37] neo:text-amber-700 hover:bg-[#FAF7F0] neo:hover:bg-amber-50 active:scale-95'
                 }`}
               >
-                <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                <ShieldAlert className="w-4 h-4 text-[#013E37] neo:text-amber-600" />
                 <span>{t('adminPortal')}</span>
               </button>
             )}
@@ -130,10 +130,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
             {/* Language Switcher */}
             <button
               onClick={toggleLanguage}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800/80 dark:hover:bg-stone-700/80 border border-stone-200 dark:border-stone-700/60 text-stone-700 dark:text-stone-200 transition text-xs font-semibold cursor-pointer active:scale-95"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FAF7F0] hover:bg-[#FFEFB3]/60 border border-[#E6DEC8] text-[#182C25] transition text-xs font-semibold cursor-pointer active:scale-95"
               title="Ganti Bahasa / تغيير اللغة"
             >
-              <Globe className="w-3.5 h-3.5 text-amber-500 dark:text-amber-300" />
+              <Globe className="w-3.5 h-3.5 text-[#013E37] neo:text-amber-500" />
               <span className="font-arabic" style={{ fontFamily: "'Tajawal', 'Amiri', sans-serif" }}>
                 {language === 'id' ? 'العربية (AR)' : 'Bahasa (ID)'}
               </span>
@@ -143,47 +143,47 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
               <div className="relative">
                 <button
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700/80 border border-stone-200 dark:border-stone-700 text-stone-800 dark:text-stone-200 transition-all duration-200 hover:border-emerald-500/40 cursor-pointer shadow-xs active:scale-95"
+                  className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#FAF7F0] hover:bg-[#FFEFB3]/60 border border-[#E6DEC8] text-[#182C25] transition-all duration-200 hover:border-[#D6AD52] cursor-pointer shadow-xs active:scale-95"
                 >
                   {avatarURL && !imgError ? (
                     <img
                       src={avatarURL}
                       alt={userProfile?.displayName || 'Avatar'}
-                      className="w-8 h-8 rounded-full object-cover border border-emerald-500/50 shadow-inner shrink-0"
+                      className="w-8 h-8 rounded-full object-cover border border-[#D6AD52] shadow-inner shrink-0"
                       onError={() => setImgError(true)}
                     />
                   ) : (
-                    <div className="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold text-xs uppercase shadow-inner shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#013E37] neo:bg-emerald-700 text-white flex items-center justify-center font-bold text-xs uppercase shadow-inner shrink-0">
                       {(userProfile?.displayName || user.email || 'P')[0]}
                     </div>
                   )}
                   <div className="text-left text-xs max-w-[120px] truncate">
-                    <p className="font-semibold text-stone-900 dark:text-white truncate">{userProfile?.displayName || user.email?.split('@')[0]}</p>
-                    <p className="text-[10px] text-emerald-600 dark:text-emerald-400">{isAdmin ? 'Administrator' : 'Peserta'}</p>
+                    <p className="font-semibold text-[#182C25] truncate">{userProfile?.displayName || user.email?.split('@')[0]}</p>
+                    <p className="text-[10px] text-[#013E37] neo:text-emerald-600">{isAdmin ? 'Administrator' : 'Peserta'}</p>
                   </div>
-                  <ChevronDown className={`w-3.5 h-3.5 text-stone-500 dark:text-stone-400 transition-transform duration-200 ${userDropdownOpen ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''}`} />
+                  <ChevronDown className={`w-3.5 h-3.5 text-[#5C6358] transition-transform duration-200 ${userDropdownOpen ? 'rotate-180 text-[#013E37]' : ''}`} />
                 </button>
 
                 {/* Dropdown Menu */}
                 {userDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-xl dark:shadow-2xl py-2 text-stone-800 dark:text-stone-200 z-50 animate-modal-in">
-                    <div className="px-4 py-2 border-b border-stone-200 dark:border-stone-800">
-                      <p className="text-xs text-stone-500 dark:text-stone-400">Masuk sebagai</p>
-                      <p className="text-sm font-semibold truncate text-stone-900 dark:text-white">{user.email}</p>
+                  <div className="absolute right-0 mt-2 w-56 bg-[#FFFDF7] border border-[#E6DEC8] rounded-2xl shadow-xl py-2 text-[#182C25] z-50 animate-modal-in">
+                    <div className="px-4 py-2 border-b border-[#E6DEC8]">
+                      <p className="text-xs text-[#5C6358]">Masuk sebagai</p>
+                      <p className="text-sm font-semibold truncate text-[#182C25]">{user.email}</p>
                     </div>
 
                     <button
                       onClick={() => navigate('student-dashboard')}
-                      className="w-full text-left px-4 py-2.5 text-xs hover:bg-stone-100 dark:hover:bg-stone-800/80 flex items-center gap-2 text-stone-700 dark:text-stone-200 hover:text-stone-900 dark:hover:text-white transition-colors cursor-pointer"
+                      className="w-full text-left px-4 py-2.5 text-xs hover:bg-[#FAF7F0] flex items-center gap-2 text-[#182C25] transition-colors cursor-pointer"
                     >
-                      <GraduationCap className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                      <GraduationCap className="w-4 h-4 text-[#013E37] neo:text-emerald-600" />
                       <span>{t('myLearning')}</span>
                     </button>
 
                     {isAdmin && (
                       <button
                         onClick={() => navigate('admin-dashboard')}
-                        className="w-full text-left px-4 py-2.5 text-xs hover:bg-amber-50 dark:hover:bg-stone-800/80 flex items-center gap-2 text-amber-700 dark:text-amber-300 hover:text-amber-800 dark:hover:text-amber-200 transition-colors cursor-pointer"
+                        className="w-full text-left px-4 py-2.5 text-xs hover:bg-[#FAF7F0] flex items-center gap-2 text-[#013E37] neo:text-amber-700 transition-colors cursor-pointer"
                       >
                         <ShieldAlert className="w-4 h-4" />
                         <span>{t('adminPortal')}</span>
@@ -195,20 +195,20 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
                         setUserDropdownOpen(false);
                         openProfileModal();
                       }}
-                      className="w-full text-left px-4 py-2.5 text-xs hover:bg-stone-100 dark:hover:bg-stone-800/80 flex items-center gap-2 text-stone-700 dark:text-stone-200 hover:text-stone-900 dark:hover:text-white transition-colors cursor-pointer"
+                      className="w-full text-left px-4 py-2.5 text-xs hover:bg-[#FAF7F0] flex items-center gap-2 text-[#182C25] transition-colors cursor-pointer"
                     >
-                      <User className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                      <User className="w-4 h-4 text-[#013E37] neo:text-emerald-600" />
                       <span>Pengaturan Profil</span>
                     </button>
 
-                    <div className="border-t border-stone-200 dark:border-stone-800 my-1"></div>
+                    <div className="border-t border-[#E6DEC8] my-1"></div>
 
                     <button
                       onClick={() => {
                         setUserDropdownOpen(false);
                         openLogoutConfirmModal();
                       }}
-                      className="w-full text-left px-4 py-2.5 text-xs text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 flex items-center gap-2 transition-colors cursor-pointer"
+                      className="w-full text-left px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 flex items-center gap-2 transition-colors cursor-pointer"
                     >
                       <LogOut className="w-4 h-4" />
                       <span>{t('logout')}</span>
@@ -220,13 +220,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => openAuthModal('login')}
-                  className="px-4 py-2 text-xs md:text-sm font-medium text-stone-700 hover:text-stone-900 hover:bg-stone-100 dark:text-stone-200 dark:hover:text-white dark:hover:bg-stone-800/80 rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                  className="px-4 py-2 text-xs md:text-sm font-medium text-[#182C25] hover:bg-[#FAF7F0] rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                 >
                   {t('login')}
                 </button>
                 <button
                   onClick={() => openAuthModal('register')}
-                  className="px-4 py-2 text-xs md:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-950/50 active:scale-95 cursor-pointer shadow-md"
+                  className="px-4 py-2 text-xs md:text-sm font-semibold bg-[#013E37] hover:bg-[#123D32] neo:bg-emerald-600 neo:hover:bg-emerald-500 text-white rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-95 cursor-pointer shadow-md"
                 >
                   {t('register')}
                 </button>
@@ -238,15 +238,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
           <div className="flex md:hidden items-center gap-2">
             <button
               onClick={toggleLanguage}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 transition-all active:scale-95 text-[11px] font-semibold"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FAF7F0] hover:bg-[#FFEFB3]/60 border border-[#E6DEC8] text-[#182C25] transition-all active:scale-95 text-[11px] font-semibold"
               title="Ganti Bahasa / تغيير اللغة"
             >
-              <Globe className="w-3.5 h-3.5 text-amber-500 dark:text-amber-300" />
+              <Globe className="w-3.5 h-3.5 text-[#013E37] neo:text-amber-500" />
               <span>{language === 'id' ? 'AR' : 'ID'}</span>
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-stone-800 rounded-xl transition-all active:scale-95"
+              className="p-2 text-[#5C6358] hover:text-[#013E37] hover:bg-[#FAF7F0] rounded-xl transition-all active:scale-95"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -256,14 +256,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800 px-4 pt-3 pb-6 space-y-3 animate-fade-in shadow-xl dark:shadow-2xl">
+        <div className="md:hidden bg-[#FFFDF7] border-b border-[#E6DEC8] px-4 pt-3 pb-6 space-y-3 animate-fade-in shadow-xl">
           <nav className="space-y-1">
             <button
               onClick={() => navigate('home')}
               className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition ${
                 currentView === 'home'
-                  ? 'bg-emerald-50 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 font-semibold border-l-2 border-emerald-500'
-                  : 'text-stone-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-800'
+                  ? 'bg-[#FFEFB3]/70 text-[#013E37] font-semibold border-l-2 border-[#013E37]'
+                  : 'text-[#182C25] hover:bg-[#FAF7F0]'
               }`}
             >
               {t('home')}
@@ -272,8 +272,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
               onClick={() => navigate('courses')}
               className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition ${
                 currentView === 'courses' || currentView === 'course-detail' || currentView === 'session-view'
-                  ? 'bg-emerald-50 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 font-semibold border-l-2 border-emerald-500'
-                  : 'text-stone-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-800'
+                  ? 'bg-[#FFEFB3]/70 text-[#013E37] font-semibold border-l-2 border-[#013E37]'
+                  : 'text-[#182C25] hover:bg-[#FAF7F0]'
               }`}
             >
               {t('courses')}
@@ -283,18 +283,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
                 onClick={() => navigate('student-dashboard')}
                 className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition flex items-center gap-2 ${
                   currentView === 'student-dashboard'
-                    ? 'bg-emerald-50 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 font-semibold border-l-2 border-emerald-500'
-                    : 'text-stone-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-800'
+                    ? 'bg-[#FFEFB3]/70 text-[#013E37] font-semibold border-l-2 border-[#013E37]'
+                    : 'text-[#182C25] hover:bg-[#FAF7F0]'
                 }`}
               >
-                <GraduationCap className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <GraduationCap className="w-4 h-4 text-[#013E37]" />
                 <span>{t('myLearning')}</span>
               </button>
             )}
             {isAdmin && (
               <button
                 onClick={() => navigate('admin-dashboard')}
-                className="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/30 flex items-center gap-2"
+                className="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-[#013E37] hover:bg-[#FAF7F0] flex items-center gap-2"
               >
                 <ShieldAlert className="w-4 h-4" />
                 <span>{t('adminPortal')}</span>
@@ -303,26 +303,26 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
           </nav>
 
 
-          <div className="border-t border-stone-200 dark:border-stone-800 pt-3">
+          <div className="border-t border-[#E6DEC8] pt-3">
             {user ? (
               <div className="space-y-2">
-                <div className="px-3 py-2 bg-stone-100 dark:bg-stone-800/60 rounded-xl flex items-center justify-between gap-3">
+                <div className="px-3 py-2 bg-[#FAF7F0] rounded-xl flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">
                     {avatarURL && !imgError ? (
                       <img
                         src={avatarURL}
                         alt={userProfile?.displayName || 'Avatar'}
-                        className="w-8 h-8 rounded-full object-cover border border-emerald-500/50 shrink-0"
+                        className="w-8 h-8 rounded-full object-cover border border-[#D6AD52] shrink-0"
                         onError={() => setImgError(true)}
                       />
                     ) : (
-                      <div className="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold text-xs uppercase shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-[#013E37] text-white flex items-center justify-center font-bold text-xs uppercase shrink-0">
                         {(userProfile?.displayName || user.email || 'P')[0]}
                       </div>
                     )}
                     <div className="truncate">
-                      <p className="text-xs font-semibold text-stone-900 dark:text-white truncate">{userProfile?.displayName || user.email?.split('@')[0]}</p>
-                      <p className="text-[10px] text-stone-500 dark:text-stone-400 truncate">{user.email}</p>
+                      <p className="text-xs font-semibold text-[#182C25] truncate">{userProfile?.displayName || user.email?.split('@')[0]}</p>
+                      <p className="text-[10px] text-[#5C6358] truncate">{user.email}</p>
                     </div>
                   </div>
                   <button
@@ -330,7 +330,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
                       setMobileMenuOpen(false);
                       openProfileModal();
                     }}
-                    className="p-2 text-emerald-600 dark:text-emerald-400 hover:bg-stone-200 dark:hover:bg-stone-700 rounded-lg transition cursor-pointer shrink-0"
+                    className="p-2 text-[#013E37] hover:bg-[#FFEFB3]/60 rounded-lg transition cursor-pointer shrink-0"
                     title="Pengaturan Profil"
                   >
                     <User className="w-4 h-4" />
@@ -341,9 +341,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
                     setMobileMenuOpen(false);
                     openProfileModal();
                   }}
-                  className="w-full text-left px-3 py-2 text-xs text-emerald-700 dark:text-emerald-300 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-xl flex items-center gap-2 transition font-medium cursor-pointer"
+                  className="w-full text-left px-3 py-2 text-xs text-[#013E37] hover:bg-[#FAF7F0] rounded-xl flex items-center gap-2 transition font-medium cursor-pointer"
                 >
-                  <User className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <User className="w-4 h-4 text-[#013E37]" />
                   <span>Pengaturan Profil & Foto</span>
                 </button>
                 <button
@@ -351,7 +351,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
                     setMobileMenuOpen(false);
                     openLogoutConfirmModal();
                   }}
-                  className="w-full text-left px-3 py-2 text-xs text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-xl flex items-center gap-2 transition cursor-pointer"
+                  className="w-full text-left px-3 py-2 text-xs text-red-600 hover:bg-red-50 rounded-xl flex items-center gap-2 transition cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>{t('logout')}</span>
@@ -361,13 +361,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, setCurrentView }) =
               <div className="grid grid-cols-2 gap-2">
                 <button
                   onClick={() => { openAuthModal('login'); setMobileMenuOpen(false); }}
-                  className="py-2.5 text-center text-xs font-semibold text-stone-700 bg-stone-100 hover:bg-stone-200 dark:text-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 rounded-xl transition active:scale-95 cursor-pointer"
+                  className="py-2.5 text-center text-xs font-semibold text-[#182C25] bg-[#FAF7F0] hover:bg-[#FFEFB3]/60 rounded-xl transition active:scale-95 cursor-pointer"
                 >
                   {t('login')}
                 </button>
                 <button
                   onClick={() => { openAuthModal('register'); setMobileMenuOpen(false); }}
-                  className="py-2.5 text-center text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl transition active:scale-95 shadow cursor-pointer"
+                  className="py-2.5 text-center text-xs font-semibold text-white bg-[#013E37] hover:bg-[#123D32] rounded-xl transition active:scale-95 shadow cursor-pointer"
                 >
                   {t('register')}
                 </button>

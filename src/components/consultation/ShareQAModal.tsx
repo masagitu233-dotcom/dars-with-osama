@@ -117,26 +117,26 @@ export const ShareQAModal: React.FC<ShareQAModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 animate-fade-in overflow-y-auto font-sans">
-      <div className="relative w-full max-w-lg bg-[#FAF7F0] dark:bg-[#16263D] border-2 border-charcoal dark:border-[#D6AD52] rounded-lg shadow-[6px_6px_0px_#292D2B] dark:shadow-[6px_6px_0px_#000000] overflow-hidden my-auto flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0B2E28]/60 neo:bg-black/75 backdrop-blur-[2px] neo:backdrop-blur-none animate-fade-in overflow-y-auto font-sans">
+      <div className="relative w-full max-w-lg bg-[#FFFDF7] neo:bg-[#FAF7F0] border border-[#E6DEC8] neo:border-2 neo:border-charcoal rounded-2xl neo:rounded-lg shadow-xl neo:shadow-[6px_6px_0px_#292D2B] overflow-hidden my-auto flex flex-col">
         {/* Header Bar */}
-        <div className="flex items-center justify-between px-6 py-4 bg-[#123D32] dark:bg-[#101B2D] text-white border-b-2 border-charcoal dark:border-[#D6AD52]/60 shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 bg-[#013E37] neo:bg-[#123D32] text-white border-b border-[#123D32] neo:border-b-2 neo:border-charcoal shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-md bg-[#16263D] flex items-center justify-center text-[#D6AD52] border-2 border-[#D6AD52] shrink-0">
+            <div className="w-9 h-9 rounded-xl neo:rounded-md bg-[#FFEFB3]/15 neo:bg-[#16263D] flex items-center justify-center text-[#FFEFB3] neo:text-[#D6AD52] border border-[#D6AD52]/50 neo:border-2 neo:border-[#D6AD52] shrink-0">
               <Share2 className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-sm font-bold font-serif text-white leading-tight">
                 Bagikan Pertanyaan
               </h3>
-              <p className="text-[11px] text-[#D6AD52] font-bold">
+              <p className="text-[11px] text-[#FFEFB3] neo:text-[#D6AD52] font-semibold neo:font-bold">
                 Dars with Osama • ILMU • KAJIAN • KITAB
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-md bg-[#16263D] hover:bg-[#D6AD52] text-offwhite hover:text-charcoal border border-[#D6AD52] flex items-center justify-center transition cursor-pointer"
+            className="w-8 h-8 rounded-lg neo:rounded-md bg-white/10 neo:bg-[#16263D] hover:bg-white/20 neo:hover:bg-[#D6AD52] text-white neo:text-offwhite neo:hover:text-charcoal border border-white/25 neo:border-[#D6AD52] flex items-center justify-center transition cursor-pointer"
             title="Tutup"
           >
             <X className="w-4 h-4" />
@@ -146,14 +146,14 @@ export const ShareQAModal: React.FC<ShareQAModalProps> = ({
         {/* Modal Body */}
         <div className="p-6 space-y-6">
           {!isEligibleToShare ? (
-            <div className="p-6 bg-white dark:bg-[#16263D] border-2 border-charcoal dark:border-[#D6AD52] rounded-md text-center space-y-3">
-              <div className="w-12 h-12 rounded-md bg-[#D6AD52] border-2 border-charcoal text-charcoal flex items-center justify-center mx-auto">
+            <div className="p-6 bg-[#FAF7F0] neo:bg-white border border-[#E6DEC8] neo:border-2 neo:border-charcoal rounded-xl neo:rounded-md text-center space-y-3">
+              <div className="w-12 h-12 rounded-xl neo:rounded-md bg-[#FFEFB3] neo:bg-[#D6AD52] border border-[#D6AD52]/60 neo:border-2 neo:border-charcoal text-[#013E37] neo:text-charcoal flex items-center justify-center mx-auto">
                 <Lock className="w-6 h-6" />
               </div>
-              <h4 className="text-base font-bold font-serif text-charcoal dark:text-[#D6AD52]">
+              <h4 className="text-base font-bold font-serif text-[#182C25] neo:text-charcoal">
                 Privasi Terlindungi: Tidak Dapat Dibagikan ke Publik
               </h4>
-              <p className="text-xs text-slate-gray dark:text-blue-gray leading-relaxed max-w-md mx-auto">
+              <p className="text-xs text-[#5C6358] neo:text-slate-gray leading-relaxed max-w-md mx-auto">
                 {consultation.category === 'private'
                   ? 'Pertanyaan ini merupakan Konsultasi Pribadi. Sesuai kebijakan syariat dan amanah privasi, konsultasi pribadi tidak diizinkan untuk dipublikasikan atau dibagikan ke publik.'
                   : 'Jawaban konsultasi ini belum disetujui / dipublikasikan oleh Admin.'}
@@ -170,23 +170,23 @@ export const ShareQAModal: React.FC<ShareQAModalProps> = ({
           ) : (
             <div className="space-y-6 animate-fade-in">
               {/* Question Preview Card (Strictly excludes title, category, student name, and ID) */}
-              <div className="p-4 rounded-md bg-white dark:bg-[#243A56] border-2 border-charcoal dark:border-[#34465D] space-y-2.5 shadow-[3px_3px_0px_#292D2B]">
+              <div className="p-4 rounded-xl neo:rounded-md bg-[#FAF7F0] neo:bg-white border border-[#E6DEC8] neo:border-2 neo:border-charcoal space-y-2.5 shadow-xs neo:shadow-[3px_3px_0px_#292D2B]">
                 <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-                  <span className="px-2 py-0.5 rounded bg-[#123D32] text-[#D6AD52] border border-charcoal dark:border-[#D6AD52]">
+                  <span className="px-2 py-0.5 rounded-md neo:rounded bg-[#F5DABF]/80 neo:bg-[#123D32] text-[#4A2F17] neo:text-[#D6AD52] border border-[#E0B98E] neo:border-charcoal">
                     ❓ Isi Lengkap Pertanyaan
                   </span>
-                  <span className="text-[#123D32] dark:text-[#D6AD52] font-bold flex items-center gap-1">
-                    <Lock className="w-3 h-3 text-[#D6AD52]" />
+                  <span className="text-[#013E37] neo:text-[#123D32] font-bold flex items-center gap-1">
+                    <Lock className="w-3 h-3 text-[#013E37] neo:text-[#D6AD52]" />
                     <span>Jawaban Dibaca Melalui Link</span>
                   </span>
                 </div>
 
-                <div className="text-xs text-charcoal dark:text-offwhite leading-relaxed font-sans border-l-4 border-[#D6AD52] pl-3 py-1.5 max-h-40 overflow-y-auto whitespace-pre-wrap bg-[#FAF7F0]/60 dark:bg-[#16263D]/40 rounded-r">
+                <div className="text-xs text-[#182C25] neo:text-charcoal leading-relaxed font-sans border-l-4 border-[#D6AD52] pl-3 py-1.5 max-h-40 overflow-y-auto whitespace-pre-wrap bg-[#FFFDF7] neo:bg-[#FAF7F0]/60 rounded-r">
                   &quot;{consultation.content}&quot;
                 </div>
 
-                <div className="pt-1 text-[11px] font-medium text-charcoal dark:text-offwhite bg-[#FAF7F0] dark:bg-[#16263D] p-2.5 rounded border border-charcoal dark:border-[#34465D] flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-[#D6AD52] shrink-0" />
+                <div className="pt-1 text-[11px] font-medium text-[#5C6358] neo:text-charcoal bg-[#FFFDF7] neo:bg-[#FAF7F0] p-2.5 rounded-lg neo:rounded border border-[#E6DEC8] neo:border-charcoal flex items-center gap-2">
+                  <Sparkles className="w-3.5 h-3.5 text-[#013E37] neo:text-[#D6AD52] shrink-0" />
                   <span>Teks yang dibagikan memuat <strong>seluruh isi pertanyaan</strong> tanpa judul atau identitas penanya. Pembaca cukup membuka link untuk membaca jawaban resmi Ustaz.</span>
                 </div>
               </div>
@@ -194,7 +194,7 @@ export const ShareQAModal: React.FC<ShareQAModalProps> = ({
               {/* Direct Link & Message Copy Section */}
               <div className="space-y-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-extrabold text-charcoal dark:text-[#D6AD52] uppercase tracking-wider block">
+                  <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-charcoal uppercase tracking-wider block">
                     Link Permanen Pertanyaan:
                   </label>
                   <div className="flex items-center gap-2">
@@ -211,12 +211,12 @@ export const ShareQAModal: React.FC<ShareQAModalProps> = ({
                     >
                       {copiedLink ? (
                         <>
-                          <Check className="w-4 h-4 text-[#123D32]" />
+                          <Check className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                           <span>Tersalin</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="w-4 h-4 text-[#D6AD52]" />
+                          <Copy className="w-4 h-4 text-[#013E37] neo:text-[#D6AD52]" />
                           <span>Salin Link</span>
                         </>
                       )}
@@ -230,12 +230,12 @@ export const ShareQAModal: React.FC<ShareQAModalProps> = ({
                 >
                   {copiedFull ? (
                     <>
-                      <Check className="w-4 h-4 text-[#D6AD52]" />
+                      <Check className="w-4 h-4 text-[#FFEFB3] neo:text-[#D6AD52]" />
                       <span>Pesan Lengkap Tersalin ke Clipboard</span>
                     </>
                   ) : (
                     <>
-                      <FileText className="w-4 h-4 text-[#D6AD52]" />
+                      <FileText className="w-4 h-4 text-[#FFEFB3] neo:text-[#D6AD52]" />
                       <span>Salin Pesan Lengkap Siap Kirim</span>
                     </>
                   )}
@@ -244,7 +244,7 @@ export const ShareQAModal: React.FC<ShareQAModalProps> = ({
 
               {/* Social Share Buttons Grid */}
               <div className="space-y-2.5">
-                <label className="text-xs font-extrabold text-charcoal dark:text-[#D6AD52] uppercase tracking-wider block">
+                <label className="text-xs font-bold neo:font-extrabold text-[#182C25] neo:text-charcoal uppercase tracking-wider block">
                   Bagikan ke Media Sosial & Pesan:
                 </label>
 
@@ -253,13 +253,13 @@ export const ShareQAModal: React.FC<ShareQAModalProps> = ({
                     onClick={handleShareWhatsApp}
                     className="nb-btn nb-btn-primary p-3 text-xs justify-center"
                   >
-                    <MessageCircle className="w-4 h-4 text-[#D6AD52]" />
+                    <MessageCircle className="w-4 h-4 text-[#FFEFB3] neo:text-[#D6AD52]" />
                     <span>WhatsApp</span>
                   </button>
 
                   <button
                     onClick={handleShareTelegram}
-                    className="nb-btn bg-[#3478F6] text-white p-3 text-xs justify-center"
+                    className="nb-btn bg-[#229ED9] neo:bg-[#3478F6] text-white p-3 text-xs justify-center"
                   >
                     <Send className="w-4 h-4 text-white" />
                     <span>Telegram</span>
@@ -269,15 +269,15 @@ export const ShareQAModal: React.FC<ShareQAModalProps> = ({
                     onClick={handleShareFacebook}
                     className="nb-btn nb-btn-secondary p-3 text-xs justify-center"
                   >
-                    <Facebook className="w-4 h-4 text-[#3478F6]" />
+                    <Facebook className="w-4 h-4 text-[#1877F2] neo:text-[#3478F6]" />
                     <span>Facebook</span>
                   </button>
 
                   <button
                     onClick={handleShareTwitter}
-                    className="nb-btn bg-charcoal text-white p-3 text-xs justify-center"
+                    className="nb-btn bg-[#123D32] neo:bg-charcoal text-white p-3 text-xs justify-center"
                   >
-                    <Twitter className="w-4 h-4 text-[#D6AD52]" />
+                    <Twitter className="w-4 h-4 text-[#FFEFB3] neo:text-[#D6AD52]" />
                     <span>X (Twitter)</span>
                   </button>
                 </div>
@@ -287,7 +287,7 @@ export const ShareQAModal: React.FC<ShareQAModalProps> = ({
                     onClick={handleNativeShare}
                     className="w-full mt-2 nb-btn nb-btn-secondary py-2.5 px-4 text-xs"
                   >
-                    <ExternalLink className="w-3.5 h-3.5 text-[#D6AD52]" />
+                    <ExternalLink className="w-3.5 h-3.5 text-[#013E37] neo:text-[#D6AD52]" />
                     <span>Gunakan Menu Berbagi Bawaan Perangkat</span>
                   </button>
                 )}
@@ -297,7 +297,7 @@ export const ShareQAModal: React.FC<ShareQAModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-white dark:bg-[#16263D] border-t-2 border-charcoal dark:border-[#34465D] text-center">
+        <div className="p-4 bg-[#FAF7F0] neo:bg-white border-t border-[#E6DEC8] neo:border-t-2 neo:border-charcoal text-center">
           <button
             type="button"
             onClick={onClose}

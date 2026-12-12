@@ -126,14 +126,14 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
           const existingNotice = img.parentElement?.querySelector('.inline-drive-fallback-notice');
           if (!existingNotice) {
             const fallbackDiv = document.createElement('div');
-            fallbackDiv.className = 'inline-drive-fallback-notice my-4 p-4 rounded-md bg-[#FAF7F0] dark:bg-[#1A283C] border-2 border-dashed border-[#D6AD52] text-xs text-[#171717] dark:text-[#F8F3E8] space-y-2 select-none';
+            fallbackDiv.className = 'inline-drive-fallback-notice my-4 p-4 rounded-xl neo:rounded-md bg-[#FAF7F0] border border-[#E6DEC8] neo:bg-[#FAF7F0] neo:border-2 neo:border-dashed neo:border-[#D6AD52] text-xs text-[#182C25] neo:text-[#171717] space-y-2 select-none';
             const viewerUrl = driveId ? getGoogleDriveViewerUrl(driveId) : src;
             fallbackDiv.innerHTML = `
-              <div class="font-extrabold text-[#123D32] dark:text-[#D6AD52]">Gambar Sisipan Tidak Dapat Dimuat</div>
-              <p class="text-[11px] text-[#525855] dark:text-[#A6D6C9]">
+              <div class="font-bold text-[#013E37] neo:text-[#123D32]">Gambar Sisipan Tidak Dapat Dimuat</div>
+              <p class="text-[11px] text-[#5C6358] neo:text-[#525855]">
                 ${isDrive ? 'Pastikan izin akses berkas Google Drive diatur ke "Siapa saja yang memiliki link".' : 'Tautan gambar tidak dapat diakses.'}
               </p>
-              ${viewerUrl ? `<a href="${viewerUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1 rounded bg-[#123D32] text-[#D6AD52] text-xs font-bold">Buka Berkas ↗</a>` : ''}
+              ${viewerUrl ? `<a href="${viewerUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1 rounded bg-[#013E37] text-white neo:bg-[#123D32] neo:text-[#D6AD52] text-xs font-bold">Buka Berkas ↗</a>` : ''}
             `;
             img.parentElement?.appendChild(fallbackDiv);
           }
@@ -239,12 +239,12 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
   if (isMultiVolume && !volume) {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6 animate-fade-in font-sans">
-        <div className="nb-card bg-white dark:bg-[#0D2B36] p-6 sm:p-8 text-center space-y-4">
-          <Layers className="w-10 h-10 mx-auto text-[#123D32] dark:text-[#D6AD52]" />
-          <h1 className="text-xl sm:text-2xl font-bold font-serif text-[#171717] dark:text-[#CEFEF1]">
+        <div className="nb-card bg-[#FFFDF7] p-6 sm:p-8 text-center space-y-4">
+          <Layers className="w-10 h-10 mx-auto text-[#013E37] neo:text-[#123D32]" />
+          <h1 className="text-xl sm:text-2xl font-bold font-serif text-[#182C25] neo:text-[#171717]">
             Pilih Jilid Terlebih Dahulu
           </h1>
-          <p className="text-xs sm:text-sm text-[#525855] dark:text-[#A6D6C9] max-w-md mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#5C6358] neo:text-[#525855] max-w-md mx-auto leading-relaxed">
             Kitab &ldquo;{book.title}&rdquo; merupakan koleksi berjilid. Silakan pilih jilid yang ingin Anda baca melalui halaman detail kitab.
           </p>
           <div className="pt-2">
@@ -275,9 +275,9 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
           <span>{onBackToDetail ? 'Kembali ke Detail Kitab' : 'Kembali ke Library Digital'}</span>
         </button>
 
-        <div data-aos="fade-up" className="nb-card bg-white dark:bg-[#0D2B36] p-5 sm:p-7 flex flex-col items-center text-center gap-4">
+        <div data-aos="fade-up" className="nb-card bg-[#FFFDF7] p-5 sm:p-7 flex flex-col items-center text-center gap-4">
           {book.coverImageUrl && (
-            <div className="w-full max-w-[210px] sm:max-w-[250px] aspect-[3/4] rounded-md overflow-hidden bg-[#FAF7F0] dark:bg-[#001722] border-2 border-[#171717] dark:border-[#4CA7A1] shadow-[4px_4px_0px_#171717]">
+            <div className="w-full max-w-[210px] sm:max-w-[250px] aspect-[3/4] rounded-xl neo:rounded-md overflow-hidden bg-[#FAF7F0] border border-[#E6DEC8] shadow-sm neo:bg-[#FAF7F0] neo:border-2 neo:border-[#171717] neo:shadow-[4px_4px_0px_#171717]">
               <ResilientGoogleDriveImage
                 src={book.coverImageUrl}
                 alt={book.title}
@@ -290,15 +290,15 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
           )}
           <div className="space-y-3 max-w-xl">
             {volume && (
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#123D32] dark:text-[#D6AD52]">
+              <p className="text-xs font-bold neo:font-extrabold uppercase tracking-wider text-[#013E37] neo:text-[#123D32]">
                 {book.title} · Jilid {volume.volumeNumber}
               </p>
             )}
-            <h1 className="text-2xl font-bold font-serif text-[#171717] dark:text-[#CEFEF1]">
+            <h1 className="text-2xl font-bold font-serif text-[#182C25] neo:text-[#171717]">
               {volume ? volume.title : book.title}
             </h1>
             {!volume && trimmedDescription && (
-              <p className="text-sm text-[#525855] dark:text-[#A6D6C9] leading-relaxed whitespace-pre-line">
+              <p className="text-sm text-[#5C6358] neo:text-[#525855] leading-relaxed whitespace-pre-line">
                 {trimmedDescription}
               </p>
             )}
@@ -331,7 +331,7 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
             type="button"
             data-testid="library-reader-back-btn"
             onClick={handleBackAction}
-            className="px-3.5 py-2 text-xs font-extrabold rounded-md border-2 border-[#171717] dark:border-[#4CA7A1] text-[#171717] dark:text-[#CEFEF1] bg-white dark:bg-[#0D2B36] hover:bg-[#EFE5D2] dark:hover:bg-[#1F5F63] transition-all inline-flex items-center gap-2 cursor-pointer shadow-[2px_2px_0px_#171717] dark:shadow-[2px_2px_0px_#001722]"
+            className="px-3.5 py-2 text-xs font-semibold neo:font-extrabold rounded-lg neo:rounded-md border border-[#E6DEC8] hover:border-[#D6AD52] text-[#013E37] bg-[#FFFDF7] hover:bg-[#FFEFB3]/70 shadow-xs transition-all inline-flex items-center gap-2 cursor-pointer neo:border-2 neo:border-[#171717] neo:text-[#171717] neo:bg-white neo:hover:bg-[#EFE5D2] neo:shadow-[2px_2px_0px_#171717]"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{onBackToDetail ? 'Kembali ke Detail Kitab' : 'Kembali ke Library'}</span>
@@ -341,7 +341,7 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
             <button
               type="button"
               onClick={onBack}
-              className="px-3 py-2 text-xs font-bold rounded-md border border-[#171717]/40 dark:border-[#4CA7A1]/50 text-[#525855] dark:text-[#A6D6C9] hover:text-[#171717] dark:hover:text-[#CEFEF1] bg-transparent hover:bg-[#EFE5D2]/60 dark:hover:bg-[#1F5F63]/50 transition-all cursor-pointer"
+              className="px-3 py-2 text-xs font-semibold neo:font-bold rounded-lg neo:rounded-md border border-[#E6DEC8] text-[#5C6358] hover:text-[#013E37] hover:bg-[#FFEFB3]/60 neo:border-[#171717]/40 neo:text-[#525855] neo:hover:text-[#171717] bg-transparent neo:hover:bg-[#EFE5D2]/60 transition-all cursor-pointer"
             >
               Library
             </button>
@@ -355,7 +355,7 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               data-testid="library-reader-pdf-btn"
-              className="px-3.5 py-2 text-xs font-extrabold rounded-md border-2 border-[#171717] dark:border-[#D6AD52] text-[#171717] dark:text-[#171717] bg-[#F0BE49] hover:bg-[#D6AD52] transition-all inline-flex items-center gap-1.5 no-underline shadow-[2px_2px_0px_#171717] dark:shadow-[2px_2px_0px_#001722]"
+              className="px-3.5 py-2 text-xs font-semibold neo:font-extrabold rounded-lg neo:rounded-md border border-[#013E37] text-white bg-[#013E37] hover:bg-[#123D32] shadow-xs neo:border-2 neo:border-[#171717] neo:text-[#171717] neo:bg-[#F0BE49] neo:hover:bg-[#D6AD52] transition-all inline-flex items-center gap-1.5 no-underline neo:shadow-[2px_2px_0px_#171717]"
               title="Buka berkas PDF di Google Drive pada tab baru"
             >
               <FileText className="w-4 h-4 shrink-0" />
@@ -368,11 +368,11 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
             type="button"
             data-testid="library-reader-copy-link-btn"
             onClick={handleCopyLink}
-            className="px-3.5 py-2 text-xs font-extrabold rounded-md border-2 border-[#171717] dark:border-[#4CA7A1] text-[#171717] dark:text-[#CEFEF1] bg-white dark:bg-[#0D2B36] hover:bg-[#EFE5D2] dark:hover:bg-[#1F5F63] transition-all inline-flex items-center gap-2 cursor-pointer shadow-[2px_2px_0px_#171717] dark:shadow-[2px_2px_0px_#001722]"
+            className="px-3.5 py-2 text-xs font-semibold neo:font-extrabold rounded-lg neo:rounded-md border border-[#E6DEC8] hover:border-[#D6AD52] text-[#013E37] bg-[#FFFDF7] hover:bg-[#FFEFB3]/70 shadow-xs transition-all inline-flex items-center gap-2 cursor-pointer neo:border-2 neo:border-[#171717] neo:text-[#171717] neo:bg-white neo:hover:bg-[#EFE5D2] neo:shadow-[2px_2px_0px_#171717]"
             title="Salin tautan permanen halaman baca kitab ini"
           >
             {copied ? (
-              <Check className="w-4 h-4 text-[#123D32] dark:text-[#4CA7A1]" />
+              <Check className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
             ) : (
               <Copy className="w-4 h-4" />
             )}
@@ -384,23 +384,23 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
       {/* EDITORIAL BOOK READING SURFACE — STRICT VERTICAL FLOW ON BOTH MOBILE & DESKTOP */}
       <article
         style={fontControl.style}
-        className="w-full bg-white sm:bg-[#FFF5E9] dark:bg-[#0D2B36] text-[#171717] dark:text-[#CEFEF1] border-0 sm:border-2 sm:border-[#171717] sm:dark:border-[#4CA7A1] rounded-none sm:rounded-lg shadow-none sm:shadow-[5px_5px_0px_#171717] dark:sm:shadow-[5px_5px_0px_#001722] px-4 py-5 sm:p-7 md:p-9 space-y-5 sm:space-y-6"
+        className="w-full bg-[#FFFDF7] neo:sm:bg-[#FFF5E9] text-[#182C25] neo:text-[#171717] border-0 sm:border sm:border-[#E6DEC8] neo:sm:border-2 neo:sm:border-[#171717] rounded-none sm:rounded-xl neo:sm:rounded-lg shadow-none sm:shadow-[0_2px_12px_rgba(1,62,55,0.06)] neo:sm:shadow-[5px_5px_0px_#171717] px-4 py-5 sm:p-7 md:p-9 space-y-5 sm:space-y-6"
       >
         {/* BOOK HEADER: COVER ALWAYS ON TOP (FIXED 3:4, PROPORTIONAL), ALL INFO STRICTLY BELOW */}
-        <header data-aos="fade-up" className="border-b-2 border-[#171717] dark:border-[#4CA7A1]/50 pb-5 space-y-5">
+        <header data-aos="fade-up" className="border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] pb-5 space-y-5">
           {/* 2. COVER KITAB PROPORSIONAL DENGAN RASIO TETAP 3:4 DI BAGIAN PALING ATAS */}
           {book.coverImageUrl && (
             <div
               data-testid="library-reader-cover-container"
               className="w-full flex justify-center"
             >
-              <div className="w-full max-w-[205px] sm:max-w-[240px] md:max-w-[265px] aspect-[3/4] rounded-md overflow-hidden bg-[#FAF7F0] dark:bg-[#001722] border-2 border-[#171717] dark:border-[#4CA7A1] shadow-[4px_4px_0px_#171717] dark:shadow-[4px_4px_0px_#001722] flex items-center justify-center">
+              <div className="w-full max-w-[205px] sm:max-w-[240px] md:max-w-[265px] aspect-[3/4] rounded-xl neo:rounded-md overflow-hidden bg-[#FAF7F0] border border-[#E6DEC8] shadow-sm neo:bg-[#FAF7F0] neo:border-2 neo:border-[#171717] neo:shadow-[4px_4px_0px_#171717] flex items-center justify-center">
                 <ResilientGoogleDriveImage
                   src={book.coverImageUrl}
                   alt={book.title}
                   aspectRatioClass="aspect-[3/4]"
                   objectFit="contain"
-                  className="w-full h-full bg-[#FAF7F0] dark:bg-[#001722]"
+                  className="w-full h-full bg-[#FAF7F0] neo:bg-[#FAF7F0]"
                   imageClassName="w-full h-full object-contain"
                   isAdmin={isAdmin}
                   showAdminDiagnostic={isAdmin}
@@ -412,25 +412,25 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
           {/* SELURUH INFORMASI KITAB DI BAWAH COVER (BERURUTAN VERTIKAL) */}
           <div className="max-w-[68ch] mx-auto w-full space-y-4 text-left">
             {/* 3. LABEL LIBRARY DIGITAL, NOMOR JILID & ESTIMASI WAKTU BACA */}
-            <div className="flex flex-wrap items-center gap-2.5 text-xs font-extrabold text-[#123D32] dark:text-[#A6D6C9]">
-              <span className="px-2.5 py-0.5 bg-[#123D32] dark:bg-[#4CA7A1] text-[#FAF7F0] dark:text-[#001722] rounded border border-[#171717] text-[10px] uppercase tracking-wider">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold neo:font-extrabold text-[#013E37] neo:text-[#123D32]">
+              <span className="px-2.5 py-0.5 bg-[#013E37] text-[#FFEFB3] border border-[#013E37] rounded-md neo:rounded neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-[#171717] text-[10px] uppercase tracking-wider">
                 Library Digital
               </span>
               {volume && (
                 <span
                   data-testid="library-reader-volume-badge"
-                  className="px-2.5 py-0.5 bg-[#F0BE49] text-[#0F3D3A] rounded border border-[#171717] text-[10px] uppercase tracking-wider tabular-nums"
+                  className="px-2.5 py-0.5 bg-[#F0BE49]/25 text-[#6B4B06] border border-[#F0BE49]/55 rounded-md neo:rounded neo:bg-[#F0BE49] neo:text-[#0F3D3A] neo:border-[#171717] text-[10px] uppercase tracking-wider tabular-nums"
                 >
                   Jilid {volume.volumeNumber}
                 </span>
               )}
               {activeStatus === 'draft' && isAdmin && (
-                <span className="px-2.5 py-0.5 bg-[#D6AD52] text-[#171717] rounded border border-[#171717] text-[10px] uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded-md neo:rounded neo:bg-[#D6AD52] neo:text-[#171717] neo:border-[#171717] text-[10px] uppercase tracking-wider">
                   Pratinjau Draf
                 </span>
               )}
               {(activeReadingMinutes || 0) > 0 && (
-                <span className="inline-flex items-center gap-1">
+                <span className="inline-flex items-center gap-1 text-[#5C6358] neo:text-[#123D32]">
                   <Clock className="w-3.5 h-3.5" />
                   <span>{activeReadingMinutes} Menit Baca</span>
                 </span>
@@ -440,12 +440,12 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
             {/* 4. JUDUL LENGKAP KITAB / JILID (+ JUDUL ARAB JIKA ADA) */}
             <div className="space-y-2">
               {volume && (
-                <p className="text-xs sm:text-sm font-bold text-[#525855] dark:text-[#A6D6C9]">
+                <p className="text-xs sm:text-sm font-semibold neo:font-bold text-[#5C6358] neo:text-[#525855]">
                   Koleksi Kitab:{' '}
                   <button
                     type="button"
                     onClick={handleBackAction}
-                    className="text-[#123D32] dark:text-[#D6AD52] hover:underline cursor-pointer font-extrabold"
+                    className="text-[#013E37] neo:text-[#123D32] hover:underline cursor-pointer font-bold neo:font-extrabold"
                   >
                     {book.title}
                   </button>
@@ -454,7 +454,7 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
 
               <h1
                 data-testid="library-reader-title"
-                className="dars-page-title font-bold text-[#123D32] dark:text-[#CEFEF1] leading-tight font-serif tracking-tight"
+                className="dars-page-title font-bold text-[#013E37] neo:text-[#123D32] leading-tight font-serif tracking-tight"
                 dangerouslySetInnerHTML={{
                   __html: autoWrapArabicText(volume ? volume.title : book.title)
                 }}
@@ -463,7 +463,7 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
               {(volume ? volume.titleAr : book.titleAr) && (
                 <p
                   dir="rtl"
-                  className="font-amiri text-lg sm:text-xl text-[#0F3D3A] dark:text-[#D6AD52] font-bold leading-[1.9]"
+                  className="font-amiri text-lg sm:text-xl text-[#182C25] neo:text-[#0F3D3A] font-bold leading-[1.9]"
                 >
                   {volume ? volume.titleAr : book.titleAr}
                 </p>
@@ -472,9 +472,9 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
 
             {/* 5. NAMA PENULIS ATAU PENYUSUN (JIKA TERSEDIA) */}
             {trimmedAuthor && (
-              <p className="text-xs sm:text-sm font-bold text-[#525855] dark:text-[#A6D6C9]">
+              <p className="text-xs sm:text-sm font-semibold neo:font-bold text-[#5C6358] neo:text-[#525855]">
                 Penulis / Penyusun:{' '}
-                <span className="text-[#171717] dark:text-[#CEFEF1]">{trimmedAuthor}</span>
+                <span className="text-[#182C25] neo:text-[#171717]">{trimmedAuthor}</span>
               </p>
             )}
 
@@ -482,7 +482,7 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
             {!volume && trimmedDescription && (
               <p
                 data-testid="library-reader-description"
-                className="text-sm sm:text-[15px] text-[#525855] dark:text-[#A6D6C9] leading-relaxed whitespace-pre-line"
+                className="text-sm sm:text-[15px] text-[#5C6358] neo:text-[#525855] leading-relaxed whitespace-pre-line"
               >
                 {trimmedDescription}
               </p>
@@ -490,7 +490,7 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
 
             {/* 7. KONTROL UKURAN HURUF */}
             <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#525855] dark:text-[#A6D6C9]">
+              <span className="text-[11px] font-bold neo:font-extrabold uppercase tracking-wider text-[#5C6358] neo:text-[#525855]">
                 Pengaturan Teks Baca
               </span>
               <ReadingFontControls
@@ -518,7 +518,7 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
             <nav
               data-testid="library-toc-container"
               aria-label="Daftar Isi Kitab"
-              className="rounded-lg bg-[#FAF7F0] dark:bg-[#001722] border-2 border-[#171717] dark:border-[#4CA7A1] px-4 py-3 sm:px-5 sm:py-4 space-y-2.5"
+              className="rounded-xl neo:rounded-lg bg-[#FAF7F0] border border-[#E6DEC8] neo:bg-[#FAF7F0] neo:border-2 neo:border-[#171717] px-4 py-3 sm:px-5 sm:py-4 space-y-2.5"
             >
               {/* TOC Collapse Header */}
               <div className="flex items-center justify-between gap-2.5">
@@ -530,17 +530,17 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
                   className="w-full flex items-center justify-between gap-2 text-left cursor-pointer group"
                 >
                   <span className="flex items-center gap-2">
-                    <ListOrdered className="w-4 h-4 text-[#123D32] dark:text-[#4CA7A1] shrink-0" />
-                    <span className="font-serif font-bold text-sm sm:text-base text-[#171717] dark:text-[#CEFEF1] group-hover:text-[#123D32] dark:group-hover:text-[#D6AD52] transition-colors">
+                    <ListOrdered className="w-4 h-4 text-[#013E37] neo:text-[#123D32] shrink-0" />
+                    <span className="font-serif font-bold text-sm sm:text-base text-[#182C25] group-hover:text-[#013E37] neo:text-[#171717] neo:group-hover:text-[#123D32] transition-colors">
                       Daftar Isi
                     </span>
                     {parsed.chapters.length > 0 && (
-                      <span className="text-[11px] font-bold text-[#525855] dark:text-[#A6D6C9]">
+                      <span className="text-[11px] font-semibold neo:font-bold text-[#5C6358] neo:text-[#525855]">
                         ({parsed.chapters.length} Bab)
                       </span>
                     )}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#123D32] dark:text-[#4CA7A1] shrink-0">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#013E37] neo:text-[#123D32] shrink-0">
                     <span>{tocOpen ? 'Tutup' : 'Buka'}</span>
                     {tocOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                   </span>
@@ -551,7 +551,7 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
               {tocOpen && (
                 <div
                   data-testid="library-toc-list"
-                  className="pt-2.5 border-t border-[#171717]/15 dark:border-[#4CA7A1]/25 space-y-2"
+                  className="pt-2.5 border-t border-[#E6DEC8] neo:border-[#171717]/15 space-y-2"
                 >
                   {/* Any H2 appearing before the first H1 (non-clickable) */}
                   {parsed.orphanSubchapters.length > 0 && (
@@ -560,9 +560,9 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
                         <li
                           key={`orphan-h2-${sIdx}`}
                           data-testid={`toc-subchapter-orphan-${sIdx}`}
-                          className="text-xs sm:text-sm text-[#525855] dark:text-[#A6D6C9] flex items-baseline gap-2 py-0.5 cursor-default select-text"
+                          className="text-xs sm:text-sm text-[#5C6358] neo:text-[#525855] flex items-baseline gap-2 py-0.5 cursor-default select-text"
                         >
-                          <span aria-hidden="true" className="text-[#525855]/60 dark:text-[#A6D6C9]/60">—</span>
+                          <span aria-hidden="true" className="text-[#5C6358]/70 neo:text-[#525855]/60">—</span>
                           <span dangerouslySetInnerHTML={{ __html: autoWrapArabicText(sub.title) }} />
                         </li>
                       ))}
@@ -583,11 +583,11 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
                               onClick={() => handleSelectChapterFromToc(chapter.id)}
                               className={`w-full text-left flex items-baseline gap-2.5 py-1 px-1.5 rounded transition-colors cursor-pointer group ${
                                 isActive
-                                  ? 'text-[#123D32] dark:text-[#D6AD52] font-extrabold'
-                                  : 'text-[#171717] dark:text-[#CEFEF1] hover:text-[#123D32] dark:hover:text-[#D6AD52] font-bold'
+                                  ? 'text-[#013E37] neo:text-[#123D32] font-bold neo:font-extrabold'
+                                  : 'text-[#182C25] hover:text-[#013E37] neo:text-[#171717] neo:hover:text-[#123D32] font-semibold neo:font-bold'
                               }`}
                             >
-                              <span className="font-mono text-xs font-extrabold text-[#123D32]/80 dark:text-[#4CA7A1] shrink-0 tabular-nums">
+                              <span className="font-mono text-xs font-bold neo:font-extrabold text-[#013E37]/80 neo:text-[#123D32]/80 shrink-0 tabular-nums">
                                 {String(chapter.index).padStart(2, '0')}.
                               </span>
                               <span
@@ -603,9 +603,9 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
                                   <li
                                     key={`${chapter.id}-sub-${subIdx}`}
                                     data-testid={`toc-h2-${chapter.index}-${subIdx}`}
-                                    className="text-xs sm:text-[13px] font-medium text-[#525855] dark:text-[#A6D6C9]/90 flex items-baseline gap-2 py-0.5 cursor-default select-text leading-snug"
+                                    className="text-xs sm:text-[13px] font-medium text-[#5C6358] neo:text-[#525855] flex items-baseline gap-2 py-0.5 cursor-default select-text leading-snug"
                                   >
-                                    <span aria-hidden="true" className="text-[#525855]/55 dark:text-[#A6D6C9]/55 shrink-0">–</span>
+                                    <span aria-hidden="true" className="text-[#5C6358]/60 neo:text-[#525855]/55 shrink-0">–</span>
                                     <span dangerouslySetInnerHTML={{ __html: autoWrapArabicText(sub.title) }} />
                                   </li>
                                 ))}
@@ -623,7 +623,7 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
             {/* 9. OPSI BACA SEMUA (& PER BAB) */}
             {parsed.chapters.length > 0 && (
               <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
-                <span className="text-xs font-bold text-[#525855] dark:text-[#A6D6C9]">
+                <span className="text-xs font-semibold neo:font-bold text-[#5C6358] neo:text-[#525855]">
                   Mode Membaca:
                 </span>
                 <div className="flex items-center gap-2">
@@ -631,10 +631,10 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
                     type="button"
                     data-testid="library-read-all-btn"
                     onClick={handleSwitchToReadAll}
-                    className={`px-3.5 py-2 rounded-md text-xs font-extrabold border-2 transition cursor-pointer inline-flex items-center gap-1.5 ${
+                    className={`px-3.5 py-2 rounded-lg neo:rounded-md text-xs font-semibold neo:font-extrabold border neo:border-2 transition cursor-pointer inline-flex items-center gap-1.5 ${
                       readingMode === 'all'
-                        ? 'bg-[#D6AD52] text-[#171717] border-[#171717] shadow-[2px_2px_0px_#171717]'
-                        : 'bg-white dark:bg-[#0D2B36] text-[#171717] dark:text-[#CEFEF1] border-[#171717]/40 dark:border-[#4CA7A1]/60 hover:border-[#171717]'
+                        ? 'bg-[#013E37] text-white border-[#013E37] shadow-xs neo:bg-[#D6AD52] neo:text-[#171717] neo:border-[#171717] neo:shadow-[2px_2px_0px_#171717]'
+                        : 'bg-[#FFFDF7] text-[#182C25] border-[#E6DEC8] hover:border-[#D6AD52] neo:text-[#171717] neo:border-[#171717]/40 neo:hover:border-[#171717]'
                     }`}
                   >
                     <BookOpen className="w-3.5 h-3.5" />
@@ -646,10 +646,10 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
                       type="button"
                       data-testid="library-chapter-mode-btn"
                       onClick={() => handleSwitchToChapterMode()}
-                      className={`px-3.5 py-2 rounded-md text-xs font-extrabold border-2 transition cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-lg neo:rounded-md text-xs font-semibold neo:font-extrabold border neo:border-2 transition cursor-pointer ${
                         readingMode === 'chapter'
-                          ? 'bg-[#123D32] text-[#FAF7F0] border-[#171717] dark:bg-[#4CA7A1] dark:text-[#001722] shadow-[2px_2px_0px_#171717]'
-                          : 'bg-white dark:bg-[#0D2B36] text-[#171717] dark:text-[#CEFEF1] border-[#171717]/40 dark:border-[#4CA7A1]/60 hover:border-[#171717]'
+                          ? 'bg-[#013E37] text-white border-[#013E37] shadow-xs neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-[#171717] neo:shadow-[2px_2px_0px_#171717]'
+                          : 'bg-[#FFFDF7] text-[#182C25] border-[#E6DEC8] hover:border-[#D6AD52] neo:text-[#171717] neo:border-[#171717]/40 neo:hover:border-[#171717]'
                       }`}
                     >
                       Per Bab
@@ -666,14 +666,14 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
           {readingMode === 'chapter' && currentChapter ? (
             /* PER-CHAPTER READING VIEW */
             <div data-testid="library-chapter-content" className="space-y-6 max-w-[68ch] mx-auto">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#171717]/15 dark:border-[#4CA7A1]/25">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#123D32] dark:text-[#4CA7A1]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E6DEC8] neo:border-[#171717]/15">
+                <span className="text-xs font-bold neo:font-extrabold uppercase tracking-wider text-[#013E37] neo:text-[#123D32]">
                   Bab {currentChapter.index} dari {parsed.chapters.length}
                 </span>
                 <button
                   type="button"
                   onClick={handleSwitchToReadAll}
-                  className="text-xs font-extrabold text-[#123D32] dark:text-[#D6AD52] underline cursor-pointer"
+                  className="text-xs font-bold neo:font-extrabold text-[#013E37] neo:text-[#123D32] underline cursor-pointer"
                 >
                   Tampilkan Semua Bab (Baca Semua)
                 </button>
@@ -681,7 +681,7 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
 
               <div
                 ref={contentBodyRef}
-                className="prose dark:prose-invert max-w-none text-[#171717] dark:text-[#CEFEF1] leading-relaxed space-y-4 font-sans blog-content"
+                className="prose max-w-none text-[#182C25] neo:text-[#171717] leading-relaxed space-y-4 font-sans blog-content"
               >
                 <h1
                   id={currentChapter.id}
@@ -695,14 +695,14 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
                     }}
                   />
                 ) : (
-                  <p className="text-xs italic text-[#525855] dark:text-[#A6D6C9]">
+                  <p className="text-xs italic text-[#5C6358] neo:text-[#525855]">
                     Belum ada isi teks di bawah bab ini.
                   </p>
                 )}
               </div>
 
               {/* Chapter Prev / Next Navigation */}
-              <div className="pt-6 border-t-2 border-[#171717]/15 dark:border-[#4CA7A1]/30 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <div className="pt-6 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717]/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   {prevChapter && (
                     <button
@@ -736,13 +736,13 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
               {parsed.fullHtml ? (
                 <div
                   ref={contentBodyRef}
-                  className="prose dark:prose-invert max-w-none sm:max-w-[68ch] mx-auto text-[#171717] dark:text-[#CEFEF1] leading-relaxed space-y-4 font-sans blog-content"
+                  className="prose max-w-none sm:max-w-[68ch] mx-auto text-[#182C25] neo:text-[#171717] leading-relaxed space-y-4 font-sans blog-content"
                   dangerouslySetInnerHTML={{
                     __html: renderFormattedContentHtml(parsed.fullHtml)
                   }}
                 />
               ) : (
-                <div className="py-10 text-center text-sm text-[#525855] dark:text-[#A6D6C9]">
+                <div className="py-10 text-center text-sm text-[#5C6358] neo:text-[#525855]">
                   Isi naskah buku belum tersedia.
                 </div>
               )}
@@ -753,7 +753,7 @@ export const LibraryDetailView: React.FC<LibraryDetailViewProps> = ({
         {volume && (prevVolume || nextVolume) && (
           <div
             data-testid="library-volume-footer-nav"
-            className="max-w-[68ch] mx-auto pt-6 border-t-2 border-[#171717]/15 dark:border-[#4CA7A1]/30 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3"
+            className="max-w-[68ch] mx-auto pt-6 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717]/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3"
           >
             <div className="flex-1 min-w-0">
               {prevVolume && (

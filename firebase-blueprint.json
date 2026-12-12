@@ -363,9 +363,26 @@
         "updatedAt": { "type": "string", "maxLength": 100 }
       },
       "required": ["totalVisits", "updatedAt"]
+    },
+    "SystemAppearance": {
+      "title": "SystemAppearance",
+      "description": "Global platform appearance theme setting managed exclusively by verified administrators",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "theme": { "type": "string", "enum": ["elegant-minimalist", "neo-brutalist"] },
+        "updatedAt": { "type": "string", "maxLength": 100 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedByEmail": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["id", "theme", "updatedAt"]
     }
   },
   "firestore": {
+    "/system/appearance": {
+      "schema": { "$ref": "#/entities/SystemAppearance" },
+      "description": "Global active website theme setting readable publicly and writable strictly by admins"
+    },
     "/system/{docId}": {
       "schema": { "$ref": "#/entities/SystemInfo" },
       "description": "System initialization and seed markers"

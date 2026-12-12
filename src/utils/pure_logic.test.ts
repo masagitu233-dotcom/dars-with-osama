@@ -6917,3 +6917,123 @@ test('Case 126: Audit file produksi SEO (index.html, public/robots.txt, netlify.
   assert.ok(sidebarSrc.includes("href: '/profil-pengajar'"), 'Navigasi sidebar wajib memiliki <a href="/profil-pengajar">');
 });
 
+// Case 127: Dual-Theme System (Elegant Minimalist default + Neo-Brutalist admin-controlled switcher)
+test('Case 127: Dual-theme helpers, validasi payload Firestore, DOM sync, dan batas kontrol admin-only', async () => {
+  const fs = await import('node:fs');
+  const {
+    DEFAULT_SITE_THEME,
+    SITE_THEME_STORAGE_KEY,
+    SYSTEM_APPEARANCE_DOC_ID,
+    SITE_THEMES,
+    SITE_THEME_LIST,
+    isValidSiteTheme,
+    normalizeSiteTheme,
+    readCachedSiteTheme,
+    writeCachedSiteTheme,
+    applySiteThemeToDocument,
+    buildSiteAppearancePayload,
+    validateSiteAppearancePayload
+  } = await import('./themeConfig.js');
+
+  assert.strictEqual(DEFAULT_SITE_THEME, 'elegant-minimalist');
+  assert.strictEqual(SITE_THEME_STORAGE_KEY, 'dars_site_theme_cache_v1');
+  assert.strictEqual(SITE_THEME_LIST.length, 2);
+  assert.ok(SITE_THEMES['elegant-minimalist']);
+  assert.ok(SITE_THEMES['neo-brutalist']);
+
+  // Type guard & normalizer
+  assert.strictEqual(isValidSiteTheme('elegant-minimalist'), true);
+  assert.strictEqual(isValidSiteTheme('neo-brutalist'), true);
+  assert.strictEqual(isValidSiteTheme('dark'), false);
+  assert.strictEqual(isValidSiteTheme(null), false);
+  assert.strictEqual(normalizeSiteTheme('neo-brutalist'), 'neo-brutalist');
+  assert.strictEqual(normalizeSiteTheme('invalid-theme'), 'elegant-minimalist');
+  assert.strictEqual(normalizeSiteTheme(undefined), 'elegant-minimalist');
+
+  // Storage round-trip with mock Storage
+  const memStore = new Map<string, string>();
+  const mockStorage = {
+    getItem: (k: string) => memStore.get(k) ?? null,
+    setItem: (k: string, v: string) => { memStore.set(k, v); }
+  };
+  assert.strictEqual(readCachedSiteTheme(mockStorage), 'elegant-minimalist');
+  assert.strictEqual(writeCachedSiteTheme('neo-brutalist', mockStorage), 'neo-brutalist');
+  assert.strictEqual(memStore.get(SITE_THEME_STORAGE_KEY), 'neo-brutalist');
+  assert.strictEqual(readCachedSiteTheme(mockStorage), 'neo-brutalist');
+  assert.strictEqual(writeCachedSiteTheme('bad-value' as any, mockStorage), 'elegant-minimalist');
+  assert.strictEqual(readCachedSiteTheme(mockStorage), 'elegant-minimalist');
+
+  // applySiteThemeToDocument updates root & body without dark class
+  const makeFakeEl = () => {
+    const attrs: Record<string, string> = {};
+    const classes = new Set<string>(['dark']);
+    return {
+      attrs,
+      classes,
+      style: { colorScheme: '' },
+      setAttribute: (k: string, v: string) => { attrs[k] = v; },
+      classList: {
+        add: (...cs: string[]) => cs.forEach((c) => classes.add(c)),
+        remove: (...cs: string[]) => cs.forEach((c) => classes.delete(c))
+      }
+    };
+  };
+  const fakeRoot = makeFakeEl();
+  const fakeBody = makeFakeEl();
+  const fakeDoc = { documentElement: fakeRoot, body: fakeBody } as any;
+
+  assert.strictEqual(applySiteThemeToDocument('neo-brutalist', fakeDoc), 'neo-brutalist');
+  assert.strictEqual(fakeRoot.attrs['data-site-theme'], 'neo-brutalist');
+  assert.strictEqual(fakeRoot.attrs['data-theme'], 'light');
+  assert.strictEqual(fakeRoot.style.colorScheme, 'light');
+  assert.strictEqual(fakeRoot.classes.has('dark'), false);
+  assert.strictEqual(fakeRoot.classes.has('theme-neo-brutalist'), true);
+  assert.strictEqual(fakeBody.attrs['data-site-theme'], 'neo-brutalist');
+  assert.strictEqual(fakeBody.classes.has('dark'), false);
+
+  assert.strictEqual(applySiteThemeToDocument('elegant-minimalist', fakeDoc), 'elegant-minimalist');
+  assert.strictEqual(fakeRoot.attrs['data-site-theme'], 'elegant-minimalist');
+  assert.strictEqual(fakeRoot.classes.has('theme-neo-brutalist'), false);
+  assert.strictEqual(fakeRoot.classes.has('theme-elegant-minimalist'), true);
+
+  // Payload builder & Firestore validator
+  const validPayload = buildSiteAppearancePayload(
+    'neo-brutalist',
+    { uid: 'admin-123', email: 'admin@darswithosama.id' },
+    '2026-12-04T12:00:00.000Z'
+  );
+  assert.strictEqual(validPayload.id, SYSTEM_APPEARANCE_DOC_ID);
+  assert.strictEqual(validPayload.theme, 'neo-brutalist');
+  assert.strictEqual(validPayload.updatedBy, 'admin-123');
+  assert.strictEqual(validateSiteAppearancePayload(validPayload).isValid, true);
+  assert.strictEqual(
+    validateSiteAppearancePayload({ ...validPayload, theme: 'dark-mode' }).isValid,
+    false
+  );
+  assert.strictEqual(
+    validateSiteAppearancePayload({ ...validPayload, id: 'wrong-id' }).isValid,
+    false
+  );
+
+  // Structural verification across HTML, CSS, Context, Admin & Public header/sidebar
+  const indexHtml = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+  assert.ok(indexHtml.includes('data-site-theme="elegant-minimalist"'), 'index.html wajib boot ke elegant-minimalist secara default');
+  assert.ok(indexHtml.includes('dars_site_theme_cache_v1'), 'index.html anti-flash script wajib membaca cache tema situs');
+
+  const indexCss = fs.readFileSync(new URL('../index.css', import.meta.url), 'utf8');
+  assert.ok(indexCss.includes('@custom-variant neo'), 'index.css wajib mendefinisikan custom-variant neo');
+  assert.ok(indexCss.includes('data-site-theme="neo-brutalist"'), 'index.css wajib mengaktifkan mode neo-brutalist via data-site-theme');
+
+  const adminSrc = fs.readFileSync(new URL('../components/admin/AdminDashboard.tsx', import.meta.url), 'utf8');
+  assert.ok(adminSrc.includes("'theme-settings'"), 'AdminDashboard wajib memiliki tab theme-settings');
+  assert.ok(adminSrc.includes('AdminThemeSettings'), 'AdminDashboard wajib merender AdminThemeSettings');
+
+  const headerSrc = fs.readFileSync(new URL('../components/common/AppHeader.tsx', import.meta.url), 'utf8');
+  const sidebarSrc = fs.readFileSync(new URL('../components/common/AppSidebar.tsx', import.meta.url), 'utf8');
+  assert.strictEqual(headerSrc.includes('updateSiteTheme'), false, 'AppHeader tidak boleh memiliki pengubah tema publik');
+  assert.strictEqual(sidebarSrc.includes('updateSiteTheme'), false, 'AppSidebar tidak boleh memiliki pengubah tema publik');
+  assert.strictEqual(headerSrc.includes('toggleTheme'), false, 'AppHeader tidak boleh memiliki toggleTheme');
+  assert.strictEqual(sidebarSrc.includes('toggleTheme'), false, 'AppSidebar tidak boleh memiliki toggleTheme');
+});
+
+

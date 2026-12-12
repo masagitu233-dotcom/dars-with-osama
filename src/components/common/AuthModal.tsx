@@ -181,14 +181,14 @@ export const AuthModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-4 bg-black/75 animate-fade-in overflow-y-auto">
-      <div className="relative w-full max-w-md my-auto bg-[#FAF7F0] dark:bg-[#16263D] border-2 border-[#292D2B] dark:border-[#D6AD52] rounded-lg shadow-[6px_6px_0px_#292D2B] dark:shadow-[6px_6px_0px_#000000] text-[#292D2B] dark:text-[#F1F4F8] max-h-[92dvh] overflow-y-auto animate-modal-in">
-        {/* Top Forest Green Header Strip */}
-        <div className="bg-[#123D32] dark:bg-[#16263D] text-white px-4 py-3.5 border-b-2 border-[#292D2B] dark:border-[#D6AD52]/50 flex items-center justify-between">
+    <div className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-4 bg-[#0B2E28]/60 neo:bg-black/75 backdrop-blur-[2px] neo:backdrop-blur-none animate-fade-in overflow-y-auto">
+      <div className="relative w-full max-w-md my-auto bg-[#FFFDF7] neo:bg-[#FAF7F0] border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] rounded-2xl neo:rounded-lg shadow-xl neo:shadow-[6px_6px_0px_#292D2B] text-[#182C25] neo:text-[#292D2B] max-h-[92dvh] overflow-y-auto animate-modal-in">
+        {/* Top Header Strip */}
+        <div className="bg-[#013E37] neo:bg-[#123D32] text-white px-5 py-4 border-b border-[#123D32] neo:border-b-2 neo:border-[#292D2B] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <LogoSymbol className="w-8 h-8" />
             <div>
-              <span className="block text-[10px] font-bold uppercase tracking-widest text-[#D6AD52]">
+              <span className="block text-[10px] font-bold uppercase tracking-widest text-[#FFEFB3] neo:text-[#D6AD52]">
                 Portal Tholabul Ilmi
               </span>
               <h2 className="text-base font-bold font-serif text-white leading-tight">
@@ -202,17 +202,17 @@ export const AuthModal: React.FC = () => {
             type="button"
             onClick={closeAuthModal}
             aria-label="Tutup jendela login"
-            className="p-1.5 bg-[#243A56] text-[#FAF7F0] hover:bg-[#D6AD52] hover:text-[#292D2B] border-2 border-[#D6AD52]/60 rounded-md transition-all cursor-pointer"
+            className="p-1.5 bg-white/10 neo:bg-[#243A56] text-white neo:text-[#FAF7F0] hover:bg-white/20 neo:hover:bg-[#D6AD52] neo:hover:text-[#292D2B] border border-white/20 neo:border-2 neo:border-[#D6AD52]/60 rounded-lg neo:rounded-md transition-all cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div data-aos="fade-up" className="p-4 sm:p-5">
+        <div data-aos="fade-up" className="p-5 sm:p-6">
           {/* Context Notice */}
-          <p className="text-xs text-[#292D2B]/80 dark:text-[#F1F4F8]/85 mb-3.5 leading-relaxed">
+          <p className="text-xs text-[#5C6358] neo:text-[#292D2B]/80 mb-4 leading-relaxed">
             {pendingAction ? (
-              <span className="block p-2.5 bg-[#D6AD52]/20 border-2 border-[#292D2B] dark:border-[#D6AD52] rounded-md font-bold text-[#292D2B] dark:text-[#D6AD52]">
+              <span className="block p-3 bg-[#FFEFB3]/70 neo:bg-[#D6AD52]/20 border border-[#D6AD52]/70 neo:border-2 neo:border-[#292D2B] rounded-xl neo:rounded-md font-semibold neo:font-bold text-[#013E37] neo:text-[#292D2B]">
                 {pendingAction.type === 'quiz' && 'Silakan masuk ke akun Dars with Osama untuk memulai evaluasi kuis dan menyimpan nilai Anda.'}
                 {pendingAction.type === 'enroll' && 'Silakan masuk ke akun Dars with Osama untuk mulai belajar dan melacak kemajuan belajar.'}
                 {pendingAction.type === 'session' && 'Silakan masuk ke akun Dars with Osama untuk mulai belajar dan memutar video syarah lengkap.'}
@@ -227,14 +227,14 @@ export const AuthModal: React.FC = () => {
           </p>
 
           {/* Tab Buttons (Login vs Register) */}
-          <div className="grid grid-cols-2 gap-1.5 p-1 bg-white dark:bg-[#101B2D] border-2 border-[#292D2B] dark:border-[#D6AD52]/60 rounded-md mb-3.5">
+          <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#FAF7F0] neo:bg-white border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] rounded-xl neo:rounded-md mb-4">
             <button
               type="button"
               onClick={() => handleTabSwitch('login')}
-              className={`py-2 text-xs sm:text-sm font-bold rounded transition-all cursor-pointer min-h-[40px] ${
+              className={`py-2 text-xs sm:text-sm font-bold rounded-lg neo:rounded transition-all cursor-pointer min-h-[40px] ${
                 authModalTab === 'login'
-                  ? 'bg-[#123D32] text-[#D6AD52] dark:bg-[#D6AD52] dark:text-[#292D2B] border border-[#292D2B]'
-                  : 'text-[#292D2B]/70 dark:text-[#F1F4F8]/70 hover:text-[#292D2B] dark:hover:text-white'
+                  ? 'bg-[#013E37] neo:bg-[#123D32] text-white neo:text-[#D6AD52] border border-[#013E37] neo:border-[#292D2B] shadow-xs neo:shadow-none'
+                  : 'text-[#5C6358] neo:text-[#292D2B]/70 hover:text-[#182C25] neo:hover:text-[#292D2B]'
               }`}
             >
               Masuk
@@ -242,10 +242,10 @@ export const AuthModal: React.FC = () => {
             <button
               type="button"
               onClick={() => handleTabSwitch('register')}
-              className={`py-2 text-xs sm:text-sm font-bold rounded transition-all cursor-pointer min-h-[40px] ${
+              className={`py-2 text-xs sm:text-sm font-bold rounded-lg neo:rounded transition-all cursor-pointer min-h-[40px] ${
                 authModalTab === 'register'
-                  ? 'bg-[#123D32] text-[#D6AD52] dark:bg-[#D6AD52] dark:text-[#292D2B] border border-[#292D2B]'
-                  : 'text-[#292D2B]/70 dark:text-[#F1F4F8]/70 hover:text-[#292D2B] dark:hover:text-white'
+                  ? 'bg-[#013E37] neo:bg-[#123D32] text-white neo:text-[#D6AD52] border border-[#013E37] neo:border-[#292D2B] shadow-xs neo:shadow-none'
+                  : 'text-[#5C6358] neo:text-[#292D2B]/70 hover:text-[#182C25] neo:hover:text-[#292D2B]'
               }`}
             >
               Daftar Akun Baru
@@ -254,27 +254,27 @@ export const AuthModal: React.FC = () => {
 
           {/* Alerts */}
           {error && (
-            <div className="mb-4 p-3.5 bg-[#F04438]/15 border-2 border-[#F04438] rounded-md text-[#292D2B] dark:text-white text-xs flex items-start gap-2.5 shadow-[3px_3px_0px_#F04438] whitespace-pre-line">
+            <div className="mb-4 p-3.5 bg-red-50 neo:bg-[#F04438]/15 border border-red-200 neo:border-2 neo:border-[#F04438] rounded-xl neo:rounded-md text-red-900 neo:text-[#292D2B] text-xs flex items-start gap-2.5 shadow-xs neo:shadow-[3px_3px_0px_#F04438] whitespace-pre-line">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#F04438]" />
               <div className="flex-1 font-medium leading-relaxed">{error}</div>
             </div>
           )}
 
           {successMsg && (
-            <div className="mb-4 p-3.5 bg-[#123D32] border-2 border-[#D6AD52] rounded-md text-[#FAF7F0] text-xs flex items-start gap-2.5 shadow-[3px_3px_0px_#292D2B]">
-              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#D6AD52]" />
+            <div className="mb-4 p-3.5 bg-[#FFEFB3]/70 neo:bg-[#123D32] border border-[#D6AD52]/70 neo:border-2 neo:border-[#D6AD52] rounded-xl neo:rounded-md text-[#013E37] neo:text-[#FAF7F0] text-xs flex items-start gap-2.5 shadow-xs neo:shadow-[3px_3px_0px_#292D2B]">
+              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#013E37] neo:text-[#D6AD52]" />
               <span className="leading-relaxed font-medium">{successMsg}</span>
             </div>
           )}
 
           {/* Google Sign In Button */}
           {authModalTab !== 'forgot' && (
-            <div className="mb-3.5">
+            <div className="mb-4">
               <button
                 type="button"
                 onClick={handleGoogleSignIn}
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 bg-white dark:bg-[#101B2D] hover:bg-[#D6AD52]/20 text-[#292D2B] dark:text-[#F1F4F8] rounded-md font-bold text-xs sm:text-sm transition-all border-2 border-[#292D2B] dark:border-[#D6AD52]/70 shadow-[3px_3px_0px_#292D2B] dark:shadow-[3px_3px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] disabled:opacity-50 cursor-pointer min-h-[42px]"
+                className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 bg-[#FFFDF7] hover:bg-[#FAF7F0] neo:hover:bg-[#D6AD52]/20 text-[#182C25] neo:text-[#292D2B] rounded-lg neo:rounded-md font-bold text-xs sm:text-sm transition-all border border-[#E6DEC8] hover:border-[#D6AD52] neo:border-2 neo:border-[#292D2B] shadow-xs neo:shadow-[3px_3px_0px_#292D2B] active:translate-x-[1px] active:translate-y-[1px] disabled:opacity-50 cursor-pointer min-h-[42px]"
               >
                 <svg className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24">
                   <path
@@ -297,12 +297,12 @@ export const AuthModal: React.FC = () => {
                 <span>Lanjutkan dengan Google</span>
               </button>
 
-              <div className="relative my-3">
+              <div className="relative my-3.5">
                 <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t-2 border-[#292D2B]/20 dark:border-[#D6AD52]/30"></div>
+                  <div className="w-full border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#292D2B]/20"></div>
                 </div>
                 <div className="relative flex justify-center text-[11px] uppercase font-bold tracking-wider">
-                  <span className="bg-[#FAF7F0] dark:bg-[#16263D] px-3 text-[#292D2B]/70 dark:text-[#D6AD52]">
+                  <span className="bg-[#FFFDF7] neo:bg-[#FAF7F0] px-3 text-[#5C6358] neo:text-[#292D2B]/70">
                     atau dengan email
                   </span>
                 </div>
@@ -312,13 +312,13 @@ export const AuthModal: React.FC = () => {
 
           {/* Dedicated Educational Banner on Registration */}
           {authModalTab === 'register' && (
-            <div className="mb-3.5 p-3 bg-white dark:bg-[#101B2D] border-2 border-[#292D2B] dark:border-[#D6AD52]/60 rounded-md text-[#292D2B] dark:text-[#F1F4F8] text-xs flex items-start gap-2.5 shadow-[3px_3px_0px_#292D2B]">
-              <ShieldCheck className="w-4.5 h-4.5 text-[#123D32] dark:text-[#D6AD52] shrink-0 mt-0.5" />
+            <div className="mb-4 p-3 bg-[#FAF7F0] neo:bg-white border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] rounded-xl neo:rounded-md text-[#182C25] neo:text-[#292D2B] text-xs flex items-start gap-2.5 shadow-xs neo:shadow-[3px_3px_0px_#292D2B]">
+              <ShieldCheck className="w-4.5 h-4.5 text-[#013E37] neo:text-[#123D32] shrink-0 mt-0.5" />
               <div className="space-y-1 leading-relaxed">
-                <strong className="block font-bold text-[#123D32] dark:text-[#D6AD52] text-xs">
+                <strong className="block font-bold text-[#013E37] neo:text-[#123D32] text-xs">
                   Gunakan email milikmu dan buat password baru
                 </strong>
-                <p className="text-[11px]">
+                <p className="text-[11px] text-[#5C6358] neo:text-[#292D2B]">
                   Gunakan alamat email yang kamu miliki dan buat password baru khusus untuk akun Dars with Osama. Password ini tidak harus sama dengan password Gmail atau email kamu. <strong className="underline decoration-[#D6AD52]">Kami tidak meminta password email pribadimu</strong>.
                 </p>
               </div>
@@ -326,14 +326,14 @@ export const AuthModal: React.FC = () => {
           )}
 
           {/* Email & Password Form */}
-          <form onSubmit={handleSubmit} className="space-y-3">
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             {authModalTab === 'register' && (
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#292D2B] dark:text-[#D6AD52] mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#182C25] neo:text-[#292D2B] mb-1.5">
                   Nama Lengkap / Kunyah
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#292D2B]/60 dark:text-[#D6AD52]">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#5C6358] neo:text-[#292D2B]/60">
                     <User className="w-4 h-4" />
                   </div>
                   <input
@@ -350,7 +350,7 @@ export const AuthModal: React.FC = () => {
             )}
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#292D2B] dark:text-[#D6AD52] mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#182C25] neo:text-[#292D2B] mb-1.5">
                 {authModalTab === 'login'
                   ? 'Email Terdaftar'
                   : authModalTab === 'forgot'
@@ -358,7 +358,7 @@ export const AuthModal: React.FC = () => {
                   : 'Alamat Email'}
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#292D2B]/60 dark:text-[#D6AD52]">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#5C6358] neo:text-[#292D2B]/60">
                   <Mail className="w-4 h-4" />
                 </div>
                 <input
@@ -372,36 +372,36 @@ export const AuthModal: React.FC = () => {
                 />
               </div>
               {authModalTab === 'register' ? (
-                <p className="text-[11px] text-[#292D2B]/70 dark:text-[#F1F4F8]/70 mt-1">
+                <p className="text-[11px] text-[#5C6358] neo:text-[#292D2B]/70 mt-1">
                   Gunakan email yang kamu miliki dan bisa kamu akses.
                 </p>
               ) : authModalTab === 'forgot' ? (
-                <p className="text-[11px] text-[#292D2B]/70 dark:text-[#F1F4F8]/70 mt-1">
+                <p className="text-[11px] text-[#5C6358] neo:text-[#292D2B]/70 mt-1">
                   Pastikan kamu masih bisa mengakses kotak masuk (inbox) atau folder spam email ini.
                 </p>
               ) : null}
             </div>
 
             {authModalTab !== 'forgot' && (
-              <div className="space-y-3">
+              <div className="space-y-3.5">
                 {/* Primary Password Field */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#292D2B] dark:text-[#D6AD52]">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#182C25] neo:text-[#292D2B]">
                       Password Akun
                     </label>
                     {authModalTab === 'login' && (
                       <button
                         type="button"
                         onClick={() => handleTabSwitch('forgot')}
-                        className="text-xs font-bold text-[#123D32] dark:text-[#D6AD52] hover:underline cursor-pointer"
+                        className="text-xs font-bold text-[#013E37] neo:text-[#123D32] hover:underline cursor-pointer"
                       >
                         Lupa password?
                       </button>
                     )}
                   </div>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#292D2B]/60 dark:text-[#D6AD52]">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#5C6358] neo:text-[#292D2B]/60">
                       <Lock className="w-4 h-4" />
                     </div>
                     <input
@@ -422,13 +422,13 @@ export const AuthModal: React.FC = () => {
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
                       aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
-                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#292D2B]/60 dark:text-[#D6AD52] hover:text-[#292D2B] dark:hover:text-white transition cursor-pointer"
+                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#5C6358] neo:text-[#292D2B]/60 hover:text-[#013E37] neo:hover:text-[#292D2B] transition cursor-pointer"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
-                  <p className="text-[11px] text-[#292D2B]/70 dark:text-[#F1F4F8]/70 mt-1 flex items-center gap-1">
-                    <Info className="w-3.5 h-3.5 shrink-0 text-[#123D32] dark:text-[#D6AD52]" />
+                  <p className="text-[11px] text-[#5C6358] neo:text-[#292D2B]/70 mt-1 flex items-center gap-1">
+                    <Info className="w-3.5 h-3.5 shrink-0 text-[#013E37] neo:text-[#123D32]" />
                     <span>
                       {authModalTab === 'register'
                         ? 'Bukan password Gmail atau password email kamu. Minimal 6 karakter.'
@@ -440,11 +440,11 @@ export const AuthModal: React.FC = () => {
                 {/* Confirm Password Field (Register Only) */}
                 {authModalTab === 'register' && (
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#292D2B] dark:text-[#D6AD52] mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#182C25] neo:text-[#292D2B] mb-1.5">
                       Ulangi Password Akun
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#292D2B]/60 dark:text-[#D6AD52]">
+                      <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#5C6358] neo:text-[#292D2B]/60">
                         <Lock className="w-4 h-4" />
                       </div>
                       <input
@@ -461,7 +461,7 @@ export const AuthModal: React.FC = () => {
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                         aria-label={showConfirmPassword ? 'Sembunyikan konfirmasi password' : 'Tampilkan konfirmasi password'}
-                        className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#292D2B]/60 dark:text-[#D6AD52] hover:text-[#292D2B] dark:hover:text-white transition cursor-pointer"
+                        className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#5C6358] neo:text-[#292D2B]/60 hover:text-[#013E37] neo:hover:text-[#292D2B] transition cursor-pointer"
                       >
                         {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -474,10 +474,10 @@ export const AuthModal: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full nb-btn nb-btn-gold py-3 text-xs sm:text-sm mt-2 min-h-[46px]"
+              className="w-full nb-btn nb-btn-primary neo:nb-btn-gold py-3 text-xs sm:text-sm mt-2 min-h-[46px]"
             >
               {loading ? (
-                <div className="w-5 h-5 border-2 border-[#292D2B]/30 border-t-[#292D2B] rounded-full animate-spin" />
+                <div className="w-5 h-5 border-2 border-white/30 neo:border-[#292D2B]/30 border-t-white neo:border-t-[#292D2B] rounded-full animate-spin" />
               ) : (
                 <>
                   <span>
@@ -497,32 +497,32 @@ export const AuthModal: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleTabSwitch('login')}
-                className="text-xs font-bold text-[#123D32] dark:text-[#D6AD52] hover:underline cursor-pointer min-h-[36px] inline-flex items-center"
+                className="text-xs font-bold text-[#013E37] neo:text-[#123D32] hover:underline cursor-pointer min-h-[36px] inline-flex items-center"
               >
                 ← Kembali ke halaman Masuk
               </button>
             </div>
           ) : authModalTab === 'login' ? (
-            <div className="text-center mt-4 pt-3 border-t-2 border-[#292D2B]/15 dark:border-[#D6AD52]/20">
-              <p className="text-xs text-[#292D2B]/80 dark:text-[#F1F4F8]/80">
+            <div className="text-center mt-4 pt-3 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#292D2B]/15">
+              <p className="text-xs text-[#5C6358] neo:text-[#292D2B]/80">
                 Belum memiliki akun?{' '}
                 <button
                   type="button"
                   onClick={() => handleTabSwitch('register')}
-                  className="font-bold text-[#123D32] dark:text-[#D6AD52] underline cursor-pointer ml-1"
+                  className="font-bold text-[#013E37] neo:text-[#123D32] underline cursor-pointer ml-1"
                 >
                   Daftar Akun Baru
                 </button>
               </p>
             </div>
           ) : (
-            <div className="text-center mt-4 pt-3 border-t-2 border-[#292D2B]/15 dark:border-[#D6AD52]/20">
-              <p className="text-xs text-[#292D2B]/80 dark:text-[#F1F4F8]/80">
+            <div className="text-center mt-4 pt-3 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#292D2B]/15">
+              <p className="text-xs text-[#5C6358] neo:text-[#292D2B]/80">
                 Sudah memiliki akun?{' '}
                 <button
                   type="button"
                   onClick={() => handleTabSwitch('login')}
-                  className="font-bold text-[#123D32] dark:text-[#D6AD52] underline cursor-pointer ml-1"
+                  className="font-bold text-[#013E37] neo:text-[#123D32] underline cursor-pointer ml-1"
                 >
                   Masuk di Sini
                 </button>

@@ -297,20 +297,20 @@ export const CourseDetail: React.FC<CourseDetailProps> = ({
       <button
         onClick={onBack}
         data-aos="fade-up"
-        className="nb-btn border-2 border-[#F5DABF] text-[#F5DABF] bg-transparent hover:bg-[#F5DABF] hover:text-[#0F3D3A] px-3.5 py-2 text-xs flex items-center gap-2 font-bold cursor-pointer transition shadow-[3px_3px_0px_#171717]"
+        className="px-3.5 py-2 text-xs flex items-center gap-2 font-semibold rounded-lg border border-[#E6DEC8] bg-[#FFFDF7] text-[#013E37] hover:bg-[#FFEFB3]/60 hover:border-[#D6AD52] shadow-2xs neo:nb-btn neo:border-2 neo:border-[#F5DABF] neo:text-[#F5DABF] neo:bg-transparent neo:hover:bg-[#F5DABF] neo:hover:text-[#0F3D3A] neo:font-bold neo:shadow-[3px_3px_0px_#171717] cursor-pointer transition"
       >
-        <ArrowLeft className="w-4 h-4 text-[#F5DABF]" />
+        <ArrowLeft className="w-4 h-4 text-[#013E37] neo:text-[#F5DABF]" />
         <span>Kembali ke Katalog Kursus</span>
       </button>
 
       {/* Hero Header Card */}
       <div
         data-aos="fade-up"
-        className="nb-card overflow-hidden relative bg-[#FFF5E9] border-2 border-[#171717] shadow-[5px_5px_0px_#171717] text-[#0F3D3A]"
+        className="nb-card overflow-hidden relative bg-[#FFFDF7] border border-[#E6DEC8] shadow-[0_4px_20px_-4px_rgba(1,62,55,0.07)] text-[#182C25] neo:bg-[#FFF5E9] neo:border-2 neo:border-[#171717] neo:shadow-[5px_5px_0px_#171717] neo:text-[#0F3D3A]"
       >
         <div className="flex flex-col lg:grid lg:grid-cols-12 gap-0 relative">
-          {/* 1. Thumbnail Cover Image (Mobile: #1 after Back Button; Desktop: Top Right Column) */}
-          <div className="order-1 lg:order-none lg:col-span-5 lg:col-start-8 lg:row-start-1 relative aspect-[16/10] lg:aspect-auto lg:h-56 w-full overflow-hidden border-b-2 lg:border-b-2 lg:border-l-2 border-[#171717]">
+          {/* 1. Thumbnail Cover Image */}
+          <div className="order-1 lg:order-none lg:col-span-5 lg:col-start-8 lg:row-start-1 relative aspect-[16/10] lg:aspect-auto lg:h-56 w-full overflow-hidden border-b border-[#E6DEC8] lg:border-l neo:border-b-2 neo:lg:border-b-2 neo:lg:border-l-2 neo:border-[#171717]">
             <img
               src={course.coverImageUrl || 'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1200&q=80'}
               alt={course.title}
@@ -321,48 +321,48 @@ export const CourseDetail: React.FC<CourseDetailProps> = ({
             />
           </div>
 
-          {/* 2. Left Details (Mobile: #2 after Cover Image; Desktop: Left Column) */}
+          {/* 2. Left Details */}
           <div className="order-2 lg:order-none lg:col-span-7 lg:col-start-1 lg:row-span-2 p-5 sm:p-6 md:p-7 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               {/* Category & Level Badges */}
               <div className="flex flex-wrap items-center gap-2">
                 {category && (
-                  <span className="nb-badge bg-[#0F3D3A] text-[#F5DABF] border-[#171717]">
+                  <span className="nb-badge bg-[#0F3D3A] text-white border-[#0F3D3A] neo:bg-[#0F3D3A] neo:text-[#F5DABF] neo:border-[#171717]">
                     {category.name}
                   </span>
                 )}
-                <span className="nb-badge bg-[#FAF7F0] text-[#0F3D3A] border-[#171717] capitalize">
+                <span className="nb-badge bg-[#0F3D3A]/10 text-[#0F3D3A] border-[#0F3D3A]/20 neo:bg-[#FAF7F0] neo:text-[#0F3D3A] neo:border-[#171717] capitalize">
                   Level: {course.level}
                 </span>
               </div>
 
               {/* Course Titles */}
-              <h1 className="dars-page-title font-extrabold text-[#0F3D3A] font-serif-brand leading-tight">
+              <h1 className="dars-page-title font-bold neo:font-extrabold text-[#013E37] neo:text-[#0F3D3A] font-serif-brand leading-tight">
                 {course.title}
               </h1>
 
               {course.titleAr && (
-                <p className="font-amiri text-lg sm:text-xl font-bold text-[#6C151E] leading-[1.9]" dir="rtl">
+                <p className="font-amiri text-lg sm:text-xl font-bold text-[#123D32] neo:text-[#6C151E] leading-[1.9]" dir="rtl">
                   {course.titleAr}
                 </p>
               )}
 
               {/* Description */}
-              <p className="text-[#171717]/80 text-xs sm:text-sm leading-relaxed">
+              <p className="text-[#5C6358] neo:text-[#171717]/80 text-xs sm:text-sm leading-relaxed">
                 {course.description}
               </p>
 
               {/* Instructor Box */}
-              <div className="p-3.5 bg-[#FAF7F0] border-2 border-[#171717] rounded-lg flex items-center justify-between text-xs sm:text-sm text-[#0F3D3A]">
+              <div className="p-3.5 bg-[#FAF7F0] border border-[#E6DEC8] rounded-xl neo:bg-[#FAF7F0] neo:border-2 neo:border-[#171717] neo:rounded-lg flex items-center justify-between text-xs sm:text-sm text-[#182C25] neo:text-[#0F3D3A]">
                 <div>
-                  <p className="text-[#0F3D3A]/70 text-[11px] font-bold uppercase tracking-wider">Pensyarah / Pengajar:</p>
-                  <p className="font-extrabold text-[#0F3D3A] text-sm mt-0.5">{course.instructor}</p>
+                  <p className="text-[#5C6358] neo:text-[#0F3D3A]/70 text-[11px] font-semibold neo:font-bold uppercase tracking-wider">Pensyarah / Pengajar:</p>
+                  <p className="font-bold neo:font-extrabold text-[#013E37] neo:text-[#0F3D3A] text-sm mt-0.5">{course.instructor}</p>
                   {course.instructorTitle && (
-                    <p className="text-[#0F3D3A]/80 text-xs font-semibold">{course.instructorTitle}</p>
+                    <p className="text-[#5C6358] neo:text-[#0F3D3A]/80 text-xs font-medium neo:font-semibold">{course.instructorTitle}</p>
                   )}
                 </div>
                 {course.instructorAr && (
-                  <p className="font-amiri text-base font-bold text-[#6C151E] text-right leading-[1.8]" dir="rtl">
+                  <p className="font-amiri text-base font-bold text-[#013E37] neo:text-[#6C151E] text-right leading-[1.8]" dir="rtl">
                     {course.instructorAr}
                   </p>
                 )}
@@ -370,11 +370,11 @@ export const CourseDetail: React.FC<CourseDetailProps> = ({
             </div>
 
             {/* Action Bar */}
-            <div className="pt-3.5 border-t-2 border-[#171717] flex flex-wrap items-center gap-3">
+            <div className="pt-3.5 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#171717] flex flex-wrap items-center gap-3">
               {enrollment ? (
                 <button
                   onClick={handleStartOrContinue}
-                  className="nb-btn nb-btn-gold px-5 py-2.5 text-xs sm:text-sm"
+                  className="nb-btn nb-btn-primary neo:nb-btn-gold px-5 py-2.5 text-xs sm:text-sm"
                 >
                   <PlayCircle className="w-4 h-4" />
                   <span>Lanjutkan Belajar ({enrollment.progressPercent}%)</span>
@@ -402,42 +402,42 @@ export const CourseDetail: React.FC<CourseDetailProps> = ({
                 title="Bagikan tautan permanen kurikulum pembelajaran ini"
               >
                 {copiedCourseUrl ? (
-                  <Check className="w-4 h-4 text-[#0F3D3A]" />
+                  <Check className="w-4 h-4 text-[#013E37] neo:text-[#0F3D3A]" />
                 ) : (
-                  <Share2 className="w-4 h-4 text-[#0F3D3A]" />
+                  <Share2 className="w-4 h-4 text-[#013E37] neo:text-[#0F3D3A]" />
                 )}
                 <span>{copiedCourseUrl ? 'Link Disalin!' : 'Bagikan Pembelajaran'}</span>
               </button>
             </div>
           </div>
 
-          {/* 3. Quick Info & Rincian Program (Mobile: #3 after Left Details & Action Bar; Desktop: Bottom Right Column) */}
-          <div className="order-3 lg:order-none lg:col-span-5 lg:col-start-8 lg:row-start-2 p-4 sm:p-5 space-y-3.5 bg-[#FAF7F0] border-t-2 lg:border-l-2 border-[#171717] text-[#0F3D3A] flex flex-col justify-between">
+          {/* 3. Quick Info & Rincian Program */}
+          <div className="order-3 lg:order-none lg:col-span-5 lg:col-start-8 lg:row-start-2 p-4 sm:p-5 space-y-3.5 bg-[#FAF7F0] border-t border-[#E6DEC8] lg:border-l text-[#182C25] neo:bg-[#FAF7F0] neo:border-t-2 neo:lg:border-l-2 neo:border-[#171717] neo:text-[#0F3D3A] flex flex-col justify-between">
             <div className="space-y-3">
-              <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0F3D3A]">Rincian Program</h4>
+              <h4 className="text-[11px] font-bold neo:font-extrabold uppercase tracking-wider text-[#013E37] neo:text-[#0F3D3A]">Rincian Program</h4>
               <div className="space-y-2 text-xs sm:text-[13px]">
-                <div className="flex items-center justify-between text-[#0F3D3A] py-1.5 border-b-2 border-[#171717]/20">
-                  <span className="flex items-center gap-2 font-semibold text-[#0F3D3A]/80">
-                    <Clock className="w-4 h-4 text-[#0F3D3A]" />
+                <div className="flex items-center justify-between text-[#182C25] neo:text-[#0F3D3A] py-1.5 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717]/20">
+                  <span className="flex items-center gap-2 font-medium neo:font-semibold text-[#5C6358] neo:text-[#0F3D3A]/80">
+                    <Clock className="w-4 h-4 text-[#0F3D3A] neo:text-[#0F3D3A]" />
                     <span>Jumlah Sesi:</span>
                   </span>
-                  <span className="font-extrabold text-[#0F3D3A]">{sessions.length} Sesi Pembelajaran</span>
+                  <span className="font-bold neo:font-extrabold text-[#013E37] neo:text-[#0F3D3A]">{sessions.length} Sesi Pembelajaran</span>
                 </div>
 
-                <div className="flex items-center justify-between text-[#0F3D3A] py-1.5 border-b-2 border-[#171717]/20">
-                  <span className="flex items-center gap-2 font-semibold text-[#0F3D3A]/80">
-                    <CheckCircle2 className="w-4 h-4 text-[#0F3D3A]" />
+                <div className="flex items-center justify-between text-[#182C25] neo:text-[#0F3D3A] py-1.5 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717]/20">
+                  <span className="flex items-center gap-2 font-medium neo:font-semibold text-[#5C6358] neo:text-[#0F3D3A]/80">
+                    <CheckCircle2 className="w-4 h-4 text-[#0F3D3A] neo:text-[#0F3D3A]" />
                     <span>Batas Nilai Kelulusan:</span>
                   </span>
-                  <span className="font-extrabold text-[#0F3D3A]">{course.passingGrade}%</span>
+                  <span className="font-bold neo:font-extrabold text-[#013E37] neo:text-[#0F3D3A]">{course.passingGrade}%</span>
                 </div>
               </div>
             </div>
 
             {/* Guest Information Notice */}
-            <div className="p-3 bg-[#FFF5E9] border-2 border-[#171717] rounded-md text-[#0F3D3A] text-xs space-y-1">
-              <p className="font-extrabold text-[#0F3D3A]">Akses Terbuka untuk Kaum Muslimin:</p>
-              <p className="text-[#171717]/80 leading-relaxed">Pengunjung bebas menonton rekaman dan membaca materi. Daftarkan akun untuk menyimpan riwayat nilai dan kemajuan belajar Anda.</p>
+            <div className="p-3 bg-[#FFFDF7] border border-[#E6DEC8] rounded-lg text-[#182C25] neo:bg-[#FFF5E9] neo:border-2 neo:border-[#171717] neo:rounded-md neo:text-[#0F3D3A] text-xs space-y-1">
+              <p className="font-bold neo:font-extrabold text-[#013E37] neo:text-[#0F3D3A]">Akses Terbuka untuk Kaum Muslimin:</p>
+              <p className="text-[#5C6358] neo:text-[#171717]/80 leading-relaxed">Pengunjung bebas menonton rekaman dan membaca materi. Daftarkan akun untuk menyimpan riwayat nilai dan kemajuan belajar Anda.</p>
             </div>
           </div>
         </div>
@@ -447,15 +447,15 @@ export const CourseDetail: React.FC<CourseDetailProps> = ({
       <div className="space-y-3.5">
         <div data-aos="fade-up" className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-0.5">
-            <h2 className="dars-section-title font-extrabold text-[#F5DABF] font-serif-brand">
+            <h2 className="dars-section-title font-bold neo:font-extrabold text-[#013E37] neo:text-[#F5DABF] font-serif-brand">
               Daftar Sesi Pembelajaran ({sessions.length})
             </h2>
-            <p className="text-xs sm:text-[13px] text-[#FFF5E9]/90">
+            <p className="text-xs sm:text-[13px] text-[#5C6358] neo:text-[#FFF5E9]/90">
               Klik pada sesi untuk mulai menyimak materi video, naskah PDF, catatan kajian, dan evaluasi kuis.
             </p>
           </div>
           {isAdmin && (
-            <span className="nb-badge bg-[#4CA7A1] text-[#001722] border-[#171717] text-[11px] font-extrabold">
+            <span className="nb-badge bg-[#FFEFB3]/70 text-[#013E37] border-[#D6AD52]/60 neo:bg-[#4CA7A1] neo:text-[#001722] neo:border-[#171717] text-[11px] font-bold neo:font-extrabold">
               Mode Admin: Bebas Akses Semua Kuis
             </span>
           )}
@@ -475,41 +475,41 @@ export const CourseDetail: React.FC<CourseDetailProps> = ({
                   data-aos="fade-up"
                   data-aos-delay={getAosDelay(idx, 2)}
                   onClick={() => handleSessionItemClick(session)}
-                  className={`group rounded-lg border-2 border-[#171717] dark:border-[#4CA7A1] shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#171717] dark:hover:shadow-[5px_5px_0px_#001722] transition-all p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer ${
+                  className={`group rounded-xl border transition-all p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer neo:rounded-lg neo:border-2 neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717] neo:hover:-translate-x-0.5 neo:hover:-translate-y-0.5 neo:hover:shadow-[5px_5px_0px_#171717] hover:border-[#D6AD52] hover:shadow-md ${
                     isSessionDone
-                      ? 'bg-[#EFE5D2] dark:bg-[#1F5F63]'
-                      : 'bg-white dark:bg-[#0D2B36]'
+                      ? 'bg-[#FAF7F0] border-[#D6AD52]/60 neo:bg-[#EFE5D2]'
+                      : 'bg-[#FFFDF7] border-[#E6DEC8] shadow-xs neo:bg-white'
                   }`}
                 >
                   <div className="flex items-start gap-4">
                     {/* Index Box or Completion Checkmark */}
-                    <div className={`w-10 h-10 rounded-md flex items-center justify-center font-extrabold text-sm shrink-0 border-2 border-[#171717] dark:border-[#4CA7A1] transition ${
+                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold neo:font-extrabold text-sm shrink-0 border transition neo:rounded-md neo:border-2 neo:border-[#171717] ${
                       isSessionDone
-                        ? 'bg-[#4CA7A1] text-[#001722] dark:border-[#001722]'
-                        : 'bg-[#FAF7F0] dark:bg-[#001722] text-[#171717] dark:text-[#CEFEF1] group-hover:bg-[#123D32] group-hover:text-white dark:group-hover:bg-[#4CA7A1] dark:group-hover:text-[#001722]'
+                        ? 'bg-[#0F3D3A] text-white border-[#0F3D3A] neo:bg-[#4CA7A1] neo:text-[#001722]'
+                        : 'bg-[#FAF7F0] text-[#013E37] border-[#E6DEC8] group-hover:bg-[#013E37] group-hover:text-white neo:bg-[#FAF7F0] neo:text-[#171717] neo:group-hover:bg-[#123D32] neo:group-hover:text-white'
                     }`}>
-                      {isSessionDone ? <CheckCircle2 className="w-5 h-5 text-[#001722]" /> : idx + 1}
+                      {isSessionDone ? <CheckCircle2 className="w-5 h-5 text-white neo:text-[#001722]" /> : idx + 1}
                     </div>
 
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="font-extrabold text-sm sm:text-base text-[#171717] dark:text-[#CEFEF1] group-hover:text-[#123D32] dark:group-hover:text-white transition">
+                        <h4 className="font-bold neo:font-extrabold text-sm sm:text-base text-[#182C25] group-hover:text-[#013E37] neo:text-[#171717] neo:group-hover:text-[#123D32] transition">
                           {session.title}
                         </h4>
                         {isSessionDone && (
-                          <span className="nb-badge bg-[#4CA7A1] text-[#001722] border-[#171717] dark:border-[#001722] text-[10px]">
+                          <span className="nb-badge bg-[#FFEFB3]/70 text-[#013E37] border-[#D6AD52]/60 neo:bg-[#4CA7A1] neo:text-[#001722] neo:border-[#171717] text-[10px]">
                             Selesai
                           </span>
                         )}
                       </div>
 
                       {session.titleAr && (
-                        <p className="font-amiri text-base font-bold text-[#123D32] dark:text-[#CEFEF1] leading-tight" dir="rtl">
+                        <p className="font-amiri text-base font-bold text-[#123D32] neo:text-[#123D32] leading-tight" dir="rtl">
                           {session.titleAr}
                         </p>
                       )}
 
-                      <p className="text-xs text-[#525855] dark:text-[#A6D6C9] line-clamp-1 max-w-2xl">
+                      <p className="text-xs text-[#5C6358] neo:text-[#525855] line-clamp-1 max-w-2xl">
                         {session.description}
                       </p>
 
@@ -520,32 +520,32 @@ export const CourseDetail: React.FC<CourseDetailProps> = ({
                             <button
                               type="button"
                               onClick={(e) => handleStartQuizForSession(e, session)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#FAF7F0] dark:bg-[#001722] text-[#123D32] dark:text-[#CEFEF1] border-2 border-[#171717] dark:border-[#4CA7A1] text-xs font-bold hover:bg-[#4CA7A1] hover:text-[#001722] transition cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F3D3A]/10 text-[#0F3D3A] border border-[#0F3D3A]/25 hover:bg-[#013E37] hover:text-white neo:rounded-md neo:bg-[#FAF7F0] neo:text-[#123D32] neo:border-2 neo:border-[#171717] text-xs font-semibold neo:font-bold neo:hover:bg-[#4CA7A1] neo:hover:text-[#001722] transition cursor-pointer"
                               title={`Kuis sesi ${session.title} telah selesai dan lulus (${quizStatus.bestScore}%). Klik untuk melihat hasil.`}
                             >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1] shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                               <span>Kuis Selesai ({quizStatus.bestScore}%)</span>
-                              <span className="text-[10px] underline ml-1 font-extrabold">Lihat Hasil</span>
+                              <span className="text-[10px] underline ml-1 font-bold neo:font-extrabold">Lihat Hasil</span>
                             </button>
                           ) : quizStatus.status === 'failed' ? (
                             <button
                               type="button"
                               onClick={(e) => handleStartQuizForSession(e, session)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#FAF7F0] dark:bg-[#001722] text-[#123D32] dark:text-[#CEFEF1] border-2 border-[#171717] dark:border-[#4CA7A1] text-xs font-bold hover:bg-[#1F5F63] transition cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF7F0] text-[#013E37] border border-[#E6DEC8] hover:bg-[#FFEFB3]/70 neo:rounded-md neo:bg-[#FAF7F0] neo:text-[#123D32] neo:border-2 neo:border-[#171717] text-xs font-semibold neo:font-bold transition cursor-pointer"
                               title={`Nilai kuis antum (${quizStatus.bestScore}%) belum memenuhi batas kelulusan (${quizStatus.passingScore}%). Klik untuk mengulang kuis.`}
                             >
-                              <RotateCcw className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1] shrink-0" />
+                              <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                               <span>Ulangi Kuis ({quizStatus.bestScore}%)</span>
-                              <span className="text-[10px] underline ml-1 font-extrabold text-[#4CA7A1]">Kerjakan Lagi</span>
+                              <span className="text-[10px] underline ml-1 font-bold neo:font-extrabold text-[#013E37] neo:text-[#4CA7A1]">Kerjakan Lagi</span>
                             </button>
                           ) : (
                             <button
                               type="button"
                               onClick={(e) => handleStartQuizForSession(e, session)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#FAF7F0] dark:bg-[#001722] text-[#123D32] dark:text-[#CEFEF1] border-2 border-[#171717] dark:border-[#4CA7A1] text-xs font-bold hover:bg-[#4CA7A1] hover:text-[#001722] transition cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFEFB3]/60 text-[#013E37] border border-[#D6AD52]/50 hover:bg-[#013E37] hover:text-white neo:rounded-md neo:bg-[#FAF7F0] neo:text-[#123D32] neo:border-2 neo:border-[#171717] text-xs font-semibold neo:font-bold neo:hover:bg-[#4CA7A1] neo:hover:text-[#001722] transition cursor-pointer"
                               title={`Kerjakan kuis evaluasi pemahaman untuk sesi ${session.title}`}
                             >
-                              <HelpCircle className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1] shrink-0" />
+                              <HelpCircle className="w-3.5 h-3.5 shrink-0" />
                               <span>Kerjakan Kuis</span>
                               <ChevronRight className="w-3.5 h-3.5 opacity-80" />
                             </button>
@@ -559,20 +559,20 @@ export const CourseDetail: React.FC<CourseDetailProps> = ({
                   {/* Badges & Share Actions on Right */}
                   <div className="flex flex-wrap items-center gap-2 shrink-0 self-end sm:self-center">
                     {session.youtubeUrl && (
-                      <span className="nb-badge bg-[#FAF7F0] dark:bg-[#001722] text-[#171717] dark:text-[#CEFEF1] border-[#171717] dark:border-[#4CA7A1]">
-                        <Video className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1]" />
+                      <span className="nb-badge bg-[#FAF7F0] text-[#182C25] border-[#E6DEC8] neo:bg-[#FAF7F0] neo:text-[#171717] neo:border-[#171717]">
+                        <Video className="w-3.5 h-3.5 text-[#0F3D3A] neo:text-[#123D32]" />
                         <span>Video</span>
                       </span>
                     )}
                     {session.pdfUrl && (
-                      <span className="nb-badge bg-[#FAF7F0] dark:bg-[#001722] text-[#171717] dark:text-[#CEFEF1] border-[#171717] dark:border-[#4CA7A1]">
-                        <FileText className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1]" />
+                      <span className="nb-badge bg-[#FAF7F0] text-[#182C25] border-[#E6DEC8] neo:bg-[#FAF7F0] neo:text-[#171717] neo:border-[#171717]">
+                        <FileText className="w-3.5 h-3.5 text-[#0F3D3A] neo:text-[#123D32]" />
                         <span>PDF</span>
                       </span>
                     )}
                     {session.quizId && (
-                      <span className="nb-badge bg-[#FAF7F0] dark:bg-[#001722] text-[#171717] dark:text-[#CEFEF1] border-[#171717] dark:border-[#4CA7A1]">
-                        <HelpCircle className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1]" />
+                      <span className="nb-badge bg-[#FAF7F0] text-[#182C25] border-[#E6DEC8] neo:bg-[#FAF7F0] neo:text-[#171717] neo:border-[#171717]">
+                        <HelpCircle className="w-3.5 h-3.5 text-[#0F3D3A] neo:text-[#123D32]" />
                         <span>Kuis</span>
                       </span>
                     )}
@@ -586,12 +586,12 @@ export const CourseDetail: React.FC<CourseDetailProps> = ({
                     >
                       {copiedSessionId === session.id ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-[#123D32] dark:text-[#CEFEF1]" />
+                          <Check className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" />
                           <span>Disalin</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1]" />
+                          <Copy className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" />
                           <span>Salin Link</span>
                         </>
                       )}
@@ -608,7 +608,7 @@ export const CourseDetail: React.FC<CourseDetailProps> = ({
                       <span>Bagikan</span>
                     </button>
 
-                    <span className="p-1.5 text-[#123D32] dark:text-[#4CA7A1] group-hover:translate-x-1 transition-all">
+                    <span className="p-1.5 text-[#013E37] neo:text-[#123D32] group-hover:translate-x-1 transition-all">
                       <PlayCircle className="w-6 h-6" />
                     </span>
                   </div>
@@ -617,7 +617,7 @@ export const CourseDetail: React.FC<CourseDetailProps> = ({
             })}
           </div>
         ) : (
-          <div className="p-8 nb-card text-center text-[#525855] dark:text-[#A6D6C9] text-sm">
+          <div className="p-8 nb-card text-center text-[#5C6358] neo:text-[#525855] text-sm">
             Belum ada sesi pembelajaran yang dipublikasikan untuk kursus ini.
           </div>
         )}

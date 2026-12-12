@@ -64,23 +64,23 @@ export const UnsubscribePreferencesView: React.FC<UnsubscribePreferencesViewProp
         <span>Kembali ke Halaman Utama</span>
       </button>
 
-      <div data-aos="fade-up" className="p-6 sm:p-8 rounded-md bg-white dark:bg-[#163835] border-2 border-[#171717] dark:border-[#4CA7A1] shadow-[6px_6px_0px_#171717] space-y-6">
-        <div className="flex items-center gap-3 border-b border-[#171717]/15 dark:border-[#4CA7A1]/30 pb-4">
-          <div className="w-10 h-10 rounded bg-[#123D32] text-[#D6AD52] border border-[#171717] flex items-center justify-center shrink-0">
+      <div data-aos="fade-up" className="p-6 sm:p-8 rounded-2xl neo:rounded-md bg-[#FFFDF7] border border-[#E6DEC8] neo:border-2 neo:border-[#171717] shadow-[var(--dars-shadow)] neo:shadow-[6px_6px_0px_#171717] space-y-6">
+        <div className="flex items-center gap-3 border-b border-[#E6DEC8] neo:border-[#171717]/15 pb-4">
+          <div className="w-10 h-10 rounded-lg neo:rounded bg-[#013E37] text-[#FFEFB3] neo:bg-[#123D32] neo:text-[#D6AD52] border border-[#013E37] neo:border-[#171717] flex items-center justify-center shrink-0">
             <Mail className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="font-serif-brand font-extrabold text-xl text-[#171717] dark:text-[#CEFEF1]">
+            <h2 className="font-serif-brand font-extrabold text-xl text-[#013E37] neo:text-[#171717]">
               Pengaturan Preferensi Notifikasi Email
             </h2>
-            <p className="text-xs text-[#525856] dark:text-[#A6D6C9]">
+            <p className="text-xs text-[#5C6358] neo:text-[#525856]">
               Dars with Osama • Halaman Berhenti Menerima Email (Unsubscribe)
             </p>
           </div>
         </div>
 
         {submitted ? (
-          <div className="p-6 rounded-md bg-emerald-50 text-emerald-900 border-2 border-emerald-500 text-center space-y-3">
+          <div className="p-6 rounded-xl neo:rounded-md bg-emerald-50 text-emerald-900 border neo:border-2 border-emerald-500 text-center space-y-3">
             <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
             <h3 className="font-bold text-base">Preferensi Email Berhasil Diperbarui!</h3>
             <p className="text-xs text-emerald-800 leading-relaxed max-w-md mx-auto">
@@ -98,7 +98,7 @@ export const UnsubscribePreferencesView: React.FC<UnsubscribePreferencesViewProp
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#171717] dark:text-[#CEFEF1] block">
+              <label className="text-xs font-bold text-[#182C25] neo:text-[#171717] block">
                 Alamat Email Akun Siswa Anda <span className="text-red-500">*</span>
               </label>
               <input
@@ -107,21 +107,21 @@ export const UnsubscribePreferencesView: React.FC<UnsubscribePreferencesViewProp
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
                 placeholder="nama@email.com"
-                className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF7F0] dark:bg-[#0D2B36] border-2 border-[#171717] dark:border-[#4CA7A1] text-[#171717] dark:text-[#CEFEF1]"
+                className="nb-input px-3.5 py-2.5 text-xs"
               />
             </div>
 
-            <div className="p-4 rounded bg-[#FAF7F0] dark:bg-[#0D2B36] border border-[#171717]/20 dark:border-[#4CA7A1]/40 space-y-3 text-xs">
-              <span className="font-extrabold text-[#123D32] dark:text-[#D6AD52] block">
+            <div className="p-4 rounded-xl neo:rounded bg-[#FAF7F0] neo:bg-[#FAF7F0] border border-[#E6DEC8] neo:border-[#171717]/20 space-y-3 text-xs">
+              <span className="font-extrabold text-[#013E37] neo:text-[#123D32] block">
                 Pilih Opsi Preferensi Notifikasi:
               </span>
 
-              <label className="flex items-center justify-between p-2.5 rounded bg-white dark:bg-[#163835] border cursor-pointer">
+              <label className="flex items-center justify-between p-2.5 rounded-lg neo:rounded bg-white border border-[#E6DEC8] neo:border-slate-300 cursor-pointer">
                 <div className="space-y-0.5">
-                  <span className="font-bold block text-rose-700 dark:text-rose-400">
-                    🚫 Berhenti Menerima Semua Email Notifikasi Umum (Unsubscribe)
+                  <span className="font-bold block text-rose-700">
+                    Berhenti Menerima Semua Email Notifikasi Umum (Unsubscribe)
                   </span>
-                  <span className="text-[11px] text-[#525856] dark:text-[#A6D6C9] block">
+                  <span className="text-[11px] text-[#5C6358] neo:text-[#525856] block">
                     Tidak lagi menerima email artikel ilmiah, pembelajaran baru, dan pengumuman.
                   </span>
                 </div>
@@ -138,39 +138,39 @@ export const UnsubscribePreferencesView: React.FC<UnsubscribePreferencesViewProp
                       unsubscribedAll: unsub
                     });
                   }}
-                  className="w-4 h-4 text-rose-600 focus:ring-rose-500 border-gray-300"
+                  className="w-4 h-4 text-rose-600 focus:ring-rose-500 border-[#D9CEB4]"
                 />
               </label>
 
               {!preferences.unsubscribedAll && (
-                <div className="space-y-2 pt-2 border-t border-[#171717]/10 dark:border-[#4CA7A1]/20">
-                  <label className="flex items-center justify-between p-2 rounded bg-white dark:bg-[#163835] border cursor-pointer">
-                    <span>📚 Notifikasi Pembelajaran & Sesi Baru</span>
+                <div className="space-y-2 pt-2 border-t border-[#E6DEC8] neo:border-[#171717]/10">
+                  <label className="flex items-center justify-between p-2 rounded-lg neo:rounded bg-white border border-[#E6DEC8] cursor-pointer">
+                    <span>Notifikasi Pembelajaran & Sesi Baru</span>
                     <input
                       type="checkbox"
                       checked={preferences.courses}
                       onChange={(e) => setPreferences({ ...preferences, courses: e.target.checked })}
-                      className="w-4 h-4 text-[#123D32]"
+                      className="w-4 h-4 text-[#013E37] neo:text-[#123D32]"
                     />
                   </label>
 
-                  <label className="flex items-center justify-between p-2 rounded bg-white dark:bg-[#163835] border cursor-pointer">
-                    <span>📝 Notifikasi Artikel Ilmiah Baru</span>
+                  <label className="flex items-center justify-between p-2 rounded-lg neo:rounded bg-white border border-[#E6DEC8] cursor-pointer">
+                    <span>Notifikasi Artikel Ilmiah Baru</span>
                     <input
                       type="checkbox"
                       checked={preferences.articles}
                       onChange={(e) => setPreferences({ ...preferences, articles: e.target.checked })}
-                      className="w-4 h-4 text-[#123D32]"
+                      className="w-4 h-4 text-[#013E37] neo:text-[#123B5A]"
                     />
                   </label>
 
-                  <label className="flex items-center justify-between p-2 rounded bg-white dark:bg-[#163835] border cursor-pointer">
-                    <span>📢 Notifikasi Pengumuman Website</span>
+                  <label className="flex items-center justify-between p-2 rounded-lg neo:rounded bg-white border border-[#E6DEC8] cursor-pointer">
+                    <span>Notifikasi Pengumuman Website</span>
                     <input
                       type="checkbox"
                       checked={preferences.announcements}
                       onChange={(e) => setPreferences({ ...preferences, announcements: e.target.checked })}
-                      className="w-4 h-4 text-[#123D32]"
+                      className="w-4 h-4 text-[#013E37] neo:text-[#123D32]"
                     />
                   </label>
                 </div>

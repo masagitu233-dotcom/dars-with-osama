@@ -208,14 +208,14 @@ export const SessionView: React.FC<SessionViewProps> = ({
   if (!canAccessSessionPublicly(session, course) && !isAdmin) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center space-y-6 animate-fade-in-up">
-        <div className="w-16 h-16 mx-auto rounded-lg bg-[#D6AD52] border-2 border-[#292D2B] shadow-[4px_4px_0px_#292D2B] flex items-center justify-center text-[#123D32]">
+        <div className="w-16 h-16 mx-auto rounded-xl neo:rounded-lg bg-[#FFEFB3]/70 text-[#013E37] border border-[#D6AD52]/60 shadow-sm neo:bg-[#D6AD52] neo:border-2 neo:border-[#292D2B] neo:shadow-[4px_4px_0px_#292D2B] flex items-center justify-center neo:text-[#123D32]">
           <Lock className="w-8 h-8" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#292D2B] dark:text-[#F1F4F8] font-serif-brand">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#182C25] neo:text-[#292D2B] font-serif-brand">
             Sesi Pembelajaran Belum Dipublikasikan
           </h2>
-          <p className="text-[#626A66] dark:text-[#B4C0D0] text-sm max-w-lg mx-auto leading-relaxed">
+          <p className="text-[#5C6358] neo:text-[#626A66] text-sm max-w-lg mx-auto leading-relaxed">
             Mohon maaf, sesi pembelajaran ini masih berstatus draf atau tidak tersedia untuk akses publik saat ini.
           </p>
         </div>
@@ -379,14 +379,14 @@ export const SessionView: React.FC<SessionViewProps> = ({
       {/* Top Breadcrumb & Navigation */}
       <div
         data-aos="fade-up"
-        className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-[#171717] transition-all duration-300 ${playlistMarginClass} px-3.5 sm:px-0`}
+        className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] transition-all duration-300 ${playlistMarginClass} px-3.5 sm:px-0`}
       >
         <button
           onClick={onBackToCourse}
-          className="inline-flex items-center gap-2 text-[#F5DABF] hover:text-white transition text-sm font-bold cursor-pointer"
+          className="inline-flex items-center gap-2 text-[#013E37] hover:text-[#123D32] neo:text-[#F5DABF] neo:hover:text-white transition text-sm font-bold cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 text-[#F5DABF]" />
-          <span>Kembali ke Kurikulum: <strong className="underline decoration-[#F5DABF] decoration-2">{course.title}</strong></span>
+          <ArrowLeft className="w-4 h-4 text-[#013E37] neo:text-[#F5DABF]" />
+          <span>Kembali ke Kurikulum: <strong className="underline decoration-[#D6AD52] neo:decoration-[#F5DABF] decoration-2">{course.title}</strong></span>
         </button>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -410,9 +410,9 @@ export const SessionView: React.FC<SessionViewProps> = ({
             title="Salin tautan permanen sesi pembelajaran ini"
           >
             {copiedLink ? (
-              <Check className="w-3.5 h-3.5 text-[#123D32] dark:text-[#CEFEF1]" />
+              <Check className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" />
             ) : (
-              <Copy className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1]" />
+              <Copy className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" />
             )}
             <span>{copiedLink ? 'Link Disalin!' : 'Salin Link'}</span>
           </button>
@@ -436,9 +436,9 @@ export const SessionView: React.FC<SessionViewProps> = ({
             title="Bagikan tautan kurikulum pembelajaran secara keseluruhan"
           >
             {copiedCourseLink ? (
-              <Check className="w-3.5 h-3.5 text-[#123D32] dark:text-[#CEFEF1]" />
+              <Check className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" />
             ) : (
-              <BookOpen className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1]" />
+              <BookOpen className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" />
             )}
             <span>{copiedCourseLink ? 'Link Kursus Disalin!' : 'Bagikan Kursus'}</span>
           </button>
@@ -468,9 +468,9 @@ export const SessionView: React.FC<SessionViewProps> = ({
       {/* Main Classroom Layout Container */}
       <div className="relative">
         {copiedLink && (
-          <div className={`mb-4 mx-3.5 sm:mx-0 ${playlistMarginClass} p-3.5 rounded-lg bg-[#EFE5D2] dark:bg-[#1F5F63] border-2 border-[#171717] dark:border-[#4CA7A1] shadow-[4px_4px_0px_#171717] dark:shadow-[4px_4px_0px_#001722] text-[#171717] dark:text-[#CEFEF1] text-xs flex items-center justify-between animate-fade-in`}>
+          <div className={`mb-4 mx-3.5 sm:mx-0 ${playlistMarginClass} p-3.5 rounded-xl neo:rounded-lg bg-[#FFEFB3]/60 neo:bg-[#EFE5D2] border border-[#D6AD52]/60 neo:border-2 neo:border-[#171717] shadow-sm neo:shadow-[4px_4px_0px_#171717] text-[#182C25] neo:text-[#171717] text-xs flex items-center justify-between animate-fade-in`}>
             <div className="flex items-center gap-2">
-              <Check className="w-4 h-4 text-[#123D32] dark:text-[#CEFEF1] shrink-0" />
+              <Check className="w-4 h-4 text-[#013E37] neo:text-[#123D32] shrink-0" />
               <span>
                 <strong>Link sesi berhasil disalin!</strong> ({shareData.url}) — Siap dibagikan ke WhatsApp, Telegram, atau media sosial.
               </span>
@@ -478,7 +478,7 @@ export const SessionView: React.FC<SessionViewProps> = ({
             <button
               type="button"
               onClick={() => setShareModalOpen(true)}
-              className="text-[#123D32] dark:text-[#CEFEF1] font-extrabold underline ml-2 shrink-0 cursor-pointer"
+              className="text-[#013E37] neo:text-[#123D32] font-extrabold underline ml-2 shrink-0 cursor-pointer"
             >
               Opsi Bagikan
             </button>
@@ -488,12 +488,12 @@ export const SessionView: React.FC<SessionViewProps> = ({
         {/* Sticky Mobile Video Wrapper: true edge-to-edge 100% width on mobile (< lg), static on desktop (lg:) */}
         <div
           data-testid="session-video-sticky-wrapper"
-          className={`sticky top-[var(--app-header-height,58px)] z-20 lg:static lg:z-auto mx-0 px-0 py-0 sm:-mx-6 sm:px-0 lg:mx-0 lg:px-0 lg:py-0 bg-[#0F3D3A] lg:bg-transparent dark:lg:bg-transparent border-none shadow-none transition-all duration-300 ${playlistMarginClass} mb-4 lg:mb-6`}
+          className={`sticky top-[var(--app-header-height,58px)] z-20 lg:static lg:z-auto mx-0 px-0 py-0 sm:-mx-6 sm:px-0 lg:mx-0 lg:px-0 lg:py-0 bg-[#013E37] neo:bg-[#0F3D3A] lg:bg-transparent border-none shadow-none transition-all duration-300 ${playlistMarginClass} mb-4 lg:mb-6`}
         >
           {authLoading ? (
-            <div className="w-full aspect-video rounded-none lg:rounded-2xl bg-white dark:bg-[#1F5F63] border-0 lg:border-2 lg:border-[#171717] dark:lg:border-[#4CA7A1] flex flex-col items-center justify-center p-6 text-center space-y-3">
-              <div className="w-8 h-8 border-3 border-[#123D32] dark:border-[#4CA7A1] border-t-transparent rounded-full animate-spin" />
-              <p className="text-xs text-[#525855] dark:text-[#A6D6C9] font-bold">Memeriksa status akun siswa...</p>
+            <div className="w-full aspect-video rounded-none lg:rounded-xl neo:lg:rounded-2xl bg-[#FFFDF7] neo:bg-white border-0 lg:border lg:border-[#E6DEC8] neo:lg:border-2 neo:lg:border-[#171717] flex flex-col items-center justify-center p-6 text-center space-y-3">
+              <div className="w-8 h-8 border-3 border-[#013E37] neo:border-[#123D32] border-t-transparent rounded-full animate-spin" />
+              <p className="text-xs text-[#5C6358] neo:text-[#525855] font-bold">Memeriksa status akun siswa...</p>
             </div>
           ) : (
             <YouTubeEmbed
@@ -515,10 +515,10 @@ export const SessionView: React.FC<SessionViewProps> = ({
           <div
             key={session.id}
             data-aos="fade-up"
-            className="w-full border-x-0 border-y sm:border-2 rounded-none sm:rounded-lg shadow-none sm:shadow-[5px_5px_0px_#171717] px-4 py-4 sm:p-5 space-y-3 bg-[#FFF5E9] text-[#0F3D3A] border-[#171717]"
+            className="w-full border-x-0 border-y sm:border rounded-none sm:rounded-xl shadow-none sm:shadow-[var(--dars-shadow)] px-4 py-4 sm:p-5 space-y-3 bg-[#FFFDF7] text-[#182C25] border-[#E6DEC8] neo:sm:border-2 neo:sm:rounded-lg neo:sm:shadow-[5px_5px_0px_#171717] neo:bg-[#FFF5E9] neo:text-[#0F3D3A] neo:border-[#171717]"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="nb-badge bg-[#0F3D3A] text-[#F5DABF] border-[#171717]">
+              <span className="nb-badge bg-[#0F3D3A] text-white border-[#0F3D3A] neo:bg-[#0F3D3A] neo:text-[#F5DABF] neo:border-[#171717]">
                 Sesi #{currentIndex >= 0 ? currentIndex + 1 : session.order || 1} dari {allSessions.length || 1}
               </span>
 
@@ -528,7 +528,7 @@ export const SessionView: React.FC<SessionViewProps> = ({
                   onClick={() => setShareModalOpen(true)}
                   className="nb-btn nb-btn-secondary px-3.5 py-2 text-xs"
                 >
-                  <Share2 className="w-3.5 h-3.5 text-[#0F3D3A]" />
+                  <Share2 className="w-3.5 h-3.5 text-[#013E37] neo:text-[#0F3D3A]" />
                   <span>Bagikan Sesi</span>
                 </button>
 
@@ -557,7 +557,7 @@ export const SessionView: React.FC<SessionViewProps> = ({
                   ) : isCompleted ? (
                     <CheckCircle2 className="w-4 h-4" />
                   ) : !isCompletionEligible ? (
-                    <Lock className="w-3.5 h-3.5 text-[#D6AD52]" />
+                    <Lock className="w-3.5 h-3.5 text-[#9A6E0A] neo:text-[#D6AD52]" />
                   ) : (
                     <CheckCircle2 className="w-4 h-4" />
                   )}
@@ -573,17 +573,17 @@ export const SessionView: React.FC<SessionViewProps> = ({
             </div>
 
             <div>
-              <h1 className="text-xl sm:text-2xl font-extrabold text-[#0F3D3A] font-serif-brand leading-snug">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-[#013E37] neo:text-[#0F3D3A] font-serif-brand leading-snug">
                 {session.title}
               </h1>
               {session.titleAr && (
-                <p className="font-amiri text-lg sm:text-xl font-bold text-[#6C151E] mt-1.5 leading-[2.0]" dir="rtl">
+                <p className="font-amiri text-lg sm:text-xl font-bold text-[#123D32] neo:text-[#6C151E] mt-1.5 leading-[2.0]" dir="rtl">
                   {session.titleAr}
                 </p>
               )}
             </div>
 
-            <p className="text-[#171717]/80 text-sm leading-relaxed">
+            <p className="text-[#5C6358] neo:text-[#171717]/80 text-sm leading-relaxed">
               {session.description}
             </p>
           </div>
@@ -591,16 +591,16 @@ export const SessionView: React.FC<SessionViewProps> = ({
           {/* PDF Resource Card (if available) */}
           {session.pdfUrl && (
             <div data-aos="fade-up" className="px-3.5 sm:px-0">
-              <div className="nb-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 bg-[#FAF7F0] dark:bg-[#1F5F63]">
+              <div className="nb-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 bg-[#FFFDF7] neo:bg-[#FAF7F0]">
                 <div className="flex items-start gap-3.5">
-                  <div className="p-3 bg-[#4CA7A1] text-[#001722] rounded-md shrink-0 border-2 border-[#171717] dark:border-[#001722]">
+                  <div className="p-3 bg-[#FFEFB3]/70 text-[#013E37] rounded-lg border border-[#D6AD52]/50 neo:bg-[#4CA7A1] neo:text-[#001722] neo:rounded-md shrink-0 neo:border-2 neo:border-[#171717]">
                     <FileText className="w-6 h-6" />
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-[#171717] dark:text-[#CEFEF1] text-sm md:text-base">
+                    <h4 className="font-extrabold text-[#182C25] neo:text-[#171717] text-sm md:text-base">
                       {session.pdfTitle || 'Materi & Naskah Matan PDF'}
                     </h4>
-                    <p className="text-xs text-[#525855] dark:text-[#A6D6C9] mt-0.5">
+                    <p className="text-xs text-[#5C6358] neo:text-[#525855] mt-0.5">
                       Naskah rujukan asli berbahasa Arab / terjemahan yang dibahas pada sesi ini.
                     </p>
                   </div>
@@ -623,7 +623,7 @@ export const SessionView: React.FC<SessionViewProps> = ({
                     }}
                     className="nb-btn nb-btn-secondary px-3.5 py-2 text-xs min-h-[40px]"
                   >
-                    <Eye className="w-4 h-4 text-[#123D32] dark:text-[#4CA7A1]" />
+                    <Eye className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                     <span>Baca di Web</span>
                   </button>
                   <button
@@ -654,16 +654,16 @@ export const SessionView: React.FC<SessionViewProps> = ({
           {/* Google Drive PDF Card (if available) */}
           {session.googleDriveUrl && (
             <div data-aos="fade-up" className="px-3.5 sm:px-0">
-              <div className="nb-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 bg-white dark:bg-[#1F5F63]">
+              <div className="nb-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 bg-[#FFFDF7] neo:bg-white">
                 <div className="flex items-start gap-3.5">
-                  <div className="p-3 bg-[#001722] text-[#CEFEF1] rounded-md shrink-0 border-2 border-[#171717] dark:border-[#4CA7A1]">
+                  <div className="p-3 bg-[#013E37] text-white rounded-lg border border-[#013E37] neo:bg-[#001722] neo:text-[#CEFEF1] neo:rounded-md shrink-0 neo:border-2 neo:border-[#171717]">
                     <ExternalLink className="w-6 h-6" />
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-[#171717] dark:text-[#CEFEF1] text-sm md:text-base">
+                    <h4 className="font-extrabold text-[#182C25] neo:text-[#171717] text-sm md:text-base">
                       Google Drive PDF Modul / Rujukan
                     </h4>
-                    <p className="text-xs text-[#525855] dark:text-[#A6D6C9] mt-0.5">
+                    <p className="text-xs text-[#5C6358] neo:text-[#525855] mt-0.5">
                       Tautan langsung ke dokumen / folder Google Drive untuk sesi ini.
                     </p>
                   </div>
@@ -698,12 +698,12 @@ export const SessionView: React.FC<SessionViewProps> = ({
             <div
               data-aos="fade-up"
               style={fontControl.style}
-              className="w-full border-x-0 border-y sm:border-2 rounded-none sm:rounded-lg shadow-none sm:shadow-[4px_4px_0px_#171717] px-4 py-4 sm:p-5 md:p-6 space-y-3 bg-[#FAF7F0] dark:bg-[#1F5F63] border-[#171717] dark:border-[#4CA7A1]"
+              className="w-full border-x-0 border-y sm:border rounded-none sm:rounded-xl shadow-none sm:shadow-[var(--dars-shadow)] px-4 py-4 sm:p-5 md:p-6 space-y-3 bg-[#FAF7F0] border-[#E6DEC8] neo:sm:border-2 neo:sm:rounded-lg neo:sm:shadow-[4px_4px_0px_#171717] neo:bg-[#FAF7F0] neo:border-[#171717]"
             >
-              <div className="text-xs font-sans font-extrabold uppercase tracking-wider text-[#123D32] dark:text-[#CEFEF1] border-b-2 border-[#171717] dark:border-[#4CA7A1] pb-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs font-sans font-extrabold uppercase tracking-wider text-[#013E37] neo:text-[#123D32] border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] pb-3 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span>Matan & Naskah Bahasa Arab</span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#001722] text-[#CEFEF1] border border-[#171717] dark:border-[#4CA7A1]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md neo:rounded bg-[#013E37] text-white border border-[#013E37] neo:bg-[#001722] neo:text-[#CEFEF1] neo:border-[#171717]">
                     Naskah Asli
                   </span>
                 </div>
@@ -721,7 +721,7 @@ export const SessionView: React.FC<SessionViewProps> = ({
                 )}
               </div>
               <div
-                className="font-amiri text-right reading-scalable-arabic text-[#171717] dark:text-[#CEFEF1] space-y-3"
+                className="font-amiri text-right reading-scalable-arabic text-[#182C25] neo:text-[#171717] space-y-3"
                 dir="rtl"
                 dangerouslySetInnerHTML={{ __html: autoWrapArabicText(session.descriptionAr) }}
               />
@@ -744,32 +744,32 @@ export const SessionView: React.FC<SessionViewProps> = ({
         <aside className={`${isPlaylistOpen ? 'flex' : 'hidden'} lg:fixed lg:top-[64px] lg:right-4 xl:right-6 lg:w-[300px] xl:w-[348px] lg:h-[calc(100dvh-5rem)] lg:z-20 flex-col space-y-3.5 mt-6 lg:mt-0 px-3.5 sm:px-0 lg:px-0`}>
           {/* Completed Notice */}
           {enrollment?.isCompleted && (
-            <div className="nb-card bg-[#4CA7A1] text-[#001722] p-4 text-center space-y-1.5 shrink-0">
-              <div className="w-8 h-8 rounded-md bg-[#001722] text-[#CEFEF1] flex items-center justify-center mx-auto border-2 border-[#001722]">
+            <div className="nb-card bg-[#FFEFB3]/70 text-[#013E37] border-[#D6AD52]/60 neo:bg-[#4CA7A1] neo:text-[#001722] p-4 text-center space-y-1.5 shrink-0">
+              <div className="w-8 h-8 rounded-lg neo:rounded-md bg-[#013E37] text-white neo:bg-[#001722] neo:text-[#CEFEF1] flex items-center justify-center mx-auto border border-[#013E37] neo:border-2 neo:border-[#001722]">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
-              <h4 className="font-extrabold text-[#001722] text-xs">Alhamdulillah! Seluruh Sesi Selesai</h4>
-              <p className="text-[11px] text-[#001722]/90 font-medium">
+              <h4 className="font-extrabold text-[#013E37] neo:text-[#001722] text-xs">Alhamdulillah! Seluruh Sesi Selesai</h4>
+              <p className="text-[11px] text-[#5C6358] neo:text-[#001722]/90 font-medium">
                 Anda telah menyelesaikan seluruh materi pembahasan pada kurikulum ini.
               </p>
             </div>
           )}
 
           {/* Playlist Card - Fixed Container with Internal Scroll */}
-          <div className="nb-card overflow-hidden flex flex-col flex-1 min-h-0 bg-white dark:bg-[#1F5F63]">
-            <div className="p-4 bg-[#123D32] dark:bg-[#001722] text-[#FAF7F0] dark:text-[#CEFEF1] border-b-2 border-[#171717] dark:border-[#4CA7A1] flex items-center justify-between shrink-0">
+          <div className="nb-card overflow-hidden flex flex-col flex-1 min-h-0 bg-[#FFFDF7] neo:bg-white">
+            <div className="p-4 bg-[#013E37] neo:bg-[#123D32] text-white neo:text-[#FAF7F0] border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <ListOrdered className="w-4 h-4 text-[#4CA7A1]" />
-                <h3 className="font-extrabold text-[#FAF7F0] dark:text-[#CEFEF1] text-sm">Daftar Sesi Kursus</h3>
+                <ListOrdered className="w-4 h-4 text-[#D6AD52] neo:text-[#4CA7A1]" />
+                <h3 className="font-extrabold text-white neo:text-[#FAF7F0] text-sm">Daftar Sesi Kursus</h3>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#A6D6C9] font-bold">
+                <span className="text-xs text-[#FFEFB3] neo:text-[#A6D6C9] font-bold">
                   {enrollment?.completedSessionIds?.length || 0}/{allSessions.length} Selesai
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsPlaylistOpen(false)}
-                  className="p-1 rounded text-[#FAF7F0] dark:text-[#CEFEF1] hover:bg-black/20 dark:hover:bg-[#1F5F63] transition cursor-pointer"
+                  className="p-1 rounded text-white neo:text-[#FAF7F0] hover:bg-white/15 neo:hover:bg-black/20 transition cursor-pointer"
                   title="Sembunyikan Panel Sesi"
                   aria-label="Sembunyikan panel sesi"
                 >
@@ -780,15 +780,15 @@ export const SessionView: React.FC<SessionViewProps> = ({
 
             {/* Progress Bar */}
             {enrollment && (
-              <div className="w-full bg-[#EFE5D2] dark:bg-[#001722] h-2 border-b-2 border-[#171717] dark:border-[#4CA7A1] shrink-0">
+              <div className="w-full bg-[#E6DEC8]/60 neo:bg-[#EFE5D2] h-2 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717] shrink-0">
                 <div
-                  className="bg-[#4CA7A1] h-full transition-all duration-700 ease-out"
+                  className="bg-[#0F3D3A] neo:bg-[#4CA7A1] h-full transition-all duration-700 ease-out"
                   style={{ width: `${enrollment.progressPercent}%` }}
                 />
               </div>
             )}
 
-            <div ref={playlistScrollRef} className="p-2.5 space-y-2.5 flex-1 min-h-0 overflow-y-auto bg-[#FAF7F0] dark:bg-[#001722]/40">
+            <div ref={playlistScrollRef} className="p-2.5 space-y-2.5 flex-1 min-h-0 overflow-y-auto bg-[#FAF7F0] neo:bg-[#FAF7F0]">
               {allSessions.map((s, idx) => {
                 const isActive = s.id === session.id;
                 const isItemDone = enrollment?.completedSessionIds?.includes(s.id);
@@ -800,10 +800,10 @@ export const SessionView: React.FC<SessionViewProps> = ({
                   <div
                     key={s.id}
                     data-active-session={isActive ? 'true' : 'false'}
-                    className={`w-full rounded-md text-xs transition-all duration-150 border-2 overflow-hidden ${
+                    className={`w-full rounded-xl neo:rounded-md text-xs transition-all duration-150 border neo:border-2 overflow-hidden ${
                       isActive
-                        ? 'bg-[#EFE5D2] dark:bg-[#1F5F63] border-[#171717] dark:border-[#4CA7A1] text-[#171717] dark:text-[#CEFEF1] shadow-[3px_3px_0px_#171717] dark:shadow-[3px_3px_0px_#001722]'
-                        : 'bg-white dark:bg-[#0D2B36] text-[#171717] dark:text-[#A6D6C9] hover:bg-[#FAF7F0] dark:hover:bg-[#1F5F63]/70 border-[#171717] dark:border-[#4CA7A1]'
+                        ? 'bg-[#FFEFB3]/60 border-[#013E37] text-[#013E37] shadow-xs neo:bg-[#EFE5D2] neo:border-[#171717] neo:text-[#171717] neo:shadow-[3px_3px_0px_#171717]'
+                        : 'bg-[#FFFDF7] text-[#182C25] hover:bg-[#FAF7F0] border-[#E6DEC8] neo:bg-white neo:hover:bg-[#FAF7F0] neo:border-[#171717] neo:text-[#171717]'
                     }`}
                   >
                     {/* Session Selection Item */}
@@ -812,29 +812,29 @@ export const SessionView: React.FC<SessionViewProps> = ({
                       onClick={() => handlePlaylistSelectSession(s)}
                       className="w-full text-left p-2.5 sm:p-3 flex items-start gap-2.5 cursor-pointer"
                     >
-                      <div className={`w-6 h-6 rounded-md flex items-center justify-center font-extrabold text-[11px] shrink-0 border-2 border-[#171717] dark:border-[#4CA7A1] ${
+                      <div className={`w-6 h-6 rounded-md flex items-center justify-center font-extrabold text-[11px] shrink-0 border neo:border-2 ${
                         isItemDone
-                          ? 'bg-[#4CA7A1] text-[#001722] dark:border-[#001722]'
+                          ? 'bg-[#0F3D3A]/15 text-[#0F3D3A] border-[#0F3D3A]/30 neo:bg-[#4CA7A1] neo:text-[#001722] neo:border-[#171717]'
                           : isActive
-                          ? 'bg-[#123D32] text-[#FAF7F0] dark:bg-[#001722] dark:text-[#CEFEF1]'
-                          : 'bg-[#FAF7F0] dark:bg-[#001722] text-[#171717] dark:text-[#A6D6C9]'
+                          ? 'bg-[#013E37] text-white border-[#013E37] neo:bg-[#123D32] neo:text-[#FAF7F0] neo:border-[#171717]'
+                          : 'bg-[#FAF7F0] text-[#182C25] border-[#E6DEC8] neo:bg-[#FAF7F0] neo:text-[#171717] neo:border-[#171717]'
                       }`}>
-                        {isItemDone ? <CheckCircle2 className="w-3.5 h-3.5 text-[#001722]" /> : idx + 1}
+                        {isItemDone ? <CheckCircle2 className="w-3.5 h-3.5 text-[#0F3D3A] neo:text-[#001722]" /> : idx + 1}
                       </div>
 
                       <div className="flex-1 min-w-0">
-                        <p className={`font-extrabold truncate ${isActive ? 'text-[#123D32] dark:text-[#CEFEF1]' : 'text-[#171717] dark:text-[#A6D6C9]'}`}>
+                        <p className={`font-extrabold truncate ${isActive ? 'text-[#013E37] neo:text-[#123D32]' : 'text-[#182C25] neo:text-[#171717]'}`}>
                           {s.title}
                         </p>
                         {s.titleAr && (
-                          <p className="font-amiri text-xs text-[#123D32] dark:text-[#CEFEF1] truncate text-right mt-0.5" dir="rtl">
+                          <p className="font-amiri text-xs text-[#123D32] neo:text-[#123D32] truncate text-right mt-0.5" dir="rtl">
                             {s.titleAr}
                           </p>
                         )}
                       </div>
 
                       {isActive && (
-                        <span className="w-2.5 h-2.5 rounded-sm bg-[#4CA7A1] border border-[#171717] dark:border-[#001722] ml-1 self-center shrink-0" />
+                        <span className="w-2.5 h-2.5 rounded-full neo:rounded-sm bg-[#013E37] neo:bg-[#4CA7A1] border border-[#013E37] neo:border-[#171717] ml-1 self-center shrink-0" />
                       )}
                     </button>
 
@@ -848,11 +848,11 @@ export const SessionView: React.FC<SessionViewProps> = ({
                               e.stopPropagation();
                               handleStartQuizForSession(s, sQuiz);
                             }}
-                            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded bg-[#FAF7F0] dark:bg-[#001722] text-[#123D32] dark:text-[#CEFEF1] border border-[#171717] dark:border-[#4CA7A1] text-[11px] font-bold hover:bg-[#4CA7A1] hover:text-[#001722] transition cursor-pointer"
+                            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg neo:rounded bg-[#FAF7F0] text-[#013E37] border border-[#E6DEC8] hover:bg-[#013E37] hover:text-white neo:bg-[#FAF7F0] neo:text-[#123D32] neo:border-[#171717] text-[11px] font-bold neo:hover:bg-[#4CA7A1] neo:hover:text-[#001722] transition cursor-pointer"
                             title={`Kuis sesi ${s.title} telah selesai dan lulus dengan nilai ${quizStatus.bestScore}%. Klik untuk melihat hasil.`}
                           >
                             <span className="flex items-center gap-1.5 truncate">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1] shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                               <span className="truncate">Kuis Selesai ({quizStatus.bestScore}%)</span>
                             </span>
                             <span className="text-[10px] underline font-extrabold shrink-0 ml-1">Lihat Hasil</span>
@@ -864,14 +864,14 @@ export const SessionView: React.FC<SessionViewProps> = ({
                               e.stopPropagation();
                               handleStartQuizForSession(s, sQuiz);
                             }}
-                            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded bg-[#FAF7F0] dark:bg-[#001722] text-[#123D32] dark:text-[#CEFEF1] border border-[#171717] dark:border-[#4CA7A1] text-[11px] font-bold hover:bg-[#1F5F63] transition cursor-pointer"
+                            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg neo:rounded bg-[#FAF7F0] text-[#013E37] border border-[#E6DEC8] hover:bg-[#FFEFB3]/70 neo:bg-[#FAF7F0] neo:text-[#123D32] neo:border-[#171717] text-[11px] font-bold neo:hover:bg-[#1F5F63] neo:hover:text-white transition cursor-pointer"
                             title={`Nilai kuis antum (${quizStatus.bestScore}%) belum memenuhi batas kelulusan (${quizStatus.passingScore}%). Klik untuk mengulang kuis.`}
                           >
                             <span className="flex items-center gap-1.5 truncate">
-                              <RotateCcw className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1] shrink-0" />
+                              <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                               <span className="truncate">Ulangi Kuis ({quizStatus.bestScore}%)</span>
                             </span>
-                            <span className="text-[10px] underline font-extrabold shrink-0 ml-1 text-[#4CA7A1]">Kerjakan Lagi</span>
+                            <span className="text-[10px] underline font-extrabold shrink-0 ml-1 text-[#123D32] neo:text-[#4CA7A1]">Kerjakan Lagi</span>
                           </button>
                         ) : (
                           <button
@@ -880,11 +880,11 @@ export const SessionView: React.FC<SessionViewProps> = ({
                               e.stopPropagation();
                               handleStartQuizForSession(s, sQuiz);
                             }}
-                            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded bg-[#FAF7F0] dark:bg-[#001722] text-[#123D32] dark:text-[#CEFEF1] border border-[#171717] dark:border-[#4CA7A1] text-[11px] font-bold hover:bg-[#4CA7A1] hover:text-[#001722] transition cursor-pointer"
+                            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg neo:rounded bg-[#FAF7F0] text-[#013E37] border border-[#E6DEC8] hover:bg-[#013E37] hover:text-white neo:bg-[#FAF7F0] neo:text-[#123D32] neo:border-[#171717] text-[11px] font-bold neo:hover:bg-[#4CA7A1] neo:hover:text-[#001722] transition cursor-pointer"
                             title={`Kerjakan kuis evaluasi pemahaman untuk sesi ${s.title}`}
                           >
                             <span className="flex items-center gap-1.5 truncate">
-                              <HelpCircle className="w-3.5 h-3.5 text-[#123D32] dark:text-[#4CA7A1] shrink-0" />
+                              <HelpCircle className="w-3.5 h-3.5 shrink-0" />
                               <span className="truncate">Kerjakan Kuis</span>
                             </span>
                             <ChevronRight className="w-3.5 h-3.5 opacity-80 shrink-0 ml-1" />

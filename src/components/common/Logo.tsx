@@ -157,18 +157,18 @@ export const LogoFull: React.FC<LogoFullProps> = ({
       onClick={onClick}
       className={`inline-flex items-center gap-3 select-none ${onClick ? 'cursor-pointer group' : ''}`}
     >
-      <div className="relative flex items-center justify-center rounded-md border-2 border-[#292D2B] dark:border-[#34465D] shadow-[2px_2px_0px_#292D2B] dark:shadow-[2px_2px_0px_#D6AD52] bg-[#123D32] dark:bg-[#16263D] transition-transform duration-150 group-hover:-translate-y-0.5">
+      <div className="relative flex items-center justify-center rounded-xl neo:rounded-md border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] shadow-xs neo:shadow-[2px_2px_0px_#292D2B] bg-[#013E37] neo:bg-[#123D32] transition-transform duration-150 group-hover:-translate-y-0.5">
         <LogoSymbol className={`${iconSizes[size]}`} />
       </div>
 
       <div className="flex flex-col text-left shrink-0 whitespace-nowrap">
         <span
-          className={`font-serif-brand font-extrabold tracking-tight leading-none text-[#123D32] dark:text-[#F1F4F8] transition-colors whitespace-nowrap ${titleSizes[size]}`}
+          className={`font-serif-brand font-bold neo:font-extrabold tracking-tight leading-none text-[#013E37] neo:text-[#123D32] transition-colors whitespace-nowrap ${titleSizes[size]}`}
         >
           Dars <span className="font-normal italic text-[#D6AD52]">with</span> Osama
         </span>
         {showTagline && (
-          <span className="text-[10px] font-sans font-extrabold tracking-[0.2em] uppercase text-[#626A66] dark:text-[#D6AD52] mt-1 whitespace-nowrap">
+          <span className="text-[10px] font-sans font-bold neo:font-extrabold tracking-[0.2em] uppercase text-[#5C6358] neo:text-[#626A66] mt-1 whitespace-nowrap">
             ILMU • KAJIAN • KITAB
           </span>
         )}

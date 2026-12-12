@@ -53,8 +53,8 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
   if (authLoading) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-4">
-        <div className="w-10 h-10 border-3 border-[#06251D] dark:border-[#D9AC45] border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-sm text-[#171717] dark:text-[#F8F3E8] font-bold">Memeriksa status akun siswa...</p>
+        <div className="w-10 h-10 border-3 border-[#013E37] neo:border-[#06251D] border-t-transparent rounded-full animate-spin mx-auto" />
+        <p className="text-sm text-[#182C25] neo:text-[#171717] font-bold">Memeriksa status akun siswa...</p>
       </div>
     );
   }
@@ -62,14 +62,14 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
   if (!user) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center space-y-6 animate-fade-in-up">
-        <div className="w-16 h-16 mx-auto rounded-lg bg-[#D9AC45] border-2 border-[#171717] shadow-[4px_4px_0px_#171717] flex items-center justify-center text-[#171717]">
+        <div className="w-16 h-16 mx-auto rounded-xl neo:rounded-lg bg-[#FFEFB3]/70 text-[#013E37] border border-[#D6AD52]/50 shadow-sm neo:bg-[#D9AC45] neo:border-2 neo:border-[#171717] neo:shadow-[4px_4px_0px_#171717] flex items-center justify-center neo:text-[#171717]">
           <GraduationCap className="w-8 h-8" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#171717] dark:text-[#F8F3E8] font-serif-brand">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#013E37] neo:text-[#171717] font-serif-brand">
             Dashboard Pembelajaran Dars with Osama
           </h2>
-          <p className="text-[#171717]/80 dark:text-[#F8F3E8]/80 text-sm max-w-lg mx-auto leading-relaxed">
+          <p className="text-[#5C6358] neo:text-[#171717]/80 text-sm max-w-lg mx-auto leading-relaxed">
             Silakan masuk ke akun Dars with Osama untuk mulai belajar, melihat riwayat kemajuan materi, catatan evaluasi kuis, dan sertifikat kelulusan Anda.
           </p>
         </div>
@@ -105,7 +105,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
       {isAdmin && (
         <div
           data-aos="fade-up"
-          className="p-3.5 rounded-lg bg-[#4CA7A1] text-[#001722] border-2 border-[#171717] shadow-[3px_3px_0px_#171717] text-xs font-bold"
+          className="p-3.5 rounded-xl neo:rounded-lg bg-[#FFEFB3]/65 text-[#013E37] border border-[#D6AD52]/60 shadow-xs neo:bg-[#4CA7A1] neo:text-[#001722] neo:border-2 neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717] text-xs font-bold"
         >
           <strong>Mode Pratinjau Admin:</strong> Halaman ini menampilkan riwayat akun Anda sendiri. Aktivitas pengerjaan kuis admin ditandai terpisah dan tidak masuk ke statistik nilai maupun progres pembelajaran santri.
         </div>
@@ -113,18 +113,18 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
       {/* Welcome Banner */}
       <div
         data-aos="fade-up"
-        className="nb-card bg-white dark:bg-[#16263D] text-[#292D2B] dark:text-[#F1F4F8] border-2 border-[#292D2B] dark:border-[#D6AD52] p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-[4px_4px_0px_#292D2B] dark:shadow-[4px_4px_0px_#000000]"
+        className="nb-card bg-[#FFFDF7] text-[#182C25] border border-[#E6DEC8] neo:text-[#292D2B] neo:border-2 neo:border-[#292D2B] p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-[var(--dars-shadow)] neo:shadow-[4px_4px_0px_#292D2B]"
       >
         <div className="space-y-2">
-          <div className="nb-badge bg-[#D6AD52] text-[#292D2B]">
+          <div className="nb-badge bg-[#FFEFB3]/80 text-[#013E37] border-[#D6AD52]/50 neo:bg-[#D6AD52] neo:text-[#292D2B]">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Dashboard Penuntut Ilmu Syar'i</span>
           </div>
-          <h1 className="dars-page-title font-extrabold text-[#292D2B] dark:text-[#F1F4F8] font-serif-brand flex flex-wrap items-center gap-2.5">
+          <h1 className="dars-page-title font-extrabold text-[#013E37] neo:text-[#292D2B] font-serif-brand flex flex-wrap items-center gap-2.5">
             <span>Ahlan wa Sahlan, {userProfile?.displayName || user.email?.split('@')[0]}</span>
-            {userProfile?.kunyah && <span className="text-[#123D32] dark:text-[#D6AD52] font-amiri text-lg sm:text-xl">({userProfile.kunyah})</span>}
+            {userProfile?.kunyah && <span className="text-[#123D32] neo:text-[#123D32] font-amiri text-lg sm:text-xl">({userProfile.kunyah})</span>}
           </h1>
-          <p className="text-xs sm:text-[13px] text-[#626A66] dark:text-[#B4C0D0] max-w-xl">
+          <p className="text-xs sm:text-[13px] text-[#5C6358] neo:text-[#626A66] max-w-xl">
             Lanjutkan sesi pembelajaran Anda dan pantau kemajuan pemahaman syarah matan secara mandiri.
           </p>
           <div className="pt-1.5 flex flex-wrap items-center gap-2">
@@ -140,7 +140,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
               onClick={() => setNotifModalOpen(true)}
               className="nb-btn nb-btn-secondary px-3.5 py-2 text-xs flex items-center gap-1.5"
             >
-              <Bell className="w-3.5 h-3.5 text-[#123D32] dark:text-[#D6AD52]" />
+              <Bell className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" />
               <span>Preferensi Notifikasi Email</span>
             </button>
           </div>
@@ -148,21 +148,21 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
 
         {/* Quick Stats Counters */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
-          <div className="bg-[#EFE5D2] dark:bg-[#243A56] border-2 border-[#292D2B] dark:border-[#D6AD52] p-3 rounded-md text-center shadow-[2px_2px_0px_#292D2B]">
-            <p className="text-lg sm:text-xl font-extrabold text-[#123D32] dark:text-[#D6AD52]">{enrollments.length}</p>
-            <p className="text-[11px] font-bold text-[#292D2B] dark:text-[#F1F4F8] mt-0.5">Kursus Diikuti</p>
+          <div className="bg-[#FAF7F0] border border-[#E6DEC8] neo:bg-[#EFE5D2] neo:border-2 neo:border-[#292D2B] p-3 rounded-xl neo:rounded-md text-center neo:shadow-[2px_2px_0px_#292D2B]">
+            <p className="text-lg sm:text-xl font-extrabold text-[#013E37] neo:text-[#123D32]">{enrollments.length}</p>
+            <p className="text-[11px] font-bold text-[#5C6358] neo:text-[#292D2B] mt-0.5">Kursus Diikuti</p>
           </div>
-          <div className="bg-[#EFE5D2] dark:bg-[#243A56] border-2 border-[#292D2B] dark:border-[#D6AD52] p-3 rounded-md text-center shadow-[2px_2px_0px_#292D2B]">
-            <p className="text-lg sm:text-xl font-extrabold text-[#123D32] dark:text-[#D6AD52]">{totalSessionsDone}</p>
-            <p className="text-[11px] font-bold text-[#292D2B] dark:text-[#F1F4F8] mt-0.5">Sesi Tuntas</p>
+          <div className="bg-[#FAF7F0] border border-[#E6DEC8] neo:bg-[#EFE5D2] neo:border-2 neo:border-[#292D2B] p-3 rounded-xl neo:rounded-md text-center neo:shadow-[2px_2px_0px_#292D2B]">
+            <p className="text-lg sm:text-xl font-extrabold text-[#013E37] neo:text-[#123D32]">{totalSessionsDone}</p>
+            <p className="text-[11px] font-bold text-[#5C6358] neo:text-[#292D2B] mt-0.5">Sesi Tuntas</p>
           </div>
-          <div className="bg-[#EFE5D2] dark:bg-[#243A56] border-2 border-[#292D2B] dark:border-[#D6AD52] p-3 rounded-md text-center shadow-[2px_2px_0px_#292D2B]">
-            <p className="text-lg sm:text-xl font-extrabold text-[#123D32] dark:text-[#D6AD52]">{averageQuizScore}%</p>
-            <p className="text-[11px] font-bold text-[#292D2B] dark:text-[#F1F4F8] mt-0.5">Rerata Nilai</p>
+          <div className="bg-[#FAF7F0] border border-[#E6DEC8] neo:bg-[#EFE5D2] neo:border-2 neo:border-[#292D2B] p-3 rounded-xl neo:rounded-md text-center neo:shadow-[2px_2px_0px_#292D2B]">
+            <p className="text-lg sm:text-xl font-extrabold text-[#013E37] neo:text-[#123D32]">{averageQuizScore}%</p>
+            <p className="text-[11px] font-bold text-[#5C6358] neo:text-[#292D2B] mt-0.5">Rerata Nilai</p>
           </div>
-          <div className="bg-[#EFE5D2] dark:bg-[#243A56] border-2 border-[#292D2B] dark:border-[#D6AD52] p-3 rounded-md text-center shadow-[2px_2px_0px_#292D2B]">
-            <p className="text-lg sm:text-xl font-extrabold text-[#123D32] dark:text-[#D6AD52]">{completedCourses.length}</p>
-            <p className="text-[11px] font-bold text-[#292D2B] dark:text-[#F1F4F8] mt-0.5">Kursus Selesai</p>
+          <div className="bg-[#FAF7F0] border border-[#E6DEC8] neo:bg-[#EFE5D2] neo:border-2 neo:border-[#292D2B] p-3 rounded-xl neo:rounded-md text-center neo:shadow-[2px_2px_0px_#292D2B]">
+            <p className="text-lg sm:text-xl font-extrabold text-[#013E37] neo:text-[#123D32]">{completedCourses.length}</p>
+            <p className="text-[11px] font-bold text-[#5C6358] neo:text-[#292D2B] mt-0.5">Kursus Selesai</p>
           </div>
         </div>
       </div>
@@ -171,11 +171,11 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
       <div className="space-y-4">
         <div data-aos="fade-up" className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-0.5">
-            <h2 className="dars-section-title font-extrabold text-[#292D2B] dark:text-[#F1F4F8] font-serif-brand flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-[#123D32] dark:text-[#D6AD52]" />
+            <h2 className="dars-section-title font-extrabold text-[#013E37] neo:text-[#292D2B] font-serif-brand flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-[#013E37] neo:text-[#123D32]" />
               <span>Kursus yang Sedang Diikuti ({enrollments.length})</span>
             </h2>
-            <p className="text-xs sm:text-[13px] text-[#626A66] dark:text-[#B4C0D0]">
+            <p className="text-xs sm:text-[13px] text-[#5C6358] neo:text-[#626A66]">
               Pilih kursus untuk melanjutkan sesi terakhir yang Anda pelajari.
             </p>
           </div>
@@ -200,47 +200,47 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                   key={enr.id}
                   data-aos="fade-up"
                   data-aos-delay={getAosDelay(idx, 4)}
-                  className="nb-card nb-card-interactive p-4 flex flex-col justify-between space-y-3.5 bg-white dark:bg-[#243A56] group"
+                  className="nb-card nb-card-interactive p-4 flex flex-col justify-between space-y-3.5 bg-[#FFFDF7] group"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className={`nb-badge ${enr.isCompleted ? 'bg-[#D6AD52] text-[#292D2B]' : 'bg-[#123D32] text-white dark:bg-[#16263D] dark:text-[#D6AD52]'}`}>
+                      <span className={`nb-badge ${enr.isCompleted ? 'bg-[#FFEFB3] text-[#013E37] border-[#D6AD52]/60 neo:bg-[#D6AD52] neo:text-[#292D2B]' : 'bg-[#0F3D3A] text-[#FFEFB3] neo:bg-[#123D32]'}`}>
                         {enr.isCompleted ? 'Tuntas 100%' : 'Sedang Dipelajari'}
                       </span>
                     </div>
 
                     <div>
-                      <h3 className="font-extrabold text-base text-[#292D2B] dark:text-[#F1F4F8] group-hover:text-[#123D32] dark:group-hover:text-[#D6AD52] transition-colors line-clamp-1">
+                      <h3 className="font-extrabold text-base text-[#182C25] group-hover:text-[#013E37] neo:text-[#292D2B] neo:group-hover:text-[#123D32] transition-colors line-clamp-1">
                         {course.title}
                       </h3>
                       {course.titleAr && (
-                        <p className="font-amiri text-lg font-bold text-[#123D32] dark:text-[#D6AD52] line-clamp-1 mt-0.5" dir="rtl">
+                        <p className="font-amiri text-lg font-bold text-[#123D32] neo:text-[#123D32] line-clamp-1 mt-0.5" dir="rtl">
                           {course.titleAr}
                         </p>
                       )}
-                      <p className="text-xs text-[#626A66] dark:text-[#B4C0D0] mt-1 line-clamp-1 font-semibold">
+                      <p className="text-xs text-[#5C6358] neo:text-[#626A66] mt-1 line-clamp-1 font-semibold">
                         Pensyarah: {course.instructor}
                       </p>
                     </div>
 
                     {/* Progress details */}
                     <div className="space-y-1.5 pt-2">
-                      <div className="flex items-center justify-between text-xs font-bold text-[#292D2B] dark:text-[#F1F4F8]">
+                      <div className="flex items-center justify-between text-xs font-bold text-[#182C25] neo:text-[#292D2B]">
                         <span>Progres Penyelesaian</span>
-                        <span className="text-[#123D32] dark:text-[#D6AD52]">{enr.progressPercent}%</span>
+                        <span className="text-[#013E37] neo:text-[#123D32]">{enr.progressPercent}%</span>
                       </div>
-                      <div className="w-full h-2.5 bg-[#EFE5D2] dark:bg-[#16263D] rounded-sm border border-[#292D2B] overflow-hidden">
+                      <div className="w-full h-2.5 bg-[#FAF7F0] neo:bg-[#EFE5D2] rounded-full neo:rounded-sm border border-[#E6DEC8] neo:border-[#292D2B] overflow-hidden">
                         <div
-                          className="h-full bg-[#D6AD52] transition-all duration-700 ease-out"
+                          className="h-full bg-[#013E37] neo:bg-[#D6AD52] transition-all duration-700 ease-out"
                           style={{ width: `${enr.progressPercent}%` }}
                         />
                       </div>
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t-2 border-[#292D2B]/15 dark:border-[#D6AD52]/30 flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-[#292D2B] dark:text-[#F1F4F8] flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#123D32] dark:text-[#D6AD52]" />
+                  <div className="pt-3 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#292D2B]/15 flex items-center justify-between">
+                    <span className="text-[11px] font-bold text-[#5C6358] neo:text-[#292D2B] flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#013E37] neo:text-[#123D32]" />
                       <span>{enr.completedSessionIds?.length || 0} Sesi Selesai</span>
                     </span>
 
@@ -248,7 +248,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                       onClick={() => onSelectCourse(course)}
                       className="nb-btn nb-btn-primary px-4 py-2 text-xs"
                     >
-                      <PlayCircle className="w-4 h-4 text-[#D6AD52]" />
+                      <PlayCircle className="w-4 h-4 text-[#FFEFB3] neo:text-[#D6AD52]" />
                       <span>Lanjutkan</span>
                     </button>
                   </div>
@@ -257,10 +257,10 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
             })}
           </div>
         ) : (
-          <div className="nb-card p-8 text-center space-y-4 bg-white dark:bg-[#243A56]">
-            <BookOpen className="w-12 h-12 text-[#123D32] dark:text-[#D6AD52] mx-auto" />
-            <h4 className="text-base font-extrabold text-[#292D2B] dark:text-[#F1F4F8]">Belum Ada Kursus yang Diikuti</h4>
-            <p className="text-xs text-[#626A66] dark:text-[#B4C0D0] max-w-sm mx-auto">
+          <div className="nb-card p-8 text-center space-y-4 bg-[#FFFDF7]">
+            <BookOpen className="w-12 h-12 text-[#013E37] neo:text-[#123D32] mx-auto" />
+            <h4 className="text-base font-extrabold text-[#182C25] neo:text-[#292D2B]">Belum Ada Kursus yang Diikuti</h4>
+            <p className="text-xs text-[#5C6358] neo:text-[#626A66] max-w-sm mx-auto">
               Jelajahi kurikulum ilmu syar'i kami dan daftarkan diri pada kajian yang ingin Anda pelajari.
             </p>
             <button
@@ -276,20 +276,20 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
       {/* Quiz Scores & History Table */}
       <div className="space-y-4 pt-2">
         <div data-aos="fade-up" className="space-y-0.5">
-          <h2 className="dars-section-title font-extrabold text-[#292D2B] dark:text-[#F1F4F8] font-serif-brand flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-[#123D32] dark:text-[#D6AD52]" />
+          <h2 className="dars-section-title font-extrabold text-[#013E37] neo:text-[#292D2B] font-serif-brand flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-[#013E37] neo:text-[#123D32]" />
             <span>Riwayat Ujian & Nilai Kuis ({attempts.length})</span>
           </h2>
-          <p className="text-xs sm:text-[13px] text-[#626A66] dark:text-[#B4C0D0]">
+          <p className="text-xs sm:text-[13px] text-[#5C6358] neo:text-[#626A66]">
             Catatan pengerjaan kuis evaluasi pemahaman yang tersimpan permanen di akun Anda.
           </p>
         </div>
 
         {attempts.length > 0 ? (
-          <div data-aos="fade-up" className="nb-card overflow-hidden bg-white dark:bg-[#243A56]">
+          <div data-aos="fade-up" className="nb-card overflow-hidden bg-[#FFFDF7]">
             <div className="overflow-x-auto w-full">
               <table className="w-full min-w-[550px] text-left text-xs sm:text-sm">
-                <thead className="bg-[#EFE5D2] dark:bg-[#16263D] text-[#292D2B] dark:text-[#D6AD52] uppercase text-[11px] font-extrabold border-b-2 border-[#292D2B]">
+                <thead className="bg-[#FAF7F0] text-[#013E37] border-b border-[#E6DEC8] neo:bg-[#EFE5D2] neo:text-[#292D2B] uppercase text-[11px] font-extrabold neo:border-b-2 neo:border-[#292D2B]">
                   <tr>
                     <th className="px-5 py-3.5 whitespace-nowrap">Kursus & ID Kuis</th>
                     <th className="px-5 py-3.5 whitespace-nowrap">Tanggal</th>
@@ -299,21 +299,21 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                     <th className="px-5 py-3.5 text-center whitespace-nowrap">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y-2 divide-[#292D2B]/15 dark:divide-[#D6AD52]/25 text-[#292D2B] dark:text-[#F1F4F8]">
+                <tbody className="divide-y divide-[#E6DEC8] neo:divide-y-2 neo:divide-[#292D2B]/15 text-[#182C25] neo:text-[#292D2B]">
                   {attempts.map((att) => {
                     const course = courseMap.get(att.courseId);
                     return (
-                      <tr key={att.id} className="hover:bg-[#EFE5D2] dark:hover:bg-[#16263D]/60 transition">
+                      <tr key={att.id} className="hover:bg-[#FAF7F0] neo:hover:bg-[#EFE5D2] transition">
                         <td className="px-5 py-4 min-w-[180px]">
-                          <p className="font-extrabold text-[#292D2B] dark:text-[#F1F4F8] break-words">
+                          <p className="font-extrabold text-[#182C25] neo:text-[#292D2B] break-words">
                             {course?.title || att.courseId}
                             {(att.isAdminAttempt || att.submitterRole === 'admin') && (
-                              <span className="ml-2 inline-block px-1.5 py-0.5 text-[10px] rounded bg-[#D6AD52] text-[#171717] border border-[#171717]">
+                              <span className="ml-2 inline-block px-1.5 py-0.5 text-[10px] rounded bg-[#FFEFB3] text-[#013E37] border border-[#D6AD52]/60 neo:bg-[#D6AD52] neo:text-[#171717] neo:border-[#171717]">
                                 Admin
                               </span>
                             )}
                           </p>
-                          <p className="text-[11px] text-[#626A66] dark:text-[#B4C0D0] font-mono break-all">Kuis: {att.quizId}</p>
+                          <p className="text-[11px] text-[#5C6358] neo:text-[#626A66] font-mono break-all">Kuis: {att.quizId}</p>
                         </td>
                         <td className="px-5 py-4 font-medium whitespace-nowrap">
                           {new Date(att.submittedAt).toLocaleDateString('id-ID', {
@@ -329,14 +329,14 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                           {att.totalPoints} / {att.maxPoints}
                         </td>
                         <td className="px-5 py-4 text-center font-extrabold">
-                          <span className={att.passed ? 'text-[#123D32] dark:text-[#D6AD52]' : 'text-[#F04438]'}>
+                          <span className={att.passed ? 'text-[#013E37] neo:text-[#123D32]' : 'text-[#F04438]'}>
                             {att.score}%
                           </span>
                         </td>
                         <td className="px-5 py-4 text-center">
                           <span className={`nb-badge ${
                             att.passed
-                              ? 'bg-[#123D32] text-white dark:bg-[#D6AD52] dark:text-[#292D2B]'
+                              ? 'bg-[#013E37] text-[#FFEFB3] neo:bg-[#123D32]'
                               : 'bg-[#F04438] text-white'
                           }`}>
                             {att.passed ? 'Lulus' : 'Belum Lulus'}
@@ -350,7 +350,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
             </div>
           </div>
         ) : (
-          <div className="nb-card p-6 text-center text-[#626A66] dark:text-[#B4C0D0] text-xs bg-white dark:bg-[#243A56]">
+          <div className="nb-card p-6 text-center text-[#5C6358] neo:text-[#626A66] text-xs bg-[#FFFDF7]">
             Belum ada riwayat pengerjaan kuis. Kuis dapat dikerjakan setelah menyimak sesi pembelajaran.
           </div>
         )}

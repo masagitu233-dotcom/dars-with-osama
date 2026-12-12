@@ -152,8 +152,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
   if (authLoading || checkingLock) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-4">
-        <div className="w-10 h-10 border-3 border-[#123D32] dark:border-[#4CA7A1] border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-sm text-[#171717] dark:text-[#CEFEF1] font-bold">Memeriksa status dan urutan kuis...</p>
+        <div className="w-10 h-10 border-3 border-[#013E37] neo:border-[#123D32] border-t-transparent rounded-full animate-spin mx-auto" />
+        <p className="text-sm text-[#182C25] neo:text-[#171717] font-bold">Memeriksa status dan urutan kuis...</p>
       </div>
     );
   }
@@ -161,15 +161,15 @@ export const QuizView: React.FC<QuizViewProps> = ({
   if (!user) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center space-y-6 animate-fade-in-up">
-        <div className="w-16 h-16 mx-auto rounded-lg bg-[#D6AD52] border-2 border-[#292D2B] shadow-[4px_4px_0px_#292D2B] flex items-center justify-center text-[#123D32]">
+        <div className="w-16 h-16 mx-auto rounded-xl neo:rounded-lg bg-[#FFEFB3]/70 text-[#013E37] border border-[#D6AD52]/60 shadow-sm neo:bg-[#D6AD52] neo:border-2 neo:border-[#292D2B] neo:shadow-[4px_4px_0px_#292D2B] flex items-center justify-center neo:text-[#123D32]">
           <Lock className="w-8 h-8" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#292D2B] dark:text-[#F1F4F8] font-serif-brand">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#013E37] neo:text-[#292D2B] font-serif-brand">
             Akses Kuis Evaluasi Terbatas
           </h2>
-          <p className="text-[#626A66] dark:text-[#B4C0D0] text-sm max-w-lg mx-auto leading-relaxed">
-            Silakan masuk ke akun Dars with Osama untuk mulai belajar, mengerjakan kuis evaluasi <strong className="text-[#123D32] dark:text-[#D6AD52]">{quiz.title}</strong>, dan menyimpan nilai kelulusan Anda.
+          <p className="text-[#5C6358] neo:text-[#626A66] text-sm max-w-lg mx-auto leading-relaxed">
+            Silakan masuk ke akun Dars with Osama untuk mulai belajar, mengerjakan kuis evaluasi <strong className="text-[#013E37] neo:text-[#123D32]">{quiz.title}</strong>, dan menyimpan nilai kelulusan Anda.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
@@ -193,16 +193,16 @@ export const QuizView: React.FC<QuizViewProps> = ({
   if (!isAdmin && blockingInfo?.hasBlockingQuiz && blockingInfo.blockingSession) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center space-y-6 animate-fade-in-up">
-        <div className="w-16 h-16 mx-auto rounded-lg bg-[#FAF7F0] dark:bg-[#001722] border-2 border-[#171717] dark:border-[#4CA7A1] shadow-[4px_4px_0px_#171717] dark:shadow-[4px_4px_0px_#001722] flex items-center justify-center text-[#123D32] dark:text-[#CEFEF1]">
+        <div className="w-16 h-16 mx-auto rounded-xl neo:rounded-lg bg-[#FFEFB3]/70 text-[#013E37] border border-[#D6AD52]/60 shadow-sm neo:bg-[#FAF7F0] neo:border-2 neo:border-[#171717] neo:shadow-[4px_4px_0px_#171717] flex items-center justify-center neo:text-[#123D32]">
           <Lock className="w-8 h-8" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#171717] dark:text-[#CEFEF1] font-serif-brand">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#013E37] neo:text-[#171717] font-serif-brand">
             Akses Kuis Terkunci
           </h2>
-          <p className="text-[#525855] dark:text-[#A6D6C9] text-sm max-w-lg mx-auto leading-relaxed">
+          <p className="text-[#5C6358] neo:text-[#525855] text-sm max-w-lg mx-auto leading-relaxed">
             Anda belum menyelesaikan atau belum lulus kuis pada sesi sebelumnya (
-            <strong className="text-[#171717] dark:text-[#CEFEF1]">
+            <strong className="text-[#182C25] neo:text-[#171717]">
               {blockingInfo.blockingSession.title}
             </strong>
             ). Silakan selesaikan kuis sesi tersebut terlebih dahulu untuk dapat mengerjakan kuis ini.
@@ -331,12 +331,12 @@ export const QuizView: React.FC<QuizViewProps> = ({
   return (
     <div className="max-w-3xl mx-auto px-3.5 sm:px-6 py-5 sm:py-6 space-y-4 sm:space-y-5">
       {/* Top Header */}
-      <div data-aos="fade-up" className="flex items-center justify-between pb-3.5 border-b-2 border-[#171717]">
+      <div data-aos="fade-up" className="flex items-center justify-between pb-3.5 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717]">
         <button
           onClick={onBackToSession}
-          className="nb-btn border-2 border-[#F5DABF] text-[#F5DABF] bg-transparent hover:bg-[#F5DABF] hover:text-[#0F3D3A] px-3.5 py-2 text-xs flex items-center gap-2 font-bold cursor-pointer transition shadow-[3px_3px_0px_#171717]"
+          className="nb-btn border border-[#E6DEC8] text-[#013E37] bg-[#FFFDF7] hover:bg-[#FFEFB3]/60 neo:border-2 neo:border-[#F5DABF] neo:text-[#F5DABF] neo:bg-transparent neo:hover:bg-[#F5DABF] neo:hover:text-[#0F3D3A] px-3.5 py-2 text-xs flex items-center gap-2 font-bold cursor-pointer transition shadow-xs neo:shadow-[3px_3px_0px_#171717]"
         >
-          <ArrowLeft className="w-4 h-4 text-[#F5DABF]" />
+          <ArrowLeft className="w-4 h-4 text-[#013E37] neo:text-[#F5DABF]" />
           <span>Kembali ke Sesi Belajar</span>
         </button>
 
@@ -345,7 +345,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
           <div className={`nb-badge px-3 py-1.5 text-xs font-mono ${
             timeLeft < 60
               ? 'bg-[#F04438] text-white animate-pulse'
-              : 'bg-[#D6AD52] text-[#123D32]'
+              : 'bg-[#FFEFB3]/80 text-[#013E37] border-[#D6AD52]/60 neo:bg-[#D6AD52] neo:text-[#123D32]'
           }`}>
             <Clock className="w-4 h-4" />
             <span>Sisa Waktu: {formatTime(timeLeft)}</span>
@@ -357,9 +357,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
       {isAdmin && (
         <div
           data-aos="fade-up"
-          className="p-3 rounded-lg bg-[#4CA7A1] text-[#001722] border-2 border-[#171717] shadow-[3px_3px_0px_#171717] flex items-start gap-2.5 text-xs font-bold"
+          className="p-3 rounded-xl neo:rounded-lg bg-[#FFEFB3]/60 text-[#013E37] border border-[#D6AD52]/60 shadow-xs neo:bg-[#4CA7A1] neo:text-[#001722] neo:border-2 neo:border-[#171717] neo:shadow-[3px_3px_0px_#171717] flex items-start gap-2.5 text-xs font-bold"
         >
-          <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[#001722]" />
+          <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[#013E37] neo:text-[#001722]" />
           <div>
             <span className="font-extrabold uppercase tracking-wide">Mode Akses Admin Aktif:</span>{' '}
             <span>
@@ -373,14 +373,14 @@ export const QuizView: React.FC<QuizViewProps> = ({
       {submitted && scoreResult ? (
         <div
           data-aos="fade-up"
-          className="nb-card p-5 sm:p-7 space-y-6 bg-[#FFF5E9] text-[#0F3D3A] border-2 border-[#171717] shadow-[5px_5px_0px_#171717]"
+          className="nb-card p-5 sm:p-7 space-y-6 bg-[#FFFDF7] text-[#182C25] border border-[#E6DEC8] shadow-[var(--dars-shadow)] neo:bg-[#FFF5E9] neo:text-[#0F3D3A] neo:border-2 neo:border-[#171717] neo:shadow-[5px_5px_0px_#171717]"
         >
           {/* Result Card */}
           <div className="text-center space-y-4">
-            <div className={`w-20 h-20 rounded-lg mx-auto flex items-center justify-center text-3xl border-2 border-[#292D2B] dark:border-[#34465D] shadow-[4px_4px_0px_#292D2B] dark:shadow-[4px_4px_0px_#101B2D] ${
+            <div className={`w-20 h-20 rounded-xl neo:rounded-lg mx-auto flex items-center justify-center text-3xl border neo:border-2 shadow-sm neo:shadow-[4px_4px_0px_#292D2B] ${
               scoreResult.passed
-                ? 'bg-[#D6AD52] text-[#123D32]'
-                : 'bg-[#F04438] text-white'
+                ? 'bg-[#FFEFB3]/80 text-[#013E37] border-[#D6AD52] neo:bg-[#D6AD52] neo:text-[#123D32] neo:border-[#292D2B]'
+                : 'bg-[#F04438] text-white border-[#F04438] neo:border-[#292D2B]'
             }`}>
               {scoreResult.passed ? <Award className="w-10 h-10" /> : <XCircle className="w-10 h-10" />}
             </div>
@@ -388,17 +388,17 @@ export const QuizView: React.FC<QuizViewProps> = ({
             <div className="space-y-1.5">
               <span className={`nb-badge ${
                 scoreResult.passed
-                  ? 'bg-[#123D32] text-[#D6AD52]'
+                  ? 'bg-[#013E37] text-white neo:bg-[#123D32] neo:text-[#D6AD52]'
                   : 'bg-[#F04438] text-white'
               }`}>
                 {scoreResult.passed ? 'Lulus Evaluasi' : 'Belum Memenuhi Batas Kelulusan'}
               </span>
 
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#292D2B] dark:text-[#F1F4F8] font-serif-brand pt-1">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#013E37] neo:text-[#292D2B] font-serif-brand pt-1">
                 Nilai Anda: {scoreResult.score}%
               </h2>
 
-              <p className="text-xs sm:text-sm text-[#626A66] dark:text-[#B4C0D0] font-medium">
+              <p className="text-xs sm:text-sm text-[#5C6358] neo:text-[#626A66] font-medium">
                 Menjawab benar {scoreResult.correctCount} dari {scoreResult.totalCount} pertanyaan (Total Skor: {scoreResult.totalPoints}/{scoreResult.maxPoints} poin).
                 Batas kelulusan: {quiz.passingScore}%.
               </p>
@@ -406,13 +406,13 @@ export const QuizView: React.FC<QuizViewProps> = ({
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-4 border-t-2 border-[#292D2B]/20 dark:border-[#34465D]">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#292D2B]/20">
             {(isAdmin || !scoreResult.passed || quiz.maxAttempts === 0 || remainingAttempts > 0) && (
               <button
                 onClick={handleRetake}
                 className="nb-btn nb-btn-secondary px-5 py-3 text-sm"
               >
-                <RotateCcw className="w-4 h-4 text-[#123D32] dark:text-[#D6AD52]" />
+                <RotateCcw className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                 <span>
                   Ulangi Kuis {isAdmin ? '(Mode Admin)' : quiz.maxAttempts > 0 ? `(Sisa ${remainingAttempts}x)` : ''}
                 </span>
@@ -429,8 +429,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
           {/* Answer Review & Explanations (if allowed) */}
           {quiz.showAnswersAfterSubmit && (
-            <div className="space-y-4 pt-6 border-t-2 border-[#292D2B] dark:border-[#34465D]">
-              <h3 className="font-extrabold text-[#292D2B] dark:text-[#F1F4F8] text-lg font-serif-brand">
+            <div className="space-y-4 pt-6 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#292D2B]">
+              <h3 className="font-extrabold text-[#013E37] neo:text-[#292D2B] text-lg font-serif-brand">
                 Pembahasan dan Kunci Jawaban
               </h3>
               <div className="space-y-4">
@@ -441,27 +441,27 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   return (
                     <div
                       key={q.id}
-                      className={`p-5 rounded-lg border-2 border-[#292D2B] dark:border-[#34465D] text-left space-y-3 ${
+                      className={`p-5 rounded-xl neo:rounded-lg border neo:border-2 border-[#E6DEC8] neo:border-[#292D2B] text-left space-y-3 ${
                         isCorrect
-                          ? 'bg-[#FAF7F0] dark:bg-[#16263D]'
-                          : 'bg-rose-50 dark:bg-rose-950/30'
+                          ? 'bg-[#FAF7F0] neo:bg-[#FAF7F0]'
+                          : 'bg-rose-50'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="space-y-1">
-                          <span className="text-xs font-extrabold uppercase tracking-wider text-[#123D32] dark:text-[#D6AD52]">
+                          <span className="text-xs font-extrabold uppercase tracking-wider text-[#013E37] neo:text-[#123D32]">
                             Pertanyaan #{idx + 1}
                           </span>
-                          <h4 className="font-extrabold text-[#292D2B] dark:text-[#F1F4F8] text-sm sm:text-base">{q.questionText}</h4>
+                          <h4 className="font-extrabold text-[#182C25] neo:text-[#292D2B] text-sm sm:text-base">{q.questionText}</h4>
                           {q.questionTextAr && (
-                            <p className="font-amiri text-lg font-bold text-[#123D32] dark:text-[#D6AD52]" dir="rtl">
+                            <p className="font-amiri text-lg font-bold text-[#013E37] neo:text-[#123D32]" dir="rtl">
                               {q.questionTextAr}
                             </p>
                           )}
                         </div>
 
                         <span className={`nb-badge shrink-0 ${
-                          isCorrect ? 'bg-[#123D32] text-[#D6AD52]' : 'bg-[#F04438] text-white'
+                          isCorrect ? 'bg-[#013E37] text-white neo:bg-[#123D32] neo:text-[#D6AD52]' : 'bg-[#F04438] text-white'
                         }`}>
                           {isCorrect ? 'Benar (+ ' + q.points + ')' : 'Salah (0)'}
                         </span>
@@ -472,17 +472,17 @@ export const QuizView: React.FC<QuizViewProps> = ({
                           const isChosen = userAnswer === oIdx;
                           const isTarget = q.correctAnswerIndex === oIdx;
 
-                          let optClass = 'bg-white dark:bg-[#243A56] border-[#292D2B]/40 dark:border-[#34465D] text-[#292D2B] dark:text-[#F1F4F8]';
+                          let optClass = 'bg-[#FFFDF7] border-[#E6DEC8] text-[#182C25] neo:bg-white neo:border-[#292D2B]/40 neo:text-[#292D2B]';
                           if (isTarget) {
-                            optClass = 'bg-[#D6AD52]/25 dark:bg-[#D6AD52]/20 border-[#292D2B] dark:border-[#D6AD52] text-[#292D2B] dark:text-[#F1F4F8] font-extrabold';
+                            optClass = 'bg-[#FFEFB3]/70 border-[#013E37] text-[#013E37] neo:bg-[#D6AD52]/25 neo:border-[#292D2B] neo:text-[#292D2B] font-extrabold';
                           } else if (isChosen && !isTarget) {
                             optClass = 'bg-[#F04438]/15 border-[#F04438] text-[#F04438] font-bold line-through';
                           }
 
                           return (
-                            <div key={oIdx} className={`p-3 rounded-md border-2 flex items-center justify-between ${optClass}`}>
+                            <div key={oIdx} className={`p-3 rounded-lg neo:rounded-md border neo:border-2 flex items-center justify-between ${optClass}`}>
                               <span>{opt}</span>
-                              {isTarget && <CheckCircle2 className="w-4 h-4 text-[#123D32] dark:text-[#D6AD52] shrink-0" />}
+                              {isTarget && <CheckCircle2 className="w-4 h-4 text-[#013E37] neo:text-[#123D32] shrink-0" />}
                               {isChosen && !isTarget && <XCircle className="w-4 h-4 text-[#F04438] shrink-0" />}
                             </div>
                           );
@@ -490,8 +490,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
                       </div>
 
                       {q.explanation && (
-                        <div className="p-3 bg-white dark:bg-[#243A56] border-2 border-[#292D2B] dark:border-[#34465D] rounded-md text-xs text-[#292D2B] dark:text-[#F1F4F8]">
-                          <strong className="text-[#123D32] dark:text-[#D6AD52]">Pembahasan:</strong> {q.explanation}
+                        <div className="p-3 bg-[#FFFDF7] border border-[#E6DEC8] neo:bg-white neo:border-2 neo:border-[#292D2B] rounded-lg neo:rounded-md text-xs text-[#182C25] neo:text-[#292D2B]">
+                          <strong className="text-[#013E37] neo:text-[#123D32]">Pembahasan:</strong> {q.explanation}
                         </div>
                       )}
                     </div>
@@ -505,21 +505,21 @@ export const QuizView: React.FC<QuizViewProps> = ({
         /* Examination Interface (Taking the quiz) */
         <div
           data-aos="fade-up"
-          className="nb-card p-4 sm:p-6 space-y-5 bg-[#FFF5E9] text-[#0F3D3A] border-2 border-[#171717] shadow-[5px_5px_0px_#171717]"
+          className="nb-card p-4 sm:p-6 space-y-5 bg-[#FFFDF7] text-[#182C25] border border-[#E6DEC8] shadow-[var(--dars-shadow)] neo:bg-[#FFF5E9] neo:text-[#0F3D3A] neo:border-2 neo:border-[#171717] neo:shadow-[5px_5px_0px_#171717]"
         >
           {/* Header info */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 border-b-2 border-[#171717]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#171717]">
             <div>
-              <span className="text-[11px] text-[#0F3D3A] font-extrabold uppercase tracking-wider">
+              <span className="text-[11px] text-[#0F3D3A] neo:text-[#0F3D3A] font-extrabold uppercase tracking-wider">
                 {course.title}
               </span>
-              <h2 className="dars-section-title font-extrabold text-[#0F3D3A] font-serif-brand">
+              <h2 className="dars-section-title font-extrabold text-[#013E37] neo:text-[#0F3D3A] font-serif-brand">
                 {quiz.title}
               </h2>
             </div>
 
-            <div className="nb-badge bg-[#FAF7F0] dark:bg-[#243A56] text-[#292D2B] dark:text-[#F1F4F8]">
-              <HelpCircle className="w-4 h-4 text-[#123D32] dark:text-[#D6AD52]" />
+            <div className="nb-badge bg-[#FAF7F0] text-[#013E37] border-[#E6DEC8] neo:bg-[#FAF7F0] neo:text-[#292D2B]">
+              <HelpCircle className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
               <span>
                 {questions.length > 0
                   ? `Pertanyaan ${currentQuestionIndex + 1} dari ${questions.length}`
@@ -529,15 +529,15 @@ export const QuizView: React.FC<QuizViewProps> = ({
           </div>
 
           {/* Progress Bar of Questions */}
-          <div className="w-full bg-[#FAF7F0] dark:bg-[#243A56] h-2.5 rounded-sm border-2 border-[#292D2B] dark:border-[#34465D] overflow-hidden">
+          <div className="w-full bg-[#FAF7F0] neo:bg-[#FAF7F0] h-2.5 rounded-full neo:rounded-sm border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] overflow-hidden">
             <div
-              className="bg-[#D6AD52] h-full transition-all duration-300 ease-out"
+              className="bg-[#013E37] neo:bg-[#D6AD52] h-full transition-all duration-300 ease-out"
               style={{ width: `${questions.length > 0 ? ((currentQuestionIndex + 1) / questions.length) * 100 : 0}%` }}
             />
           </div>
 
           {questions.length === 0 && (
-            <div className="p-5 text-center rounded-md border-2 border-[#292D2B] bg-[#FAF7F0] text-sm font-bold text-[#292D2B]">
+            <div className="p-5 text-center rounded-xl neo:rounded-md border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] bg-[#FAF7F0] neo:bg-[#FAF7F0] text-sm font-bold text-[#182C25] neo:text-[#292D2B]">
               Kuis ini belum memiliki daftar pertanyaan. Silakan tambahkan soal melalui Dashboard Admin.
             </div>
           )}
@@ -546,16 +546,16 @@ export const QuizView: React.FC<QuizViewProps> = ({
           {currentQuestion && (
             <div key={currentQuestion.id} className="space-y-4 py-1">
               <div className="space-y-1.5">
-                <span className="nb-badge bg-[#123D32] text-[#D6AD52]">
+                <span className="nb-badge bg-[#FFEFB3]/70 text-[#013E37] border-[#D6AD52]/60 neo:bg-[#123D32] neo:text-[#D6AD52]">
                   Bobot: {currentQuestion.points || 10} Poin
                 </span>
 
-                <h3 className="text-base sm:text-lg font-extrabold text-[#292D2B] dark:text-[#F1F4F8] font-sans leading-snug pt-1">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#182C25] neo:text-[#292D2B] font-sans leading-snug pt-1">
                   {currentQuestion.questionText}
                 </h3>
 
                 {currentQuestion.questionTextAr && (
-                  <p className="font-amiri text-xl font-bold text-[#123D32] dark:text-[#D6AD52] leading-relaxed mt-1.5" dir="rtl">
+                  <p className="font-amiri text-xl font-bold text-[#013E37] neo:text-[#123D32] leading-relaxed mt-1.5" dir="rtl">
                     {currentQuestion.questionTextAr}
                   </p>
                 )}
@@ -570,17 +570,19 @@ export const QuizView: React.FC<QuizViewProps> = ({
                       key={optIdx}
                       type="button"
                       onClick={() => handleSelectOption(currentQuestion.id, optIdx)}
-                      className={`w-full text-left p-3 sm:p-3.5 rounded-md border-2 text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-between cursor-pointer ${
+                      className={`w-full text-left p-3 sm:p-3.5 rounded-xl neo:rounded-md border neo:border-2 text-xs sm:text-sm font-bold transition-all duration-150 flex items-center justify-between cursor-pointer ${
                         isSelected
-                          ? 'bg-[#D6AD52] border-[#292D2B] text-[#123D32] shadow-[3px_3px_0px_#292D2B] -translate-y-0.5'
-                          : 'bg-[#FAF7F0] dark:bg-[#243A56] hover:bg-[#D6AD52]/20 border-[#292D2B] dark:border-[#34465D] text-[#292D2B] dark:text-[#F1F4F8]'
+                          ? 'bg-[#FFEFB3]/70 border-[#013E37] text-[#013E37] shadow-xs neo:bg-[#D6AD52] neo:border-[#292D2B] neo:text-[#123D32] neo:shadow-[3px_3px_0px_#292D2B] -translate-y-0.5'
+                          : 'bg-[#FAF7F0] hover:bg-[#FFEFB3]/40 border-[#E6DEC8] text-[#182C25] neo:bg-[#FAF7F0] neo:hover:bg-[#D6AD52]/20 neo:border-[#292D2B] neo:text-[#292D2B]'
                       }`}
                     >
                       <span className="leading-snug">{option}</span>
-                      <div className={`w-5 h-5 rounded-sm border-2 border-[#292D2B] flex items-center justify-center shrink-0 ${
-                        isSelected ? 'bg-[#123D32] text-[#D6AD52]' : 'bg-white dark:bg-[#16263D]'
+                      <div className={`w-5 h-5 rounded-md neo:rounded-sm border neo:border-2 flex items-center justify-center shrink-0 ${
+                        isSelected
+                          ? 'bg-[#013E37] border-[#013E37] text-white neo:bg-[#123D32] neo:border-[#292D2B] neo:text-[#D6AD52]'
+                          : 'bg-white border-[#D9CEB4] neo:border-[#292D2B]'
                       }`}>
-                        {isSelected && <span className="w-2.5 h-2.5 bg-[#D6AD52] rounded-xs" />}
+                        {isSelected && <span className="w-2.5 h-2.5 bg-white neo:bg-[#D6AD52] rounded-xs" />}
                       </div>
                     </button>
                   );
@@ -590,7 +592,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
           )}
 
           {/* Question Navigation Buttons */}
-          <div className="flex items-center justify-between pt-6 border-t-2 border-[#292D2B] dark:border-[#34465D]">
+          <div className="flex items-center justify-between pt-6 border-t border-[#E6DEC8] neo:border-t-2 neo:border-[#292D2B]">
             <button
               type="button"
               disabled={currentQuestionIndex === 0}
@@ -619,7 +621,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
               >
                 {submitting ? (
                   <>
-                    <div className="w-4 h-4 border-2 border-[#292D2B]/40 border-t-[#292D2B] rounded-full animate-spin" />
+                    <div className="w-4 h-4 border-2 border-current/40 border-t-current rounded-full animate-spin" />
                     <span>Mengoreksi...</span>
                   </>
                 ) : (

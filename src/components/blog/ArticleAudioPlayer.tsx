@@ -930,8 +930,8 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
 
   if (!isSupported) {
     return (
-      <div className={`p-4 rounded-md bg-[#FAF7F0] dark:bg-[#16263D] border-2 border-[#292D2B] dark:border-[#34465D] text-[#292D2B] dark:text-[#F1F4F8] text-xs flex items-center gap-2.5 ${className}`}>
-        <Info className="w-4 h-4 text-[#D6AD52] shrink-0" />
+      <div className={`p-4 rounded-xl neo:rounded-md bg-[#FAF7F0] neo:bg-[#FAF7F0] border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] text-[#182C25] neo:text-[#292D2B] text-xs flex items-center gap-2.5 ${className}`}>
+        <Info className="w-4 h-4 text-[#013E37] neo:text-[#D6AD52] shrink-0" />
         <span>Fitur Audio Reading tidak didukung pada peramban ini. Anda tetap dapat membaca naskah artikel lengkap di bawah.</span>
       </div>
     );
@@ -981,22 +981,22 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
           aria-expanded={false}
           aria-label="Dengarkan Artikel"
           title="Buka pemutar audio artikel dan aktifkan pembacaan teks bersuara"
-          className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-md bg-[#FAF7F0] dark:bg-[#16263D] hover:bg-[#D6AD52] dark:hover:bg-[#D6AD52] text-[#123D32] dark:text-[#F1F4F8] hover:text-[#123D32] dark:hover:text-[#123D32] border-2 border-[#292D2B] dark:border-[#34465D] shadow-[3px_3px_0px_#292D2B] dark:shadow-[3px_3px_0px_#101B2D] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all duration-150 font-extrabold text-xs sm:text-sm cursor-pointer group"
+          className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl neo:rounded-md bg-[#FAF7F0] hover:bg-[#FFEFB3]/70 text-[#013E37] border border-[#E6DEC8] hover:border-[#D6AD52] shadow-xs neo:bg-[#FAF7F0] neo:hover:bg-[#D6AD52] neo:text-[#123D32] neo:hover:text-[#123D32] neo:border-2 neo:border-[#292D2B] neo:shadow-[3px_3px_0px_#292D2B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all duration-150 font-extrabold text-xs sm:text-sm cursor-pointer group"
         >
-          <div className="w-7 h-7 rounded-sm bg-[#123D32] dark:bg-[#D6AD52] text-[#D6AD52] dark:text-[#123D32] group-hover:bg-[#292D2B] group-hover:text-[#D6AD52] flex items-center justify-center transition-colors shadow-xs">
+          <div className="w-7 h-7 rounded-lg neo:rounded-sm bg-[#013E37] text-[#FFEFB3] neo:bg-[#123D32] neo:text-[#D6AD52] group-hover:bg-[#123D32] neo:group-hover:bg-[#292D2B] neo:group-hover:text-[#D6AD52] flex items-center justify-center transition-colors shadow-xs">
             <Headphones className="w-4 h-4" />
           </div>
           <span className="font-serif tracking-wide font-bold">Dengarkan Artikel</span>
           {status === 'playing' ? (
-            <span className="text-[10px] px-2 py-0.5 rounded-xs bg-[#237A70] text-white dark:bg-[#243A56] dark:text-[#D6AD52] font-extrabold uppercase animate-pulse border border-[#292D2B]/30">
+            <span className="text-[10px] px-2 py-0.5 rounded-md neo:rounded-xs bg-[#013E37] text-white neo:bg-[#237A70] font-extrabold uppercase animate-pulse border border-[#013E37] neo:border-[#292D2B]/30">
               Sedang Diputar & Mengikuti
             </span>
           ) : status === 'paused' ? (
-            <span className="text-[10px] px-2 py-0.5 rounded-xs bg-[#D6AD52] text-[#123D32] font-extrabold uppercase border border-[#292D2B]">
+            <span className="text-[10px] px-2 py-0.5 rounded-md neo:rounded-xs bg-[#FFEFB3] text-[#013E37] border-[#D6AD52] neo:bg-[#D6AD52] neo:text-[#123D32] font-extrabold uppercase border neo:border-[#292D2B]">
               Dijeda
             </span>
           ) : (
-            <span className="text-[10px] px-2 py-0.5 rounded-xs bg-[#D6AD52]/20 dark:bg-[#D6AD52]/15 text-[#123D32] dark:text-[#D6AD52] font-extrabold uppercase border border-[#292D2B]/20 dark:border-[#D6AD52]/30 flex items-center gap-1">
+            <span className="text-[10px] px-2 py-0.5 rounded-md neo:rounded-xs bg-[#FFEFB3]/70 text-[#013E37] border-[#D6AD52]/60 neo:bg-[#D6AD52]/20 neo:text-[#123D32] font-extrabold uppercase border neo:border-[#292D2B]/20 flex items-center gap-1">
               <ScrollText className="w-3 h-3" />
               <span>Auto-Scroll</span>
             </span>
@@ -1013,13 +1013,13 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
               aria-expanded={true}
               aria-label="Tutup pemutar audio artikel"
               title="Sembunyikan pemutar audio"
-              className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-md bg-[#D6AD52] text-[#123D32] border-2 border-[#292D2B] shadow-[2px_2px_0px_#292D2B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all duration-150 font-extrabold text-xs sm:text-sm cursor-pointer group"
+              className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl neo:rounded-md bg-[#013E37] text-white border border-[#013E37] shadow-xs neo:bg-[#D6AD52] neo:text-[#123D32] neo:border-2 neo:border-[#292D2B] neo:shadow-[2px_2px_0px_#292D2B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all duration-150 font-extrabold text-xs sm:text-sm cursor-pointer group"
             >
-              <div className="w-6 h-6 rounded-sm bg-[#123D32] text-[#D6AD52] flex items-center justify-center">
+              <div className="w-6 h-6 rounded-md neo:rounded-sm bg-white/15 text-[#FFEFB3] neo:bg-[#123D32] neo:text-[#D6AD52] flex items-center justify-center">
                 <Headphones className="w-3.5 h-3.5" />
               </div>
               <span className="font-serif tracking-wide font-bold">Dengarkan Artikel</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded-xs bg-[#123D32] text-[#D6AD52] font-extrabold uppercase">
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#FFEFB3] text-[#013E37] neo:bg-[#123D32] neo:text-[#D6AD52] font-extrabold uppercase">
                 Terbuka
               </span>
             </button>
@@ -1027,7 +1027,7 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
             <button
               type="button"
               onClick={() => setIsPlayerOpen(false)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md border-2 border-[#292D2B] dark:border-[#34465D] bg-[#FAF7F0] dark:bg-[#243A56] text-[#292D2B] dark:text-[#F1F4F8] hover:bg-[#F04438] hover:text-white dark:hover:bg-[#F04438] dark:hover:text-white transition text-xs font-bold cursor-pointer shadow-[2px_2px_0px_#292D2B]"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg neo:rounded-md border border-[#E6DEC8] bg-[#FFFDF7] text-[#182C25] hover:bg-[#F04438] hover:text-white neo:border-2 neo:border-[#292D2B] neo:bg-[#FAF7F0] neo:text-[#292D2B] transition text-xs font-bold cursor-pointer shadow-xs neo:shadow-[2px_2px_0px_#292D2B]"
               title="Sembunyikan pemutar audio"
               aria-label="Sembunyikan pemutar audio"
             >
@@ -1038,23 +1038,23 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
 
           <div
             data-testid="article-audio-player"
-            className="bg-[#FAF7F0] dark:bg-[#16263D] border-2 border-[#292D2B] dark:border-[#34465D] rounded-md p-4 sm:p-5 shadow-[4px_4px_0px_#292D2B] dark:shadow-[4px_4px_0px_#101B2D] transition-all"
+            className="bg-[#FFFDF7] border border-[#E6DEC8] rounded-2xl shadow-[var(--dars-shadow)] neo:bg-[#FAF7F0] neo:border-2 neo:border-[#292D2B] neo:rounded-md p-4 sm:p-5 neo:shadow-[4px_4px_0px_#292D2B] transition-all"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-[#292D2B]/15 dark:border-[#34465D]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E6DEC8] neo:border-b-2 neo:border-[#292D2B]/15">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-md bg-[#123D32] dark:bg-[#243A56] border-2 border-[#292D2B] dark:border-[#34465D] text-[#D6AD52] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-lg neo:rounded-md bg-[#013E37] text-[#FFEFB3] border border-[#013E37] neo:bg-[#123D32] neo:border-2 neo:border-[#292D2B] neo:text-[#D6AD52] flex items-center justify-center shrink-0">
               <Headphones className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h4 className="font-bold text-[#292D2B] dark:text-white text-xs sm:text-sm font-serif">
+                <h4 className="font-bold text-[#013E37] neo:text-[#292D2B] text-xs sm:text-sm font-serif">
                   {isCustomMode ? 'Rekaman Audio Artikel' : 'Audio Reading & Auto-Scroll'}
                 </h4>
                 <span
                   className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider border ${
                     audioError
-                      ? 'bg-[#F04438] text-white border-[#292D2B]'
-                      : 'bg-[#D6AD52] text-[#123D32] border-[#292D2B]'
+                      ? 'bg-[#F04438] text-white border-[#F04438] neo:border-[#292D2B]'
+                      : 'bg-[#FFEFB3] text-[#013E37] border-[#D6AD52] neo:bg-[#D6AD52] neo:text-[#123D32] neo:border-[#292D2B]'
                   }`}
                 >
                   {audioError
@@ -1072,7 +1072,7 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
                     : 'Suara Otomatis'}
                 </span>
               </div>
-              <p className="text-[11px] text-[#626A66] dark:text-[#B4C0D0] mt-0.5">
+              <p className="text-[11px] text-[#5C6358] neo:text-[#626A66] mt-0.5">
                 {isCustomMode
                   ? 'Dengarkan rekaman audio kajian; layar bergulir otomatis mengikuti alur pembacaan.'
                   : activeVoiceName
@@ -1084,7 +1084,7 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
 
           {/* Playback Rate Selector (Audio Voice Tempo) */}
           <div className="flex items-center gap-1.5 self-end sm:self-center shrink-0">
-            <span className="text-[11px] text-[#626A66] dark:text-[#B4C0D0] font-bold mr-1">
+            <span className="text-[11px] text-[#5C6358] neo:text-[#626A66] font-bold mr-1">
               Audio:
             </span>
             {[0.75, 1.0, 1.25, 1.5].map((rate) => (
@@ -1094,8 +1094,8 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
                 onClick={() => handleRateChange(rate)}
                 className={`px-2 py-1 rounded text-xs font-extrabold border transition cursor-pointer ${
                   playbackRate === rate
-                    ? 'bg-[#123D32] text-[#D6AD52] border-[#292D2B] dark:bg-[#D6AD52] dark:text-[#123D32]'
-                    : 'bg-white dark:bg-[#243A56] text-[#292D2B] dark:text-[#F1F4F8] border-[#292D2B]/50 dark:border-[#34465D]'
+                    ? 'bg-[#013E37] text-white border-[#013E37] neo:bg-[#123D32] neo:text-[#D6AD52] neo:border-[#292D2B]'
+                    : 'bg-[#FFFDF7] text-[#182C25] border-[#E6DEC8] hover:bg-[#FAF7F0] neo:text-[#292D2B] neo:border-[#292D2B]/50'
                 }`}
                 title={`Tempo suara bacaan ${rate}×`}
               >
@@ -1106,17 +1106,17 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
         </div>
 
         {/* Dedicated Auto-Scroll Controls & Speed Tuning Panel */}
-        <div className="mt-3 p-3 rounded-lg bg-[#FAF7F0] dark:bg-[#1E293B] border border-[#292D2B]/20 dark:border-[#334155] space-y-2.5">
+        <div className="mt-3 p-3 rounded-xl neo:rounded-lg bg-[#FAF7F0] neo:bg-[#FAF7F0] border border-[#E6DEC8] neo:border-[#292D2B]/20 space-y-2.5">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2">
-              <ScrollText className="w-4 h-4 text-[#123D32] dark:text-[#D6AD52] shrink-0" />
+              <ScrollText className="w-4 h-4 text-[#013E37] neo:text-[#123D32] shrink-0" />
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-xs font-bold text-[#292D2B] dark:text-[#F1F4F8]">
+                <span className="text-xs font-bold text-[#182C25] neo:text-[#292D2B]">
                   Auto-Scroll Naskah:
                 </span>
                 <span
                   data-testid="autoscroll-speed-label"
-                  className="px-2 py-0.5 rounded text-[10px] font-extrabold bg-[#123D32]/10 dark:bg-[#D6AD52]/20 text-[#123D32] dark:text-[#D6AD52] border border-[#123D32]/20 dark:border-[#D6AD52]/30"
+                  className="px-2 py-0.5 rounded text-[10px] font-extrabold bg-[#FFEFB3] text-[#013E37] border-[#D6AD52] neo:bg-[#123D32]/10 neo:text-[#123D32] border neo:border-[#123D32]/20"
                 >
                   {getAutoScrollSpeedLabel(autoScrollSpeed)}
                 </span>
@@ -1128,7 +1128,7 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
                 <button
                   type="button"
                   onClick={handleResumeAutoScroll}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#D6AD52] text-[#123D32] hover:bg-[#E5BE68] text-[11px] font-extrabold cursor-pointer transition shadow-xs"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#013E37] text-white hover:bg-[#123D32] neo:bg-[#D6AD52] neo:text-[#123D32] neo:hover:bg-[#E5BE68] text-[11px] font-extrabold cursor-pointer transition shadow-xs"
                   title="Lanjutkan pengguliran otomatis dan pusatkan layar ke alur pembacaan saat ini"
                 >
                   <Compass className="w-3.5 h-3.5" />
@@ -1141,8 +1141,8 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
                 onClick={handleToggleAutoScroll}
                 className={`text-[10px] px-2.5 py-1 rounded font-extrabold border transition cursor-pointer ${
                   isAutoScrollEnabled
-                    ? 'bg-[#123D32] text-[#D6AD52] border-[#292D2B] dark:bg-[#D6AD52] dark:text-[#123D32]'
-                    : 'bg-white dark:bg-[#16263D] text-[#626A66] dark:text-[#B4C0D0] border-[#292D2B]/30'
+                    ? 'bg-[#013E37] text-white border-[#013E37] neo:bg-[#123D32] neo:text-[#D6AD52] neo:border-[#292D2B]'
+                    : 'bg-[#FFFDF7] text-[#5C6358] border-[#E6DEC8] neo:text-[#626A66] neo:border-[#292D2B]/30'
                 }`}
                 title={isAutoScrollEnabled ? 'Nonaktifkan auto-scroll' : 'Aktifkan auto-scroll'}
               >
@@ -1153,9 +1153,9 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
 
           {/* Speed Presets & Fine Tuning Slider */}
           {isAutoScrollEnabled && (
-            <div className="space-y-2 pt-1 border-t border-[#292D2B]/10 dark:border-white/10">
+            <div className="space-y-2 pt-1 border-t border-[#E6DEC8] neo:border-[#292D2B]/10">
               <div className="flex items-center justify-between gap-2 flex-wrap text-[11px]">
-                <span className="font-semibold text-[#626A66] dark:text-[#94A3B8]">
+                <span className="font-semibold text-[#5C6358] neo:text-[#626A66]">
                   Kecepatan Gulir (Independen dari Suara):
                 </span>
                 <div className="flex items-center gap-1 flex-wrap">
@@ -1168,8 +1168,8 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
                         onClick={() => handleAutoScrollSpeedChange(preset)}
                         className={`px-2 py-0.5 rounded text-[10px] font-bold border transition cursor-pointer ${
                           isSelected
-                            ? 'bg-[#123D32] text-[#D6AD52] border-[#123D32] dark:bg-[#D6AD52] dark:text-[#123D32] dark:border-[#D6AD52]'
-                            : 'bg-white dark:bg-[#0F172A] text-[#292D2B] dark:text-[#E2E8F0] border-[#292D2B]/20 dark:border-[#334155] hover:border-[#123D32]'
+                            ? 'bg-[#013E37] text-white border-[#013E37] neo:bg-[#123D32] neo:text-[#D6AD52] neo:border-[#123D32]'
+                            : 'bg-[#FFFDF7] text-[#182C25] border-[#E6DEC8] hover:border-[#013E37] neo:text-[#292D2B] neo:border-[#292D2B]/20 neo:hover:border-[#123D32]'
                         }`}
                         title={`Atur kecepatan scroll ke ${preset}×`}
                       >
@@ -1182,7 +1182,7 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
 
               {/* Slider for smooth real-time adjustment */}
               <div className="flex items-center gap-3">
-                <span className="text-[10px] text-[#626A66] dark:text-[#94A3B8] shrink-0 font-medium">
+                <span className="text-[10px] text-[#5C6358] neo:text-[#626A66] shrink-0 font-medium">
                   0.5× (Lambat)
                 </span>
                 <input
@@ -1192,17 +1192,17 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
                   step="0.05"
                   value={autoScrollSpeed}
                   onChange={(e) => handleAutoScrollSpeedChange(parseFloat(e.target.value) || 1.0)}
-                  className="w-full h-1.5 bg-[#E5E7EB] dark:bg-[#334155] rounded-lg appearance-none cursor-pointer accent-[#123D32] dark:accent-[#D6AD52]"
+                  className="w-full h-1.5 bg-[#E6DEC8] neo:bg-[#E5E7EB] rounded-lg appearance-none cursor-pointer accent-[#013E37] neo:accent-[#123D32]"
                   aria-label="Pengatur kecepatan auto-scroll artikel"
                 />
-                <span className="text-[10px] text-[#626A66] dark:text-[#94A3B8] shrink-0 font-medium">
+                <span className="text-[10px] text-[#5C6358] neo:text-[#626A66] shrink-0 font-medium">
                   2.0× (Cepat)
                 </span>
               </div>
 
               {/* Status indicator during active reading or manual pause */}
               {status === 'playing' && (
-                <div className="flex items-center gap-2 pt-1 text-[11px] text-[#626A66] dark:text-[#94A3B8]">
+                <div className="flex items-center gap-2 pt-1 text-[11px] text-[#5C6358] neo:text-[#626A66]">
                   <span
                     className={`w-2 h-2 rounded-full shrink-0 ${
                       isAutoScrollPausedByUser ? 'bg-[#D6AD52]' : 'bg-[#10B981] animate-pulse'
@@ -1224,18 +1224,18 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
           <div
             role="alert"
             data-testid="article-audio-error"
-            className="mt-3 p-3.5 rounded-md bg-[#F04438]/10 dark:bg-[#F04438]/15 border-2 border-[#F04438] text-[#292D2B] dark:text-white text-xs space-y-2.5"
+            className="mt-3 p-3.5 rounded-xl neo:rounded-md bg-[#F04438]/10 border neo:border-2 border-[#F04438] text-[#182C25] neo:text-[#292D2B] text-xs space-y-2.5"
           >
             <div className="flex items-start justify-between gap-2.5 flex-wrap">
               <div className="flex items-start gap-2.5">
                 <AlertCircle className="w-4 h-4 text-[#F04438] shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <div className="font-extrabold text-[#F04438] dark:text-[#FF8D85] text-xs">
+                  <div className="font-extrabold text-[#F04438] text-xs">
                     {parsedWavInfoRef.current && !parsedWavInfoRef.current.isSupportedByBrowser
                       ? 'Ketidakcocokan Codec Audio WAV'
                       : 'Kendala Pemutaran Audio'}
                   </div>
-                  <p className="leading-relaxed font-medium text-[11px] sm:text-xs text-[#292D2B] dark:text-[#F1F4F8]">
+                  <p className="leading-relaxed font-medium text-[11px] sm:text-xs text-[#182C25] neo:text-[#292D2B]">
                     {audioError}
                   </p>
                 </div>
@@ -1252,26 +1252,26 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
             </div>
 
             {parsedWavInfoRef.current && (
-              <div className="p-2.5 rounded bg-white/70 dark:bg-[#16263D]/70 border border-[#292D2B]/15 dark:border-[#34465D] text-[10px] space-y-1 font-mono text-[#292D2B] dark:text-[#B4C0D0]">
-                <div className="font-sans font-bold text-[11px] text-[#123D32] dark:text-[#D6AD52]">
+              <div className="p-2.5 rounded-lg neo:rounded bg-[#FFFDF7]/90 border border-[#E6DEC8] neo:border-[#292D2B]/15 text-[10px] space-y-1 font-mono text-[#182C25] neo:text-[#292D2B]">
+                <div className="font-sans font-bold text-[11px] text-[#013E37] neo:text-[#123D32]">
                   Audit Header Berkas WAV (RIFF):
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-0.5">
                   <div>
                     <span className="opacity-70">Codec:</span>{' '}
-                    <span className="font-bold text-[#292D2B] dark:text-white">{parsedWavInfoRef.current.formatName}</span>
+                    <span className="font-bold">{parsedWavInfoRef.current.formatName}</span>
                   </div>
                   <div>
                     <span className="opacity-70">Sample Rate:</span>{' '}
-                    <span className="font-bold text-[#292D2B] dark:text-white">{parsedWavInfoRef.current.sampleRate.toLocaleString()} Hz</span>
+                    <span className="font-bold">{parsedWavInfoRef.current.sampleRate.toLocaleString()} Hz</span>
                   </div>
                   <div>
                     <span className="opacity-70">Bit Depth:</span>{' '}
-                    <span className="font-bold text-[#292D2B] dark:text-white">{parsedWavInfoRef.current.bitsPerSample}-bit</span>
+                    <span className="font-bold">{parsedWavInfoRef.current.bitsPerSample}-bit</span>
                   </div>
                   <div>
                     <span className="opacity-70">Saluran:</span>{' '}
-                    <span className="font-bold text-[#292D2B] dark:text-white">{parsedWavInfoRef.current.channelLayout} ({parsedWavInfoRef.current.numChannels} ch)</span>
+                    <span className="font-bold">{parsedWavInfoRef.current.channelLayout} ({parsedWavInfoRef.current.numChannels} ch)</span>
                   </div>
                 </div>
               </div>
@@ -1305,7 +1305,7 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
                   {isCustomMode && isLoadingAudio && pendingAutoPlayRef.current ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   ) : (
-                    <Play className="w-3.5 h-3.5 fill-current text-[#D6AD52]" />
+                    <Play className="w-3.5 h-3.5 fill-current text-[#FFEFB3] neo:text-[#D6AD52]" />
                   )}
                   <span>
                     {status === 'paused'
@@ -1335,18 +1335,18 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
             {/* Right side: Volume Control + Duration Display */}
             <div className="flex items-center gap-3 ml-auto">
               {isCustomMode && (
-                <div className="flex items-center gap-1.5 bg-white dark:bg-[#243A56] px-2.5 py-1.5 rounded border-2 border-[#292D2B] dark:border-[#34465D]">
+                <div className="flex items-center gap-1.5 bg-[#FAF7F0] neo:bg-white px-2.5 py-1.5 rounded-lg neo:rounded border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B]">
                   <button
                     type="button"
                     onClick={handleToggleMute}
                     aria-label={isMuted ? 'Aktifkan suara audio' : 'Bisukan suara audio'}
                     title={isMuted ? 'Aktifkan suara' : 'Bisukan suara'}
-                    className="text-[#292D2B] dark:text-[#D6AD52] cursor-pointer"
+                    className="text-[#013E37] neo:text-[#292D2B] cursor-pointer"
                   >
                     {isMuted || volume === 0 ? (
                       <VolumeX className="w-4 h-4 text-[#F04438]" />
                     ) : (
-                      <Volume2 className="w-4 h-4 text-[#123D32] dark:text-[#D6AD52]" />
+                      <Volume2 className="w-4 h-4 text-[#013E37] neo:text-[#123D32]" />
                     )}
                   </button>
                   <input
@@ -1357,7 +1357,7 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
                     value={isMuted ? 0 : volume}
                     onChange={handleVolumeChange}
                     aria-label="Volume audio"
-                    className="w-16 sm:w-20 h-1.5 accent-[#123D32] dark:accent-[#D6AD52] cursor-pointer"
+                    className="w-16 sm:w-20 h-1.5 accent-[#013E37] neo:accent-[#123D32] cursor-pointer"
                   />
                 </div>
               )}
@@ -1365,11 +1365,11 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
               <div className="text-right">
                 <span
                   data-testid="article-audio-time"
-                  className="font-mono text-xs font-bold text-[#292D2B] dark:text-[#F1F4F8]"
+                  className="font-mono text-xs font-bold text-[#182C25] neo:text-[#292D2B]"
                 >
                   {formatSpeechTime(elapsedSeconds)} / {formatSpeechTime(totalEstimatedSeconds)}
                 </span>
-                <span className="text-[10px] font-bold text-[#123D32] dark:text-[#D6AD52] block">
+                <span className="text-[10px] font-bold text-[#013E37] neo:text-[#123D32] block">
                   {progressPercent}% selesai {sentences.length > 0 && !isCustomMode && `(kalimat ${Math.min(sentences.length, currentSentenceIndex + 1)}/${sentences.length})`}
                 </span>
               </div>
@@ -1380,13 +1380,13 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
           <div className="relative flex items-center">
             <div
               onClick={handleSeek}
-              className={`w-full bg-white dark:bg-[#243A56] h-3 rounded-sm overflow-hidden border-2 border-[#292D2B] dark:border-[#34465D] ${
+              className={`w-full bg-[#FAF7F0] neo:bg-white h-3 rounded-full neo:rounded-sm overflow-hidden border border-[#E6DEC8] neo:border-2 neo:border-[#292D2B] ${
                 isCustomMode && totalEstimatedSeconds > 0 ? 'cursor-pointer' : ''
               }`}
               title={isCustomMode ? 'Klik atau geser untuk melompat ke detik tertentu' : undefined}
             >
               <div
-                className="bg-[#D6AD52] h-full transition-all duration-200 ease-out"
+                className="bg-[#013E37] neo:bg-[#D6AD52] h-full transition-all duration-200 ease-out"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>

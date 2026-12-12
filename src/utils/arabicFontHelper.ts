@@ -233,7 +233,7 @@ export function formatMarkdownToHtml(markdown: string): string {
     if (blockquoteLines.length > 0) {
       const quoteText = blockquoteLines.join('<br />');
       blocks.push(
-        `<blockquote class="border-l-4 border-[#073B2E] dark:border-[#C9A34E] pl-4 py-2.5 my-4 bg-[#073B2E]/5 dark:bg-[#0c2b23] rounded-r-2xl italic text-stone-800 dark:text-stone-200">${quoteText}</blockquote>`
+        `<blockquote class="border-l-4 border-[#013E37] neo:border-[#073B2E] pl-4 py-2.5 my-4 bg-[#FAF7F0] neo:bg-[#073B2E]/5 rounded-r-xl italic text-[#182C25] neo:text-stone-800">${quoteText}</blockquote>`
       );
       blockquoteLines = [];
     }
@@ -242,11 +242,11 @@ export function formatMarkdownToHtml(markdown: string): string {
   const processInline = (str: string): string => {
     let out = str;
     // Bold **text**
-    out = out.replace(/(\*\*|__)(.*?)\1/g, '<strong class="font-bold text-stone-900 dark:text-white">$2</strong>');
+    out = out.replace(/(\*\*|__)(.*?)\1/g, '<strong class="font-bold text-[#182C25] neo:text-[#171717]">$2</strong>');
     // Italic *text*
     out = out.replace(/(\*|_)(.*?)\1/g, '<em>$2</em>');
     // Links [label](url)
-    out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 font-semibold underline hover:text-emerald-800">$1</a>');
+    out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-[#013E37] neo:text-[#123D32] font-semibold underline hover:opacity-80">$1</a>');
     return out;
   };
 
@@ -265,7 +265,7 @@ export function formatMarkdownToHtml(markdown: string): string {
       closeList();
       closeBlockquote();
       const content = processInline(line.replace(/^###\s+/, ''));
-      blocks.push(`<h3 class="text-lg sm:text-xl font-bold font-serif-brand text-stone-900 dark:text-white mt-6 mb-2.5 leading-snug">${content}</h3>`);
+      blocks.push(`<h3 class="text-lg sm:text-xl font-bold font-serif-brand text-[#182C25] neo:text-[#171717] mt-6 mb-2.5 leading-snug">${content}</h3>`);
       continue;
     }
 
@@ -274,7 +274,7 @@ export function formatMarkdownToHtml(markdown: string): string {
       closeList();
       closeBlockquote();
       const content = processInline(line.replace(/^##\s+/, ''));
-      blocks.push(`<h2 class="text-xl sm:text-2xl font-bold font-serif-brand text-stone-900 dark:text-white mt-7 mb-3 leading-snug">${content}</h2>`);
+      blocks.push(`<h2 class="text-xl sm:text-2xl font-bold font-serif-brand text-[#182C25] neo:text-[#171717] mt-7 mb-3 leading-snug">${content}</h2>`);
       continue;
     }
 
@@ -283,7 +283,7 @@ export function formatMarkdownToHtml(markdown: string): string {
       closeList();
       closeBlockquote();
       const content = processInline(line.replace(/^#\s+/, ''));
-      blocks.push(`<h1 class="text-2xl sm:text-3xl font-bold font-serif-brand text-stone-900 dark:text-white mt-8 mb-4 leading-tight">${content}</h1>`);
+      blocks.push(`<h1 class="text-2xl sm:text-3xl font-bold font-serif-brand text-[#182C25] neo:text-[#171717] mt-8 mb-4 leading-tight">${content}</h1>`);
       continue;
     }
 
@@ -301,7 +301,7 @@ export function formatMarkdownToHtml(markdown: string): string {
       closeBlockquote();
       if (inList !== 'ul') {
         closeList();
-        blocks.push('<ul class="list-disc list-inside space-y-1.5 my-3 text-stone-800 dark:text-stone-200 pl-2">');
+        blocks.push('<ul class="list-disc list-inside space-y-1.5 my-3 text-[#182C25] neo:text-stone-800 pl-2">');
         inList = 'ul';
       }
       const itemContent = processInline(line.replace(/^[\-\*]\s+/, ''));
@@ -314,7 +314,7 @@ export function formatMarkdownToHtml(markdown: string): string {
       closeBlockquote();
       if (inList !== 'ol') {
         closeList();
-        blocks.push('<ol class="list-decimal list-inside space-y-1.5 my-3 text-stone-800 dark:text-stone-200 pl-2">');
+        blocks.push('<ol class="list-decimal list-inside space-y-1.5 my-3 text-[#182C25] neo:text-stone-800 pl-2">');
         inList = 'ol';
       }
       const itemContent = processInline(line.replace(/^\d+\.\s+/, ''));
@@ -326,7 +326,7 @@ export function formatMarkdownToHtml(markdown: string): string {
     closeList();
     closeBlockquote();
     const paragraphContent = processInline(line);
-    blocks.push(`<p class="leading-relaxed text-stone-800 dark:text-stone-200 text-sm sm:text-base font-sans">${paragraphContent}</p>`);
+    blocks.push(`<p class="leading-relaxed text-[#182C25] neo:text-stone-800 text-sm sm:text-base font-sans">${paragraphContent}</p>`);
   }
 
   closeList();
